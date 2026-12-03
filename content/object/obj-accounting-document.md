@@ -3,7 +3,7 @@ id: obj-accounting-document
 type: object
 title: 会计凭证 (Accounting Document)
 summary: 会计凭证是财务账本上的“一页记录”：收货、发票、付款这些动到钱的业务，过账后都会生成一张会计凭证，写明哪个科目记借方、哪个科目记贷方、各多少钱。S/4HANA 里它的抬头在 BKPF，行项目在 BSEG 和通用日记账 ACDOCA。
-aliases: [Accounting Document, 会计凭证, 财务凭证, FI 凭证, FI Document, Journal Entry]
+aliases: [Accounting Document, BKPF, 会计凭证, 财务凭证, FI 凭证, FI Document, Journal Entry]
 bor: BKPF
 prereqs: [basics-documents, basics-double-entry]
 related: [table-BKPF, table-BSEG, table-ACDOCA, concept-grir, obj-supplier-invoice, obj-payment-run, obj-goods-receipt]
@@ -62,14 +62,14 @@ SAP 里的这一页就是 {{会计凭证}}（Accounting Document）。它有一�
 | | 科目 | 金额 |
 |---|---|---|
 | 借方 | 供应商（应付账款） | 1000 |
-| 贷方 | 银行存款 | 1000 |
+| 贷方 | 银行存款（实际系统里通常先记银行清账子科目，见下） | 1000 |
 
-负债减少记借方，资产减少记贷方 [src:10]。{?实际付款运行常常先贷记一个“银行清账科目”（在途），等银行对账单回来再转到银行存款科目；这里为了好懂直接写成银行存款。?}付款怎么跑见 [[obj-payment-run]]。
+负债减少记借方，资产减少记贷方 [src:10]。{?实际付款运行常常先贷记一个“银行清账科目”（在途，也就是钱已经发出、银行还没确认到账），等银行对账单回来再转到银行存款科目；这里为了好懂直接写成银行存款。?}付款怎么跑见 [[obj-payment-run]]。
 
 ## 生命周期与状态
 
 1. **（可选）暂存**：先保存但不记账，{{BKPF-BSTAT}} = V（系统描述 “Vorerfaßter Beleg”，预先录入的凭证）。
-2. **过账**：借贷平衡才能过账；过账后系统更新各科目余额 [src:2]。正式记账的凭证 BSTAT 为空（“Normaler Beleg”）。
+2. **过账**：借贷平衡才能过账；过账后系统更新各科目余额 [src:2]。普通记账凭证 BSTAT 为空（“Normaler Beleg”）。
 3. **清账**：供应商行这样的 {{未清项}}，被付款抵平后清账，系统在行上写入清账凭证号 {{BSEG-AUGBL}} 和清账日期 {{BSEG-AUGDT}} [src:3]。实际业务里，供应商发票通常由付款程序在付款时顺带清账 [src:3]。
 4. **{{冲销}}**：要撤销一张已过账的会计凭证，用事务码 FB08（Reverse Document）冲销。{?冲销会生成一张方向相反的冲销凭证，被冲销的原凭证的 {{BKPF-STBLG}} 记下冲销凭证号。由收货、发票带出来的会计凭证，一般要在原业务那边冲销（见 [[obj-goods-receipt]]、[[obj-supplier-invoice]]），而不是直接用 FB08。?}
 
@@ -85,7 +85,7 @@ SAP 里的这一页就是 {{会计凭证}}（Accounting Document）。它有一�
 | 科目 | 每行记哪个总账科目 | {{BSEG-HKONT}} |
 | 借贷 | S = 借方，H = 贷方 | {{BSEG-SHKZG}} |
 
-注意：供应商发票有两个号——采购这一侧的发票凭证号（{{RBKP-BELNR}}）和财务这一侧的会计凭证号（{{BKPF-BELNR}}），两个号不同。
+注意：供应商发票有两个号——采购这一侧的发票凭证号（{{RBKP-BELNR}}）和财务这一侧的会计凭证号（BKPF-BELNR），两个号不同。
 
 ## 事务码
 
