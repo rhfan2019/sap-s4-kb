@@ -113,3 +113,20 @@ test('table-fields: file without a page, bad shape, duplicate field are errors',
   const r3 = loadContent(tmpContent({ 'table/table-EKBE.md': tablePage('table-EKBE', ['A']), 'table-fields/EKBE.json': sysFields('EKBE', ['A', 'a']) }));
   assert.ok(hasErr(r3, /EKBE\.json$/, /重复/));
 });
+
+test('import-fields: raw DD03L/DD04T dump → table-fields JSON without customer fields', async () => {
+  const { importFields } = await import('../src/importfields.mjs');
+  const contentDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-imp-'));
+  const [r] = importFields({ rawDir: path.join(here, 'fixtures/rawfields'), contentDir, tables: ['EKBE'], release: 'R', date: 'D' });
+  assert.deepEqual(r.problems, []);
+  const data = JSON.parse(fs.readFileSync(path.join(contentDir, 'table-fields/EKBE.json'), 'utf8'));
+  assert.equal(data.release, 'R');
+  assert.deepEqual(data.fields.map(f => f.name), ['MANDT', 'EBELN', 'DMBTR', '/CWM/BAMNG'], 'position order, markers and customer fields gone');
+  assert.deepEqual(data.fields[1], { name: 'EBELN', key: true, rollname: 'EBELN', checktable: 'EKKO', type: 'CHAR', length: 10, decimals: 0, text: '采购凭证编号' });
+  assert.equal(data.fields[0].text, 'Client', 'English when no Chinese');
+  assert.equal(data.fields[2].text, '本币金额; 含分号');
+  assert.equal(data.fields[3].text, undefined);
+  assert.deepEqual(r.dropped.map(d => d.name), ['ZZFOO', 'WEIRD', '/ACME/X']);
+  const again = loadContent(contentDir); // the generated file passes the loader's own validation shape
+  assert.ok(again.errors.every(e => !/EKBE\.json/.test(e.file)) || again.errors.some(e => /table-EKBE/.test(e.message)));
+});

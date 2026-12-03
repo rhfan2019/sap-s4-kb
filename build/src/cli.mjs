@@ -5,20 +5,25 @@ import { fileURLToPath } from 'node:url';
 import { loadContent } from './load.mjs';
 import { lockReviewed } from './reviewed.mjs';
 import { buildSite, checkSite } from './site.mjs';
+import { importFields } from './importfields.mjs';
 
 const repo = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const USAGE = `用法:
   node build/src/cli.mjs build [--no-diagrams] [--content <dir>] [--out <dir>]
   node build/src/cli.mjs check [--content <dir>]
-  node build/src/cli.mjs lock <rid…> [--content <dir>]`;
+  node build/src/cli.mjs lock <rid…> [--content <dir>]
+  node build/src/cli.mjs import-fields --raw <dir> --release "<S/4HANA … (S4CORE …)>" <表…> [--content <dir>]`;
 
 function parseArgs(argv) {
   const opts = { cmd: argv[0], rest: [], content: path.join(repo, 'content'), out: path.join(repo, 'site'), diagrams: true };
   for (let i = 1; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--content' || a === '--out') {
+    if (a === '--content' || a === '--out' || a === '--raw') {
       if (!argv[i + 1]) throw new Error(`${a} 需要一个目录参数`);
       opts[a.slice(2)] = path.resolve(argv[++i]);
+    } else if (a === '--release') {
+      if (!argv[i + 1]) throw new Error('--release 需要一个值');
+      opts.release = argv[++i];
     } else if (a === '--no-diagrams') opts.diagrams = false;
     else if (a.startsWith('--')) throw new Error(`未知参数 ${a}`);
     else opts.rest.push(a);
@@ -60,6 +65,17 @@ function main(argv) {
     catch (e) { console.error(e.message); return 1; }
     console.log(`已锁定：${o.rest.join('、')} → ${path.join(o.content, 'reviewed.json')}`);
     return 0;
+  }
+  if (o.cmd === 'import-fields') {
+    if (!o.raw || !o.release || !o.rest.length) { console.error(`import-fields 需要 --raw、--release 和表名\n${USAGE}`); return 2; }
+    const date = new Date().toISOString().slice(0, 10);
+    let bad = 0;
+    for (const r of importFields({ rawDir: o.raw, contentDir: o.content, tables: o.rest.map(t => t.toUpperCase()), release: o.release, date })) {
+      if (r.problems.length) { bad++; for (const p of r.problems) console.error(`${r.table}: ${p}`); continue; }
+      console.log(`${r.table}: ${r.count} 个字段；无说明 ${r.untexted.length} 个${r.untexted.length ? `（${r.untexted.join(', ')}）` : ''}`);
+      if (r.dropped.length) console.log(`  已过滤 ${r.dropped.length} 个客户字段：${r.dropped.map(d => `${d.name}[${d.reason}]`).join(', ')}`);
+    }
+    return bad ? 1 : 0;
   }
   console.error(USAGE);
   return 2;
