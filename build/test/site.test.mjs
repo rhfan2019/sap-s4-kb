@@ -165,6 +165,36 @@ test('reviewed.json mismatch fails the build', () => {
   assert.ok(!fs.existsSync(out));
 });
 
+test('table pages render key fields after the summary card', () => {
+  const { out } = buildOnce();
+  const ekbe = read(out, 'table-ekbe.html');
+  const i = ekbe.indexOf('关键字段');
+  assert.ok(i > ekbe.indexOf('记录收货与发票') && i < ekbe.indexOf('<article'), 'after summary, before body');
+  const sec = ekbe.slice(i, ekbe.indexOf('<article'));
+  assert.match(sec, /class="table-scroll"/);
+  for (const h of ['字段', '说明', '检查表']) assert.ok(sec.includes(`<th>${h}</th>`), h);
+  assert.match(sec, /<tr id="f-VGABE">.*<code>VGABE<\/code>.*主键/s);
+  assert.match(sec, /<tr id="f-EBELN">.*采购凭证号.*<a href="table-ekpo\.html">EKPO<\/a>/s);
+  const ekpo = read(out, 'table-ekpo.html');
+  const s2 = ekpo.slice(ekpo.indexOf('关键字段'));
+  assert.match(s2, /<td>MARA<\/td>/);
+  assert.doesNotMatch(s2.slice(s2.indexOf('f-EBELN'), s2.indexOf('</tr>', s2.indexOf('f-EBELN'))), /<a /);
+  assert.ok(!read(out, 'obj-po.html').includes('关键字段'));
+});
+
+test('object pages show BOR next to the type chip', () => {
+  const { out } = buildOnce();
+  const po = read(out, 'obj-po.html');
+  assert.match(po, /class="chip[^"]*"[^<]*<\/span>\s*<span class="bor">BOR: BUS2012<\/span>/);
+  assert.ok(!read(out, 'proc-p2p.html').includes('BOR:'));
+});
+
+test('missing-diagram warning uses a content-relative path', () => {
+  const { r } = buildOnce();
+  const w = r.warnings.find(x => x.includes('d-sap'));
+  assert.ok(w.startsWith(path.join('basics', 'basics-sap.md')), w);
+});
+
 const runCli = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
 
 test('cli build: exit 1 with file:line on errors, writes nothing', () => {

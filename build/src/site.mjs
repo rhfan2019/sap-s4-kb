@@ -6,6 +6,7 @@ import { renderBody } from './markup.mjs';
 import { checkReviewed } from './reviewed.mjs';
 import {
   esc, chip, header, footer, badges, pageSections, indexGroups, fillTemplate, TYPE_LABELS,
+  fieldsSection, borLabel,
 } from './html.mjs';
 
 const buildRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -54,7 +55,8 @@ function writeSite(dir, { pages, rendered, embeds }) {
     });
     const html = fillTemplate('page.html', {
       ...shared, ...s,
-      title: esc(page.title), summary: esc(page.summary), chip: chip(page.type), badges: badges(page),
+      title: esc(page.title), summary: esc(page.summary), chip: chip(page.type), bor: borLabel(page), badges: badges(page),
+      fields: fieldsSection(page, pagesById),
       body: rendered.get(page.id).html,
     });
     fs.writeFileSync(path.join(dir, `${page.id}.html`), html);
@@ -100,7 +102,7 @@ export function buildSite({ contentDir, outDir, diagrams = true, cacheDir = path
     }
     for (const p of pages)
       if (p.diagram && !embeds.has(p.diagram))
-        warnings.push(`${p.file}: 页面 ${p.id} 的图 "${p.diagram}" 未生成${diagrams ? '' : '（--no-diagrams）'}`);
+        warnings.push(`${path.relative(contentDir, p.file)}: 页面 ${p.id} 的图 "${p.diagram}" 未生成${diagrams ? '' : '（--no-diagrams）'}`);
     writeSite(tmpDir, { pages, rendered, embeds });
     swapDir(tmpDir, outDir);
   } catch (e) {

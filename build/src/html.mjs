@@ -85,6 +85,26 @@ export function pageSections(page, { pagesById, backlinks, diagramHtml }) {
   return s;
 }
 
+/** "关键字段" section for table pages; check tables link to table-<check> when that page exists. */
+export function fieldsSection(page, pagesById) {
+  if (page.type !== 'table' || !page.fields.length) return '';
+  const lower = new Map([...pagesById.keys()].map(id => [id.toLowerCase(), id]));
+  const rows = page.fields.map(f => {
+    let check = '';
+    if (f.check) {
+      const target = lower.get(`table-${f.check}`.toLowerCase());
+      check = target ? `<a href="${esc(target)}.html">${esc(f.check)}</a>` : esc(f.check);
+    }
+    const key = f.key === true ? ' <span class="chip chip-key">主键</span>' : '';
+    return `<tr id="f-${esc(f.name)}"><td><code>${esc(f.name)}</code>${key}</td><td>${esc(f.desc)}</td><td>${check}</td></tr>`;
+  }).join('');
+  return section('fields', '关键字段', `<div class="table-scroll"><table class="field-table">
+<thead><tr><th>字段</th><th>说明</th><th>检查表</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+}
+
+export const borLabel = page =>
+  page.type === 'object' && page.bor ? `<span class="bor">BOR: ${esc(page.bor)}</span>` : '';
+
 export function indexGroups(pages) {
   const of = type => pages.filter(p => p.type === type);
   return INDEX_GROUPS.map(g => {
