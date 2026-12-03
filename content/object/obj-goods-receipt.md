@@ -6,7 +6,7 @@ summary: 收货是仓库确认“供应商的货到了、数量对”的动作�
 aliases: [Goods Receipt, GR, Material Document, 物料凭证, 收货, BUS2017, Goods Movement, 货物移动]
 bor: BUS2017
 prereqs: [basics-documents, basics-double-entry, obj-purchase-order]
-related: [table-MATDOC, tcode-MIGO, bapi-BAPI_GOODSMVT_CREATE, enh-MB_DOCUMENT_BADI, concept-grir, table-EKBE, obj-supplier-invoice]
+related: [table-MATDOC, tcode-MIGO, bapi-BAPI_GOODSMVT_CREATE, enh-MB_DOCUMENT_BADI, concept-grir, table-EKBE, obj-supplier-invoice, proc-p2p]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

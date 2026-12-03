@@ -6,7 +6,7 @@ summary: 供应商发票是供应商开来的“请付款”的单据。财务�
 aliases: [Supplier Invoice, Incoming Invoice, Vendor Invoice, BUS2081, 供应商发票, 发票, 进项发票]
 bor: BUS2081
 prereqs: [basics-documents, basics-double-entry, obj-purchase-order, obj-goods-receipt]
-related: [tcode-MIRO, table-RBKP, table-RSEG, bapi-BAPI_INCOMINGINVOICE_CREATE1, concept-three-way-match, concept-grir, tcode-MRBR, table-EKBE, concept-price-variance-block, obj-accounting-document, obj-payment-run]
+related: [tcode-MIRO, table-RBKP, table-RSEG, bapi-BAPI_INCOMINGINVOICE_CREATE1, concept-three-way-match, concept-grir, tcode-MRBR, table-EKBE, concept-price-variance-block, obj-accounting-document, obj-payment-run, proc-p2p]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

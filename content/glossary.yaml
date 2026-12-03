@@ -57,7 +57,7 @@
 - { term: "BAdI", aliases: ["Business Add-In"], def: "SAP 在标准程序里预留的“插槽”：客户可以在这里写自己的代码（如额外检查），不用修改 SAP 标准程序。" }
 - { term: "功能模块", aliases: ["Function Module", "FM", "函数模块"], def: "ABAP 里可被其他程序调用的一段公共程序，有固定的输入输出参数，像编程里的“函数”。" }
 - { term: "移动类型", aliases: ["Movement Type", "BWART"], def: "三位数的代码，说明这一次货物移动属于哪一种（例如按采购订单收货、退货给供应商）。系统按它决定库存数量怎么变、记到哪些科目。具体有哪些取值由配置决定。" }
-- { term: "采购订单历史", aliases: ["PO History", "Purchase Order History", "订单历史"], def: "采购订单每一行后来发生的事情的流水记录：收了几次货、来了几张发票，各自对应哪张凭证。", link: table-EKBE }
+- { term: "采购订单历史", aliases: ["PO History", "Purchase Order History", "订单历史"], def: "采购订单每一行后来发生的事情的流水记录：收了几次货、来了几张发票，各自对应哪张凭证。", link: concept-po-history }
 - { term: "供应商发票", aliases: ["Supplier Invoice", "Incoming Invoice", "Vendor Invoice"], def: "供应商开来的“请付款”的单据。公司在 SAP 里对照采购订单登记它，过账后这笔钱就记到欠供应商的账上。", link: obj-supplier-invoice }
 - { term: "暂存", aliases: ["Park", "Parking", "预制"], def: "先把发票存进系统、暂不正式过账：内容可以反复修改补充，核对完再过账。SAP 中文界面常把它译作“预制”。" }
 - { term: "交货完成标识", aliases: ["Delivery Completed Indicator", "Delivery Completed"], def: "采购订单行上的一个标记，表示这一行不再等后续送货了。" }
@@ -74,3 +74,4 @@
 - { term: "管理会计", aliases: ["Controlling", "CO"], def: "对内的会计：把费用和收入分到部门（成本中心）、产品等对象上，帮管理层看哪里花了钱、哪里赚了钱。" }
 - { term: "凭证类型", aliases: ["Document Type"], def: "会计凭证抬头上的两位代码，用来区分这是哪一类业务的凭证（例如供应商发票、付款）。具体有哪些代码由配置决定。" }
 - { term: "记账码", aliases: ["Posting Key"], def: "会计凭证每一行上的两位代码，决定这一行记哪类科目（总账、供应商、客户等）、记借方还是贷方。", link: table-BSEG }
+- { term: "采购到付款", aliases: ["Procure-to-Pay", "P2P"], def: "公司买东西的完整一圈：提采购申请、下采购订单、收货、核对并登记发票、付款。每一步都有对应的单据或凭证。", link: proc-p2p }

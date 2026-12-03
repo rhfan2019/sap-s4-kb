@@ -1,0 +1,217 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "采购到付款：从“要买”到“付清”",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "dia-p2p-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "md",
+      "label": "主数据（录一次，反复引用）"
+    },
+    {
+      "id": "biz",
+      "label": "业务步骤（谁做、做什么）"
+    },
+    {
+      "id": "rec",
+      "label": "系统自动留下的记录"
+    }
+  ],
+  "mainPath": [
+    "pr",
+    "po",
+    "gr",
+    "iv",
+    "pay"
+  ],
+  "nodes": [
+    {
+      "id": "mat",
+      "lane": "md",
+      "col": 0,
+      "type": "database",
+      "label": "物料",
+      "sublabel": "买的是什么东西",
+      "href": "obj-material.html"
+    },
+    {
+      "id": "bp",
+      "lane": "md",
+      "col": 1,
+      "type": "database",
+      "label": "业务伙伴 / 供应商",
+      "sublabel": "向谁买、付钱给谁",
+      "href": "obj-business-partner.html"
+    },
+    {
+      "id": "pir",
+      "lane": "md",
+      "col": 2,
+      "type": "database",
+      "label": "采购信息记录",
+      "sublabel": "这家卖这样东西的价格等",
+      "href": "obj-info-record.html"
+    },
+    {
+      "id": "pr",
+      "lane": "biz",
+      "col": 0,
+      "type": "frontend",
+      "label": "采购申请 PR",
+      "sublabel": "需求部门：请帮我买",
+      "href": "obj-purchase-requisition.html"
+    },
+    {
+      "id": "po",
+      "lane": "biz",
+      "col": 1,
+      "type": "frontend",
+      "label": "采购订单 PO",
+      "sublabel": "采购部：正式向供应商下单",
+      "href": "obj-purchase-order.html"
+    },
+    {
+      "id": "gr",
+      "lane": "biz",
+      "col": 2,
+      "type": "backend",
+      "label": "收货 GR",
+      "sublabel": "仓库：货到了，过账",
+      "href": "obj-goods-receipt.html"
+    },
+    {
+      "id": "iv",
+      "lane": "biz",
+      "col": 3,
+      "type": "backend",
+      "label": "发票校验 IV",
+      "sublabel": "财务：核对后登记发票",
+      "href": "obj-supplier-invoice.html"
+    },
+    {
+      "id": "pay",
+      "lane": "biz",
+      "col": 4,
+      "type": "backend",
+      "label": "付款运行",
+      "sublabel": "财务：批量付钱、清账",
+      "href": "obj-payment-run.html"
+    },
+    {
+      "id": "hist",
+      "lane": "rec",
+      "col": 2,
+      "type": "database",
+      "label": "采购订单历史",
+      "sublabel": "每次收货、每张发票各一行",
+      "href": "concept-po-history.html"
+    },
+    {
+      "id": "grir",
+      "lane": "rec",
+      "col": 3,
+      "type": "database",
+      "label": "GR/IR 过渡科目",
+      "sublabel": "收货记贷方，发票记借方，抵平",
+      "href": "concept-grir.html"
+    },
+    {
+      "id": "acc",
+      "lane": "rec",
+      "col": 4,
+      "type": "database",
+      "label": "会计凭证",
+      "sublabel": "收货、发票、付款各一张",
+      "href": "obj-accounting-document.html"
+    }
+  ],
+  "edges": [
+    {
+      "id": "pr-po",
+      "from": "pr",
+      "to": "po",
+      "label": "转成订单"
+    },
+    {
+      "id": "po-gr",
+      "from": "po",
+      "to": "gr",
+      "label": "货到了"
+    },
+    {
+      "id": "gr-iv",
+      "from": "gr",
+      "to": "iv",
+      "label": "发票来了"
+    },
+    {
+      "id": "iv-pay",
+      "from": "iv",
+      "to": "pay",
+      "label": "到期且未冻结"
+    },
+    {
+      "id": "mat-pr",
+      "from": "mat",
+      "to": "pr",
+      "label": "引用物料号",
+      "variant": "dashed"
+    },
+    {
+      "id": "bp-po",
+      "from": "bp",
+      "to": "po",
+      "label": "引用供应商号",
+      "variant": "dashed"
+    },
+    {
+      "id": "pir-po",
+      "from": "pir",
+      "to": "po",
+      "label": "带出默认价格",
+      "variant": "dashed"
+    },
+    {
+      "id": "gr-hist",
+      "from": "gr",
+      "to": "hist",
+      "label": "记一行",
+      "variant": "dashed"
+    },
+    {
+      "id": "gr-grir",
+      "from": "gr",
+      "to": "grir",
+      "label": "记 GR/IR",
+      "variant": "dashed"
+    },
+    {
+      "id": "iv-hist",
+      "from": "iv",
+      "to": "hist",
+      "label": "记一行",
+      "variant": "dashed"
+    },
+    {
+      "id": "iv-grir",
+      "from": "iv",
+      "to": "grir",
+      "label": "抵平",
+      "variant": "dashed"
+    },
+    {
+      "id": "pay-acc",
+      "from": "pay",
+      "to": "acc",
+      "label": "付款凭证",
+      "variant": "dashed"
+    }
+  ]
+}

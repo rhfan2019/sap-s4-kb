@@ -6,7 +6,7 @@ summary: 采购信息记录记下“某个供应商供应某个物料”的采�
 aliases: [Purchasing Info Record, Info Record, PIR, BUS3003, 信息记录, 采购信息记录]
 bor: BUS3003
 prereqs: [obj-business-partner, obj-material, basics-org-structure]
-related: [table-EINA, table-EINE, tcode-ME11, obj-purchase-requisition, obj-purchase-order]
+related: [table-EINA, table-EINE, tcode-ME11, obj-purchase-requisition, obj-purchase-order, proc-p2p]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

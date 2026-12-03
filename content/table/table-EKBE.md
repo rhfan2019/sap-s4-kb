@@ -12,7 +12,7 @@ sources:
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [EKBE, "EKBE fields", "EKBE-VGABE 域值 1/2/3/4/9", "EKBE-SHKZG 域值 S/H", "EKBE-BEWTP 值表 T163B", "EKBE-GJAHR 数据元素 MJAHR", "EKBE-BELNR 数据元素 MBLNR", "EKBE-BUZEI 数据元素 MBLPO", EKKO, EKPO, MATDOC, RBKP, RSEG]
+  items: [EKBE, "EKBE fields", "EKBE-VGABE 域值 1/2/3/4/9/P", "EKBE-SHKZG 域值 S/H", "EKBE-BEWTP 值表 T163B", "EKBE-GJAHR 数据元素 MJAHR", "EKBE-BELNR 数据元素 MBLNR", "EKBE-BUZEI 数据元素 MBLPO", EKKO, EKPO, MATDOC, RBKP, RSEG]
 fields:
   - { name: EBELN, desc: "采购订单号（采购凭证号）", key: true, check: EKKO }
   - { name: EBELP, desc: "采购订单行号", key: true, check: EKPO }
@@ -47,7 +47,7 @@ fields:
 - **1 = Goods Receipt（收货）**：这一行对应一张物料凭证。
 - **2 = Invoice Receipt（发票）**：这一行对应一张供应商发票（{?此时 BELNR 是发票凭证号，即 RBKP 里的号码?}）。
 
-其他取值还有 3（后续借/贷）、4（预付款）、9（服务确认单）等，遇到再查。
+其他取值还有 3（后续借/贷）、4（预付款）、9（服务确认单）、P（Invoice Parking，暂存的发票，见 [[concept-po-history]]）等，遇到再查。
 
 ## 与其他表的关系
 

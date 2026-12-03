@@ -6,7 +6,7 @@ summary: 在 S/4HANA 里，供应商是一个带“供应商角色”的业务�
 aliases: [Business Partner, BP, BUS1006, 业务伙伴, 供应商, Supplier, Vendor]
 bor: BUS1006
 prereqs: [basics-org-structure, basics-documents]
-related: [table-BUT000, table-LFA1, tcode-BP, obj-material, obj-info-record]
+related: [table-BUT000, table-LFA1, tcode-BP, obj-material, obj-info-record, proc-p2p]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

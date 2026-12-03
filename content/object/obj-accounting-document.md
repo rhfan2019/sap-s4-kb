@@ -6,11 +6,11 @@ summary: 会计凭证是财务账本上的“一页记录”：收货、发票�
 aliases: [Accounting Document, BKPF, 会计凭证, 财务凭证, FI 凭证, FI Document, Journal Entry]
 bor: BKPF
 prereqs: [basics-documents, basics-double-entry]
-related: [table-BKPF, table-BSEG, table-ACDOCA, concept-grir, obj-supplier-invoice, obj-payment-run, obj-goods-receipt]
+related: [table-BKPF, table-BSEG, table-ACDOCA, concept-grir, obj-supplier-invoice, obj-payment-run, obj-goods-receipt, proc-p2p]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [BKPF, BSEG, ACDOCA, "BKPF-BUKRS", "BKPF-BELNR", "BKPF-GJAHR", "BKPF-BLART", "BKPF-BUDAT", "BKPF-BSTAT 域值 V", "BKPF-STBLG", "BKPF-AWTYP", "BKPF-AWKEY", "RBKP-BELNR", "BSEG-BSCHL", "BSEG-HKONT", "BSEG-SHKZG", "BSEG-AUGBL", "BSEG-AUGDT", FB03, FB50, FB08, FBL1N, BAPI_ACC_DOCUMENT_POST, "BAPI_ACC_DOCUMENT_POST 参数 DOCUMENTHEADER/ACCOUNTGL/ACCOUNTPAYABLE/CURRENCYAMOUNT/RETURN/EXTENSION2", BAPI_ACC_DOCUMENT_CHECK, BAPI_ACC_DOCUMENT_REV_POST, BAPI_TRANSACTION_COMMIT, BAPI_TRANSACTION_ROLLBACK, ACC_DOCUMENT]
+  items: [BKPF, BSEG, ACDOCA, "BKPF-BUKRS", "BKPF-BELNR", "BKPF-GJAHR", "BKPF-BLART", "BKPF-BUDAT", "BKPF-BSTAT 域值 V", "BKPF-STBLG", "BKPF-XREVERSAL", "BKPF-AWTYP", "BKPF-AWKEY", "RBKP-BELNR", "BSEG-BSCHL", "BSEG-HKONT", "BSEG-SHKZG", "BSEG-AUGBL", "BSEG-AUGDT", FB03, FB50, FB08, FBL1N, BAPI_ACC_DOCUMENT_POST, "BAPI_ACC_DOCUMENT_POST 参数 DOCUMENTHEADER/ACCOUNTGL/ACCOUNTPAYABLE/CURRENCYAMOUNT/RETURN/EXTENSION2", BAPI_ACC_DOCUMENT_CHECK, BAPI_ACC_DOCUMENT_REV_POST, BAPI_TRANSACTION_COMMIT, BAPI_TRANSACTION_ROLLBACK, ACC_DOCUMENT]
 sources:
   - { title: "SAP Learning – Configuring the Header and Line Items of Financial Accounting (FI) Documents", url: "https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents" }
   - { title: "SAP Help – Posting Documents in General Ledger Accounting（R/3 4.6C）", url: "https://help.sap.com/saphelp_46c/helpdata/en/96/8b3f3743ce11d189ee0000e81ddfac/content.htm" }
@@ -37,7 +37,7 @@ SAP 里的这一页就是 {{会计凭证}}（Accounting Document）。它有一�
 | 左右两栏必须相等 | 借方合计 = 贷方合计才能 {{过账}} [src:2] |
 | 账还清后打个勾 | {{清账}}：在行上写入清账凭证号和清账日期 [src:3] |
 
-在采购到付款里，大部分会计凭证不是财务手工录的，而是业务动作顺带生成的。用本知识库的例子（100 个 × 10 元 = 1000 元，不算税），一共有三张：
+在[[proc-p2p|采购到付款]]里，大部分会计凭证不是财务手工录的，而是业务动作顺带生成的。用本知识库的例子（100 个 × 10 元 = 1000 元，不算税），一共有三张：
 
 **收货**：计价的收货除了物料凭证，还会生成一张会计凭证 [src:5]。
 
@@ -71,7 +71,7 @@ SAP 里的这一页就是 {{会计凭证}}（Accounting Document）。它有一�
 1. **（可选）暂存**：先保存但不记账，{{BKPF-BSTAT}} = V（系统描述 “Vorerfaßter Beleg”，预先录入的凭证）。
 2. **过账**：借贷平衡才能过账；过账后系统更新各科目余额 [src:2]。普通记账凭证 BSTAT 为空（“Normaler Beleg”）。
 3. **清账**：供应商行这样的 {{未清项}}，被付款抵平后清账，系统在行上写入清账凭证号 {{BSEG-AUGBL}} 和清账日期 {{BSEG-AUGDT}} [src:3]。实际业务里，供应商发票通常由付款程序在付款时顺带清账 [src:3]。
-4. **{{冲销}}**：要撤销一张已过账的会计凭证，用事务码 FB08（Reverse Document）冲销。{?冲销会生成一张方向相反的冲销凭证，被冲销的原凭证的 {{BKPF-STBLG}} 记下冲销凭证号。由收货、发票带出来的会计凭证，一般要在原业务那边冲销（见 [[obj-goods-receipt]]、[[obj-supplier-invoice]]），而不是直接用 FB08。?}
+4. **{{冲销}}**：要撤销一张已过账的会计凭证，用事务码 FB08（Reverse Document）冲销。{?冲销会生成一张方向相反的冲销凭证。?}{?原凭证被冲销后，原凭证和冲销凭证的 {{BKPF-STBLG}} 互相记着对方的凭证号；区分哪张是原凭证、哪张是冲销凭证看 BKPF-XREVERSAL。?}{?由收货、发票带出来的会计凭证，一般要在原业务那边冲销（见 [[obj-goods-receipt]]、[[obj-supplier-invoice]]），而不是直接用 FB08。?}
 
 ## 关键要素
 

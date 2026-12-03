@@ -6,7 +6,7 @@ summary: 物料主数据是公司里每样“东西”的档案：按部门分�
 aliases: [Material, Material Master, 物料主数据, BUS1001, BUS1001006, MM01]
 bor: BUS1001
 prereqs: [basics-org-structure, basics-documents]
-related: [table-MARA, tcode-MM01, bapi-BAPI_MATERIAL_SAVEDATA, obj-info-record, obj-purchase-requisition]
+related: [table-MARA, tcode-MM01, bapi-BAPI_MATERIAL_SAVEDATA, obj-info-record, obj-purchase-requisition, proc-p2p]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

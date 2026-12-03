@@ -13,7 +13,7 @@ verified:
   items: [EKBE, "EKBE-VGABE 域值 1/2", MB5S, F.13, MATDOC, RBKP, RSEG]
 sources:
   - { title: "SAP Help – GR/IR Clearing Account（R/3 4.6C 术语解释）", url: "https://help.sap.com/saphelp_46c/helpdata/en/96/8b328343ce11d189ee0000e81ddfac/content.htm" }
-  - { title: "SAP KBA 2674902 – Posting logic for goods receipt before invoice receipt", url: "https://userapps.support.sap.com/sap/support/knowledge/en/2674902" }
+  - { title: "SAP Learning – Understanding Purchasing (MM Integration)（Configuring Additional Settings in Financial Accounting in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/understanding-purchasing-mm-integration" }
   - { title: "SAP PRESS Blog – How to Create an Invoice Receipt in SAP S/4HANA", url: "https://blog.sap-press.com/how-to-create-an-invoice-receipt-in-sap-s4hana" }
   - { title: "SAP Help – Postings at Goods Receipt and Invoice Receipt（R/3 4.6C）", url: "https://help.sap.com/saphelp_46C/helpdata/EN/47/60ff6f49f011d1894c0000e829fbbd/content.htm" }
   - { title: "SAP Learning – Analyzing Material Valuation（S/4HANA Sourcing & Procurement 课程）", url: "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/analyzing-material-valuation" }

@@ -5,7 +5,7 @@ title: 付款运行 (Payment Run)
 summary: 付款运行是财务定期让系统“批量付钱”的动作：系统挑出到期该付的供应商发票，先出一份付款建议给人检查，确认后生成付款凭证、把这些发票清账，再生成给银行的付款文件。被冻结付款的发票会被跳过。
 aliases: [Payment Run, Automatic Payment Program, 付款运行, 自动付款, 付款程序, F110]
 prereqs: [basics-double-entry, obj-accounting-document, obj-supplier-invoice]
-related: [tcode-F110, concept-price-variance-block, table-BSEG, tcode-MRBR]
+related: [tcode-F110, concept-price-variance-block, table-BSEG, tcode-MRBR, proc-p2p]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

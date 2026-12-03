@@ -6,7 +6,7 @@ summary: 采购订单是公司正式发给供应商的“我要买”的单子�
 aliases: [Purchase Order, PO, BUS2012, 采购订单, 订单]
 bor: BUS2012
 prereqs: [basics-documents, basics-org-structure, obj-purchase-requisition]
-related: [table-EKKO, table-EKPO, tcode-ME21N, bapi-BAPI_PO_CREATE1, enh-ME_PROCESS_PO_CUST, table-EKBE, obj-goods-receipt, obj-supplier-invoice, obj-info-record, concept-three-way-match]
+related: [table-EKKO, table-EKPO, tcode-ME21N, bapi-BAPI_PO_CREATE1, enh-ME_PROCESS_PO_CUST, table-EKBE, obj-goods-receipt, obj-supplier-invoice, obj-info-record, concept-three-way-match, proc-p2p]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
