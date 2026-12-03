@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{title}} · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+{{header}}
+<main class="page">
+  <div class="page-head">
+    {{chip}}
+    <h1>{{title}}</h1>
+    {{badges}}
+  </div>
+  {{prereqs}}
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>{{summary}}</p></div>
+  <article class="card body">
+{{body}}
+  </article>
+  {{diagram}}
+  {{sources}}
+  {{related}}
+  {{backlinks}}
+</main>
+{{footer}}
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
