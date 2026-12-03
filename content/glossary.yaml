@@ -1,17 +1,22 @@
 # 全站术语表：悬停解释的唯一来源。def 写给零基础读者，一两句话。
 - { term: "主数据", aliases: ["Master Data"], def: "长期不变、反复被引用的基础资料，例如供应商、物料。录入一次，之后每张单据都直接引用它。", link: basics-documents }
 - { term: "业务单据", aliases: ["交易数据", "Transaction Data"], def: "每发生一次业务就新建一张的记录，例如一张采购订单。它是短期的，并且总会引用主数据。", link: basics-documents }
-- { term: "凭证", aliases: ["Document"], def: "过账之后 SAP 留下的正式记录，就像收据：有编号、有日期。常见的有物料凭证和会计凭证。", link: basics-documents }
+- { term: "凭证", def: "业务过账之后 SAP 留下的正式记录，就像收据：有编号、有日期。常见的有物料凭证和会计凭证。注意 SAP 英文里的 Document 范围更广，采购订单也叫 Document。", link: basics-documents }
 - { term: "过账", aliases: ["Post", "Posting"], def: "把一笔业务正式记入系统账本的动作。过账成功后系统会生成凭证。" }
 - { term: "采购订单", aliases: ["Purchase Order", "PO"], def: "公司发给供应商的正式订货单：买什么、买多少、什么价、什么时候送到。" }
 - { term: "收货", aliases: ["Goods Receipt", "GR"], def: "仓库确认供应商的货已经到了，并在系统里登记入库。" }
-- { term: "发票校验", aliases: ["Invoice Verification", "IV", "Logistics Invoice Verification"], def: "收到供应商发票后，在系统里登记并核对它与采购订单、收货是否一致；登记成功后公司就欠供应商这笔钱。" }
+- { term: "发票校验", aliases: ["Invoice Verification", "IV", "Logistics Invoice Verification"], def: "收到供应商发票后，在系统里登记并核对它与采购订单、收货是否一致；登记成功后，这笔钱正式记到应付供应商的账上。" }
 - { term: "GR/IR", aliases: ["GR/IR 清账科目", "GR/IR clearing account", "收货/发票暂估科目"], def: "Goods Receipt / Invoice Receipt 的缩写：一个过渡科目，用来记录“货到了但发票还没到”（或反过来）的那笔钱，等两边都到齐就互相抵平。", link: concept-grir }
 - { term: "借方", aliases: ["借", "Debit"], def: "复式记账中每笔分录的左边一栏。资产、费用增加记在借方。" }
 - { term: "贷方", aliases: ["贷", "Credit"], def: "复式记账中每笔分录的右边一栏。负债增加（例如欠供应商的钱）记在贷方。" }
 - { term: "科目", aliases: ["总账科目", "G/L Account"], def: "账本里的一个分类栏目，例如“库存”“应付账款”。每笔钱都要记到某个科目上。" }
-- { term: "供应商", aliases: ["Supplier", "Vendor"], def: "卖东西给公司的一方。在 S/4HANA 里供应商作为业务伙伴（Business Partner）维护，属于主数据。" }
+- { term: "供应商", aliases: ["Supplier", "Vendor"], def: "卖东西给公司的一方。供应商资料属于主数据。" }
 - { term: "物料", aliases: ["Material"], def: "公司买卖或使用的东西（原料、零件、商品等）。物料资料是主数据。" }
 - { term: "物料凭证", aliases: ["Material Document"], def: "收货、发货等货物移动过账后生成的凭证，证明“货动了”。" }
 - { term: "会计凭证", aliases: ["Accounting Document"], def: "记录“钱怎么记账”的凭证，每行写明哪个科目、借方还是贷方、多少钱。" }
 - { term: "清账", aliases: ["Clearing"], def: "把一个科目里互相对应的借方和贷方配对并标为已结清。" }
+- { term: "冲销", aliases: ["Reversal", "Reverse"], def: "撤销一张已过账的凭证：系统再生成一张方向相反的凭证，把原来那张的影响抵消掉。" }
+- { term: "事务码", aliases: ["Transaction Code", "T-Code", "TCode"], def: "SAP 里每个功能界面的快捷代码，例如 MB5S。在命令框输入它就能直接打开对应界面。" }
+- { term: "应付账款", aliases: ["Accounts Payable", "AP"], def: "公司欠供应商、还没付的钱。记在供应商账上，付款后减少。" }
+- { term: "抬头", aliases: ["Header"], def: "一张单据的“表头”部分：整张单子共用的信息，如单号、日期、供应商。" }
+- { term: "行项目", aliases: ["Item", "Line Item"], def: "一张单据里的每一行明细，例如订单第 10 行买什么、买多少。" }

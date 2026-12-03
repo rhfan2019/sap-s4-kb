@@ -16,22 +16,22 @@ verified:
 fields:
   - { name: EBELN, desc: "采购订单号（采购凭证号）", key: true, check: EKKO }
   - { name: EBELP, desc: "采购订单行号", key: true, check: EKPO }
-  - { name: ZEKKN, desc: "账户分配序号：一行订单的费用拆给多个成本对象时，用它区分是哪一份", key: true }
+  - { name: ZEKKN, desc: "账户分配序号。账户分配 = 这笔采购的费用记到谁头上（例如哪个成本中心）；一行订单拆给多个对象时，用它区分是哪一份", key: true }
   - { name: VGABE, desc: "这条历史是哪种业务：1 = 收货（Goods Receipt），2 = 发票（Invoice Receipt），还有其他取值", key: true }
   - { name: GJAHR, desc: "后续凭证（物料凭证或发票凭证）的年度", key: true }
   - { name: BELNR, desc: "后续凭证号：这条历史对应的那张凭证的编号（是哪种凭证，看 VGABE）", key: true }
   - { name: BUZEI, desc: "后续凭证里的行号", key: true }
   - { name: BEWTP, desc: "采购订单历史类别（取值由 SAP 表 T163B 定义）" }
-  - { name: BWART, desc: "移动类型（说明这是哪一种货物移动）" }
+  - { name: BWART, desc: "移动类型：三位数代码，说明这是哪一种货物移动（例如采购收货、退货）" }
   - { name: BUDAT, desc: "过账日期" }
   - { name: MENGE, desc: "数量" }
-  - { name: DMBTR, desc: "本币金额" }
+  - { name: DMBTR, desc: "本币金额（本币 = 公司记账用的货币，例如人民币）" }
   - { name: WAERS, desc: "币种" }
   - { name: SHKZG, desc: "借贷标识：S = 借方（Soll），H = 贷方（Haben）" }
 ---
 ## 用途
 
-一张 {{采购订单}} 下出去之后，后面还会陆续发生很多事：货分两次送到、发票来了一张、又退了一部分货……EKBE 就是专门记这些“后来发生的事”的表；在采购订单界面的“采购订单历史”页签里，看到的就是收货和发票的历史 [src:1]。打个比方：采购订单是你的点餐单，EKBE 是服务员在单子背面一笔一笔记的“上了哪道菜、结了多少钱”。
+一张 {{采购订单}} 下出去之后，后面还会陆续发生很多事：货分两次送到、发票来了一张、又退了一部分货……EKBE 就是专门记这些“后来发生的事”的表；在采购订单界面的“采购订单历史”页签里，看到的就是收货和发票的历史 [src:1]（{?这个页签的数据就来自 EKBE?}）。打个比方：采购订单是你的点餐单，EKBE 是服务员在单子背面一笔一笔记的“上了哪道菜、结了多少钱”。
 
 每当有人针对某个订单行做 {{收货}} 或 {{发票校验}} 并过账，系统就往 EKBE 里加一行，写明：
 
@@ -51,7 +51,7 @@ fields:
 
 ## 与其他表的关系
 
-- **EKKO / EKPO**：采购订单的抬头和行项目。EKBE 用 EBELN + EBELP 挂在 EKPO 的某一行下面。
+- **EKKO / EKPO**：采购订单的{{抬头}}和{{行项目}}。EKBE 用 EBELN + EBELP 挂在 EKPO 的某一行下面。
 - **MATDOC**：S/4HANA 存物料凭证的表。当 VGABE = 1 时，EKBE 的 GJAHR + BELNR + BUZEI 就是物料凭证的年度、编号和行号（这三个字段的数据元素正是物料凭证用的 MJAHR、MBLNR、MBLPO，已在系统核对）。
 - **RBKP / RSEG**：供应商发票的抬头和行项目。{?当 VGABE = 2 时，EKBE 的 GJAHR + BELNR 指向 RBKP 中的那张发票。?}
 
@@ -59,5 +59,5 @@ fields:
 
 ## 小心
 
-- EKBE 的主键里有 GJAHR + BELNR + BUZEI，但它们的含义**随 VGABE 变**：同一个字段，有时是物料凭证号，有时是发票号。写程序关联其他表前，一定先按 VGABE 过滤。
-- EKBE 里的 BELNR 是物料凭证号或发票号，**不是**财务的会计凭证号：从订单历史里点发票号，还要再选“后续凭证 → 会计凭证”才能看到财务那张凭证 [src:2]。
+- EKBE 的主键里有 GJAHR + BELNR + BUZEI，但它们的含义**随 VGABE 变**：VGABE = 1 时是物料凭证号，VGABE = 2 时是发票号。{?VGABE 取其他值时，BELNR 还可能是别的凭证号（例如服务确认单号、预付款的会计凭证号）。?} 写程序关联其他表前，一定先按 VGABE 过滤。
+- VGABE = 1 / 2 时，EKBE 里的 BELNR 是物料凭证号或发票号，**不是**财务的会计凭证号：从订单历史里点发票号，还要再选“后续凭证 → 会计凭证”才能看到财务那张凭证 [src:2]。

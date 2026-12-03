@@ -2,13 +2,13 @@
 id: basics-documents
 type: basics
 title: 主数据 vs 业务单据：“凭证”是什么
-summary: SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；单据“过账”后，系统会留下不能随便改的正式记录，这就是“凭证”。
+summary: SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。
 aliases: [主数据, 业务单据, 凭证, Master Data, Transaction Data, Document]
 related: [concept-grir, table-EKBE]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [EKKO, MATDOC, RBKP]
+  items: [EKKO, EKPO, MATDOC, RBKP, RSEG]
 sources:
   - { title: "SAP Help – Master Data（SAP Library, R/3 4.6C）", url: "https://help.sap.com/saphelp_46c/helpdata/en/d2/6f7df9415e11d182b10000e829fbfe/content.htm" }
   - { title: "SAP Help – transaction data (BC-DWB) 术语解释（R/3 4.70）", url: "https://help.sap.com/saphelp_470/helpdata/en/35/26b2fcafab52b9e10000009b38f974/content.htm" }
@@ -34,15 +34,15 @@ sources:
 
 1. 主数据是“名词”：谁（供应商）、什么（物料）。
 2. 业务单据是“一件事”：这一次要买什么。
-3. 凭证是“这件事已经正式发生”的证据，{?原则上只能冲销（再做一张反向凭证），不能直接改金额和数量?}。
+3. 凭证是“这件事已经正式发生”的证据。{?凭证原则上不能直接改金额和数量，要撤销只能再做一张反向凭证?}，这个撤销动作叫 {{冲销}}。
 
-> 小提醒：SAP 英文里采购订单、物料凭证、会计凭证都叫 *Document*（例如系统里采购订单抬头表 EKKO 的描述就是 “Purchasing Document Header”）。{?中文顾问口语里通常只把过账后产生的物料凭证、会计凭证叫“凭证”，把采购订单叫“订单”或“单据”。?}
+> 小提醒：SAP 英文里采购订单、物料凭证、会计凭证都叫 *Document*（例如系统里采购订单抬头表 EKKO 的描述就是 “Purchasing Document Header”）。{?中文顾问口语里通常只把过账后产生的物料凭证、会计凭证叫“凭证”，把采购订单叫“订单”或“单据”。不过 SAP 的中文界面也会把采购订单叫“采购凭证”，所以在 EKBE 等页面看到“采购凭证号”时，指的就是采购订单号。?}
 
 ## 技术细节
 
 不同的单据、凭证存在不同的表里（这里只先认个脸，后面的页会细讲）：
 
-- 采购订单：抬头在 EKKO，行项目在 EKPO。
+- 采购订单：{{抬头}}在 EKKO，{{行项目}}在 EKPO。
 - 物料凭证：S/4HANA 里存在 MATDOC（{?ECC 时代存在 MKPF/MSEG 两张表?}）。
 - 供应商发票：抬头 RBKP，行项目 RSEG。
 - 采购订单后来发生了什么（收了几次货、来了几张发票），记在 [[table-EKBE]]。
