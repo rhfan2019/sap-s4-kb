@@ -3,16 +3,16 @@
 - { term: "业务单据", aliases: ["交易数据", "Transaction Data"], def: "每发生一次业务就新建一张的记录，例如一张采购订单。它是短期的，并且总会引用主数据。", link: basics-documents }
 - { term: "凭证", def: "业务过账之后 SAP 留下的正式记录，就像收据：有编号、有日期。常见的有物料凭证和会计凭证。注意 SAP 英文里的 Document 范围更广，采购订单也叫 Document。", link: basics-documents }
 - { term: "过账", aliases: ["Post", "Posting"], def: "把一笔业务正式记入系统账本的动作。过账成功后系统会生成凭证。" }
-- { term: "采购订单", aliases: ["Purchase Order", "PO"], def: "公司发给供应商的正式订货单：买什么、买多少、什么价、什么时候送到。" }
-- { term: "收货", aliases: ["Goods Receipt", "GR"], def: "仓库确认供应商的货已经到了，并在系统里登记入库。" }
-- { term: "发票校验", aliases: ["Invoice Verification", "IV", "Logistics Invoice Verification"], def: "收到供应商发票后，在系统里登记并核对它与采购订单、收货是否一致；登记成功后，这笔钱正式记到应付供应商的账上。" }
+- { term: "采购订单", aliases: ["Purchase Order", "PO"], def: "公司发给供应商的正式订货单：买什么、买多少、什么价、什么时候送到。", link: obj-purchase-order }
+- { term: "收货", aliases: ["Goods Receipt", "GR"], def: "仓库确认供应商的货已经到了，并在系统里登记入库。", link: obj-goods-receipt }
+- { term: "发票校验", aliases: ["Invoice Verification", "IV", "Logistics Invoice Verification"], def: "收到供应商发票后，在系统里登记并核对它与采购订单、收货是否一致；登记成功后，这笔钱正式记到应付供应商的账上。", link: obj-supplier-invoice }
 - { term: "GR/IR", aliases: ["GR/IR 清账科目", "GR/IR clearing account", "收货/发票暂估科目"], def: "Goods Receipt / Invoice Receipt 的缩写：一个过渡科目，用来记录“货到了但发票还没到”（或反过来）的那笔钱，等两边都到齐就互相抵平。", link: concept-grir }
 - { term: "借方", aliases: ["借", "Debit"], def: "复式记账中每笔分录的左边一栏。资产、费用增加记在借方。", link: basics-double-entry }
 - { term: "贷方", aliases: ["贷", "Credit"], def: "复式记账中每笔分录的右边一栏。负债增加（例如欠供应商的钱）记在贷方。", link: basics-double-entry }
 - { term: "科目", aliases: ["总账科目", "G/L Account"], def: "账本里的一个分类栏目，例如“库存”“应付账款”。每笔钱都要记到某个科目上。" }
 - { term: "供应商", aliases: ["Supplier", "Vendor"], def: "卖东西给公司的一方。供应商资料属于主数据。", link: obj-business-partner }
 - { term: "物料", aliases: ["Material"], def: "公司买卖或使用的东西（原料、零件、商品等）。物料资料是主数据。", link: obj-material }
-- { term: "物料凭证", aliases: ["Material Document"], def: "收货、发货等货物移动过账后生成的凭证，证明“货动了”。" }
+- { term: "物料凭证", aliases: ["Material Document"], def: "收货、发货等货物移动过账后生成的凭证，证明“货动了”。", link: obj-goods-receipt }
 - { term: "会计凭证", aliases: ["Accounting Document"], def: "记录“钱怎么记账”的凭证，每行写明哪个科目、借方还是贷方、多少钱。" }
 - { term: "清账", aliases: ["Clearing"], def: "把一个科目里互相对应的借方和贷方配对并标为已结清。", link: basics-double-entry }
 - { term: "冲销", aliases: ["Reversal", "Reverse"], def: "撤销一张已过账的凭证：系统再生成一张方向相反的凭证，把原来那张的影响抵消掉。" }
@@ -56,3 +56,11 @@
 - { term: "BAPI", aliases: ["Business API"], def: "SAP 提供给程序调用的标准接口（一种功能模块）。写程序时调用它来创建、修改或读取业务数据，不用在界面上一步步手工操作。" }
 - { term: "BAdI", aliases: ["Business Add-In"], def: "SAP 在标准程序里预留的“插槽”：客户可以在这里写自己的代码（如额外检查），不用修改 SAP 标准程序。" }
 - { term: "功能模块", aliases: ["Function Module", "FM", "函数模块"], def: "ABAP 里可被其他程序调用的一段公共程序，有固定的输入输出参数，像编程里的“函数”。" }
+- { term: "移动类型", aliases: ["Movement Type", "BWART"], def: "三位数的代码，说明这一次货物移动属于哪一种（例如按采购订单收货、退货给供应商）。系统按它决定库存数量怎么变、记到哪些科目。具体有哪些取值由配置决定。" }
+- { term: "采购订单历史", aliases: ["PO History", "Purchase Order History", "订单历史"], def: "采购订单每一行后来发生的事情的流水记录：收了几次货、来了几张发票，各自对应哪张凭证。", link: table-EKBE }
+- { term: "供应商发票", aliases: ["Supplier Invoice", "Incoming Invoice", "Vendor Invoice"], def: "供应商开来的“请付款”的单据。公司在 SAP 里对照采购订单登记它，过账后这笔钱就记到欠供应商的账上。", link: obj-supplier-invoice }
+- { term: "暂存", aliases: ["Park", "Parking", "预制"], def: "先把发票存进系统、暂不正式过账：内容可以反复修改补充，核对完再过账。SAP 中文界面常把它译作“预制”。" }
+- { term: "交货完成标识", aliases: ["Delivery Completed Indicator", "Delivery Completed"], def: "采购订单行上的一个标记，表示这一行不再等后续送货了。" }
+- { term: "库存类型", aliases: ["Stock Type"], def: "库存的“使用状态”：可以随时使用的、正在质检的、被冻结不让用的。收货时可以选择把货收进哪一种。" }
+- { term: "计划行", aliases: ["Schedule Line"], def: "订单的一行下面再按送货日期拆开的明细，例如 100 个分两次送，就有两条计划行，各写日期和数量。" }
+- { term: "冲销凭证", aliases: ["Reversal Document", "Cancellation Document"], def: "为了撤销一张已过账的凭证而新生成的、方向相反的凭证。原凭证不会被删除。", link: obj-goods-receipt }

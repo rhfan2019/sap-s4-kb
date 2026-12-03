@@ -6,7 +6,7 @@ summary: 采购申请是公司内部交给采购部的“请帮我买”的单�
 aliases: [Purchase Requisition, PR, PReq, BUS2105, 采购申请, 请购单]
 bor: BUS2105
 prereqs: [basics-documents, basics-org-structure, obj-material]
-related: [table-EBAN, tcode-ME51N, bapi-BAPI_PR_CREATE, enh-ME_PROCESS_REQ_CUST, obj-info-record, obj-business-partner]
+related: [table-EBAN, tcode-ME51N, bapi-BAPI_PR_CREATE, enh-ME_PROCESS_REQ_CUST, obj-info-record, obj-business-partner, obj-purchase-order]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

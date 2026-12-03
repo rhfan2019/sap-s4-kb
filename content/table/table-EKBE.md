@@ -5,7 +5,7 @@ title: EKBE 采购订单历史 (History per Purchasing Document)
 summary: EKBE 是采购订单的“流水账”：这张订单的每一行后来收了几次货、来了几张发票，每发生一次就记一行，并写明对应的是哪张凭证。
 aliases: [EKBE, 采购订单历史, PO History, 采购凭证历史]
 prereqs: [basics-documents]
-related: [concept-grir, concept-three-way-match]
+related: [concept-grir, concept-three-way-match, obj-purchase-order, table-EKPO, table-MATDOC, table-RBKP]
 sources:
   - { title: "SAP Help – Displaying the Purchase Order History（R/3 4.6C）", url: "https://help.sap.com/saphelp_46c/helpdata/en/fd/45becd9d6411d189b60000e829fbbd/content.htm" }
   - { title: "SAP Help – Displaying Invoices in the Purchase Order History（R/3 4.6C）", url: "https://help.sap.com/SAPHelp_46c/helpdata/EN/6e/121bd09f0411d189b80000e829fbbd/content.htm" }

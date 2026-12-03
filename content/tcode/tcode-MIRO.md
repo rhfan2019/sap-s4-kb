@@ -5,7 +5,7 @@ title: MIRO 输入供应商发票 (Enter Incoming Invoice)
 summary: MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。
 aliases: [MIRO, Enter Incoming Invoice, 输入发票]
 prereqs: [basics-documents]
-related: [concept-three-way-match, tcode-MRBR, concept-grir]
+related: [concept-three-way-match, tcode-MRBR, concept-grir, obj-supplier-invoice, bapi-BAPI_INCOMINGINVOICE_CREATE1]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

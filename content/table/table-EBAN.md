@@ -5,7 +5,7 @@ title: EBAN 采购申请 (Purchase Requisition)
 summary: EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。
 aliases: [EBAN, 采购申请表, Purchase Requisition Table]
 prereqs: [obj-purchase-requisition]
-related: [tcode-ME51N, bapi-BAPI_PR_CREATE, enh-ME_PROCESS_REQ_CUST]
+related: [tcode-ME51N, bapi-BAPI_PR_CREATE, enh-ME_PROCESS_REQ_CUST, table-EKPO]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
