@@ -35,7 +35,10 @@ description: "生成和补充 SAP S/4HANA 业务知识库（SAP 业务知识库 
 ### 0. 准备（每次运行）
 
 1. 读取系统版本：`mcp__abap-adt__tableContents`，`ddicEntityName: CVERS`，`sqlQuery: SELECT * FROM CVERS WHERE COMPONENT = 'S4CORE'`。用 S4CORE 的 `RELEASE` 组成 `verified.release`（如 `S4CORE 105` → `"S/4HANA 2020 (S4CORE 105)"`，换算见 `verification.md`）。**每次运行都读，不要沿用旧值。** 会话过期时先 `mcp__abap-adt__login` 再重试。
-   **abap-adt 调用严格一次一个**：等上一个调用返回后再发下一个，同一条消息里绝不放两个 abap-adt 调用（并行会报 session busy，且已有运行犯过这个错）。
+
+   > **【硬性】每条消息最多一个 abap-adt 调用；并行调用会被系统拒绝（session busy）。**
+   > 等上一个调用的结果返回后，再在下一条消息里发下一个调用。已有两次运行违反此规则（一次在同一条消息里发了 7 个调用）。
+
 2. 盘点现有内容：`ls content/*/`、读 `content/glossary.yaml` 的全部 `term`/`aliases`、`content/reviewed.json`（如有）。
 3. 如果主题在 `references/scope-p2p.md` 中，先看那里的页面分工（哪页负责讲什么），避免两页重复。
 
