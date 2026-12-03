@@ -9,6 +9,7 @@ content/
   basics/  process/  object/  concept/  table/  bapi/  enhancement/  tcode/   ← 每页一个 <id>.md
   glossary.yaml          ← 全站术语表（悬停解释的唯一来源）
   diagrams/<diagramId>.<type>.json   ← archify 图源，如 grir-flow.workflow.json
+  table-fields/<表>.json             ← 表的全部字段（import-fields 生成，不手改）
   reviewed.json          ← 已审核锁定登记，只由 `cli.mjs lock` 写，不要手改
 ```
 
@@ -48,7 +49,7 @@ content/
 | `verified` | 否 | 对象：`{ release: "S/4HANA 2020 (S4CORE 105)", date: "YYYY-MM-DD", items: [EKBE, EKPO-WEBRE, "EKBE-VGABE 域值 1/2", MIRO] }`。`items` 是字符串列表，统一格式见 `verification.md` §3.1。`release` 显示为“… 已核对”徽标，`date` 为悬停提示 |
 | `unverified` | 否 | 字符串列表：未能在系统核对、但正文不得不提的技术对象名 → 显示“未核对：…”徽标 |
 | `sources` | 否 | `[{ title, url }]` 列表，正文用 `[src:n]` 引用（n 从 1 起）。`url` 必须百分号编码（不含空格、中文），只用无需登录即可打开的地址（见 `verification.md` §4） |
-| `fields` | table 页必填 | `[{ name, desc, key?: true, check?: 表名 }]`。渲染为“关键字段”表；`check` 若有对应 `table-<check>` 页会自动链接（没有也不报错）。同时是 `{{表-字段}}` 悬停解释的来源 |
+| `fields` | table 页必填 | `[{ name, desc, key?: true, check?: 表名 }]`。渲染为“重点字段”表；`check` 若有对应 `table-<check>` 页会自动链接（没有也不报错）。同时是 `{{表-字段}}` 悬停解释的来源。有 `table-fields/<表>.json` 时，这里的每个字段名都必须在其中，否则构建错误 |
 
 格式提示：
 - 字符串含 `: `（冒号加空格，如标题 `"采购信息记录 (Purchasing Info Record: …)"`）、` #`，或以 `[`、`{`、`*`、`&`、`!`、`%`、`@`、`` ` ``、`|`、`>`、`-`、`?`、引号等特殊字符开头时，**必须**加双引号；拿不准就加。例：`release: "S/4HANA 2020 (S4CORE 105)"`。
@@ -65,7 +66,7 @@ content/
 | `[[id]]` | 页面链接，文字为目标页 `title` | id 不存在 → 构建错误 |
 | `[[id\|显示文字]]` | 页面链接，自定义文字 | 同上。可安全用于表格单元格 |
 | `{{术语}}` | 悬停解释（虚线下划线） | 先按**完全一致**匹配术语表的 `term` 或 `aliases`（区分大小写）；匹配不到再按 `表-字段` 查（见下）；都找不到 → 构建错误 |
-| `{{EKBE-VGABE}}` | 字段悬停解释 | 按第一个 `-` 拆成表名和字段名，找 `table-<表名>` 页的 `fields` 中同名字段，**大小写不敏感**。该表页或字段不存在 → 构建错误 |
+| `{{EKBE-VGABE}}` | 字段悬停解释 | 按第一个 `-` 拆成表名和字段名，先找 `table-<表名>` 页的 `fields` 中同名字段（显示人话 desc），再找 `table-fields/<表名>.json`（显示系统短文本），**大小写不敏感**。都找不到 → 构建错误 |
 | `{?文字?}` | 黄色“待核实”标记 | 必须在**同一行**内闭合。内部的 `[[…]]`、`{{…}}`、`[src:n]` 照常渲染。内部不得含 reviewed 标记 → 构建错误 |
 | `[src:n]` | 上标出处链接 `[n]` | n 超出本页 `sources` 数量（或 <1）→ 构建错误 |
 | `<!-- reviewed:rid -->…<!-- /reviewed -->` | 已审核说法 + 小“已审核”标记 | 见第 6 节 |
@@ -80,10 +81,11 @@ content/
 
 1. 图源：`content/diagrams/<diagramId>.<type>.json`，`type` 为 archify 原生类型（`workflow`、`dataflow`、`sequence`、`lifecycle`、`erd` 等）。同一 diagramId 只能有一个文件。diagramId 规则同页面 id。
 2. 页面文件头写 `diagram: <diagramId>`。
-3. 正文中在“技术细节”段**之前**单独一行写 `<!-- diagram -->`（顶格，最多 3 个前导空格；**不能缩进在列表项里**，否则不识别）。每页最多一次；页面必须有 `diagram` 字段；不能在 reviewed 块内 —— 否则构建错误。不写该标记时，流程图区块排在正文之后。
+3. 正文中单独一行写 `<!-- diagram -->`（流程页放在正文最前；其他页放在“技术细节”段之前）（顶格，最多 3 个前导空格；**不能缩进在列表项里**，否则不识别）。每页最多一次；页面必须有 `diagram` 字段；不能在 reviewed 块内 —— 否则构建错误。不写该标记时，流程图区块排在正文之后。
 4. JSON 的写法按 archify 自己的文档：`~/.claude/skills/archify/SKILL.md` 的 Type router，`schemas/<type>.schema.json`，`references/authoring-contract.md`，以及 `examples/`。样板：`content/diagrams/grir-flow.workflow.json`。约定：
    - `meta.locale: "zh-CN"`、`meta.quality_profile: "showcase"`、`meta.output: "dia-<diagramId>.html"`。
-   - 节点可点击：节点 `href` 必须是**同目录**的 `<页面id>.html`（如 `"table-EKBE.html"`），且该页存在；否则构建错误（`http(s)://` 外链除外）。
+   - 节点链接写在 `drilldowns`（见 `authoring.md`“图的节点”），每个 `href` 必须是**同目录**的 `<页面id>.html`（如 `"table-EKBE.html"`），且该页存在；否则构建错误（`http(s)://` 外链除外）。构建会去掉 archify 给单链接节点加的直接跳转，所以单击总是先弹浮窗；浮窗按钮和双击在顶层窗口打开。
+   - ERD：实体 id 是表名且有 `table-<表名>` 页时，构建自动加“打开表页”按钮；实体字段必须在该表的 `table-fields` 里。
    - 节点文字用中文 + 英文缩写，sublabel 一句人话。
 5. 写完先单独校验：`node ~/.claude/skills/archify/bin/archify.mjs validate <type> content/diagrams/<id>.<type>.json --quality showcase --json`，通过后再构建。
 6. 构建时调用 archify `finalize`（需要本机 Chrome），结果按 JSON 内容哈希缓存在 `build/.cache/diagrams/`。archify 或 Chrome 失败时**构建仍成功**，该位置显示“图未生成”占位并打印警告 —— 收尾时要把警告告诉用户。`--no-diagrams` 只用缓存、不运行 archify。

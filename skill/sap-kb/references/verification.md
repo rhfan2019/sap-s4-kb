@@ -10,7 +10,7 @@
 > **【硬性】每条消息最多一个 abap-adt 调用；并行调用会被系统拒绝（session busy）。**
 > 等上一个调用的结果返回后，再在下一条消息里发下一个调用。已有两次运行违反此规则（一次在同一条消息里发了 7 个调用）。
 
-只有这些：`tableContents`（仅 CVERS）、`ddicElement`、`searchObject`、`getObjectSource`，加上 `readResultPage`（**只**用于翻阅上述允许调用的分页结果）和 `login`（会话过期时）。
+只有这些：`tableContents`（仅 CVERS）、`ddicElement`、`searchObject`、`getObjectSource`、`runQuery`（**仅** §1a 的三条字典元数据查询），加上 `readResultPage`（**只**用于翻阅上述允许调用的分页结果）和 `login`（会话过期时）。
 
 | 要核对的 | 调用 | 看什么 |
 |---|---|---|
@@ -23,6 +23,29 @@
 | BAdI / 增强点 | `searchObject`，`query: "MB_DOCUMENT_BADI"`，`objType: "SXSD"`（经典 BAdI 定义）；找不到再试 `objType: "ENHS"`（增强点 / 新 BAdI 所在的增强点） | 类型 `SXSD/XD` 或 `ENHS/XS` 及描述 |
 | 事务码 | `searchObject`，`query: "MIGO"`，`objType: "TRAN"` | 类型 `TRAN/T`、描述（如 MB5S = “Display List of GR/IR Balances”） |
 | BOR 对象类型 | `searchObject`，`query: "BUS2012"`，`objType: "SOBJ"` | 类型 `SOBJ/MO`、描述（如 Purchase Order） |
+
+### 1a 表的全部字段（DD03L / DD04T，用户 2026-12-03 允许）
+
+table 页的“全部字段”来自系统字典元数据。`runQuery` **只能**用下面三条 SQL，只替换表名 X（必须是本站要写的 SAP 标准表）；不能改成查别的表，更不能查业务数据或配置表。**不要加 ORDER BY**（这个接口加了会报语法错）；`rowNumber: 1000`；结果分页就按 §1.2 翻完。
+
+```sql
+-- Q1 字段
+SELECT position, depth, leng, decimals, fieldname && ';' && keyflag && ';' && rollname && ';' && checktable && ';' && datatype && ';' && precfield AS r FROM dd03l WHERE tabname = 'X' AND as4local = 'A' AND as4vers = '0000'
+-- Q2 中文短文本（Q3 英文：把 '1' 换成 'E'）
+SELECT rollname && ';' && ddtext AS r FROM dd04t WHERE ddlanguage = '1' AND as4local = 'A' AND as4vers = '0000' AND rollname IN ( SELECT rollname FROM dd03l WHERE tabname = 'X' AND as4local = 'A' )
+```
+
+结果**逐字**写进临时目录（不进仓库）：`X.fields.tsv`（每行 `POSITION<TAB>DEPTH<TAB>LENG<TAB>DECIMALS<TAB>R`）、`X.zh.txt`、`X.en.txt`（每行一个 R）。写完用 `wc -l` 核对行数等于查询返回行数。大表的结果很大：交给一个子代理做（一次 3–4 张表，子代理之间**串行**，因为 abap-adt 会话不能并发），主会话不要把结果读进上下文。
+
+然后生成 `content/table-fields/X.json`：
+
+```bash
+node build/src/cli.mjs import-fields --raw <临时目录> --release "S/4HANA 2020 (S4CORE 105)" X …
+```
+
+脚本按位置排序、去掉 `.INCLUDE`/`.APPEND` 标记行、**过滤客户字段**（字段名 ZZ/YY 开头、数据元素 Z/Y 开头、非 SAP 命名空间、Z/Y/CI_ 结构里的字段），说明取中文短文本、没有中文用英文。它会打印被过滤的字段名：逐个看一眼，确认没有误删 SAP 标准字段（误删时在 `build/src/importfields.mjs` 里修规则，不要手改 JSON）。被过滤的客户字段名只在对话里出现，绝不写进知识库。临时目录用完删除。
+
+生成后，`fields`（重点字段）里的每个字段名都必须在 `X.json` 里，否则构建报错。`X.json` 自身就是这些字段存在性的系统核对，`verified.items` 照旧写 `"X fields"`。
 
 ### 1.1 searchObject 参数
 
@@ -45,7 +68,7 @@
 1. `ddicElement`，`path: "<表>"`；有分页就按 §1.2 翻页，**找到需要的字段即停**。记下该字段的 `ddicDataElement`。
 2. 需要描述或取值时：`getObjectSource /sap/bc/adt/ddic/dataelements/<数据元素>` → 得到域名 → `getObjectSource /sap/bc/adt/ddic/domains/<域>` → 固定值。
 
-大结果很占上下文：**只核对页面实际写到的字段**，不要为“顺便看看”翻完整张大表。table 页的 `fields` 一般 8–20 个，翻到全部找齐即停。
+大结果很占上下文：**只核对页面实际写到的字段**，不要为“顺便看看”翻完整张大表。table 页的全部字段走 §1a，不要用 `ddicElement` 翻整张表。
 
 ### 1.4 其他注意
 
@@ -62,7 +85,7 @@
 
 ## 2. 禁止与客户对象
 
-- **禁止**调用任何写入/改变系统状态或执行代码的工具，包括但不限于：`setObjectSource`、`createObject`、`deleteObject`、`lock`/`unLock`、`activateObjects`/`activateByName`、所有 `transport*`/`createTransport*`、所有 `debugger*`、`runClass`、`runQuery`、`unitTestRun`、`createAtcRun`、`git*`/`pushRepo`/`stageRepo`、`publishServiceBinding`、`traces*`、`renameExecute`、`extractMethodExecute`。
+- **禁止**调用任何写入/改变系统状态或执行代码的工具，包括但不限于：`setObjectSource`、`createObject`、`deleteObject`、`lock`/`unLock`、`activateObjects`/`activateByName`、所有 `transport*`/`createTransport*`、所有 `debugger*`、`runClass`、`runQuery`（§1a 的三条字典查询除外）、`unitTestRun`、`createAtcRun`、`git*`/`pushRepo`/`stageRepo`、`publishServiceBinding`、`traces*`、`renameExecute`、`extractMethodExecute`。
 - **禁止**对 `CVERS` 以外的任何表/视图调用 `tableContents`（不读业务数据表，如 EKKO、EKBE、MATDOC、BKPF、LFA1 的内容；也不读配置表，如 T001、T008、T163B、T169G 的内容）。
 - **禁止**读客户配置、客户对象，以及 BAdI **实现**（只看 SAP 的 BAdI **定义**）。
 

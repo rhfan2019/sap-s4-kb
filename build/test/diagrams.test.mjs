@@ -311,3 +311,14 @@ test('ERD diagrams: served copy links entities to table pages; 图中对象 list
   assert.match(out, /<g id="node-T001" data-node-id="T001"><\/g>/);
   assert.match(r.embeds.get('p2p-tables'), /<nav class="diagram-links"[^>]*>.*<a href="table-EKKO\.html">EKKO<\/a>/s);
 });
+
+test('ERD attributes must exist in the table-fields list of their table page', () => {
+  const env = setup({ 'p2p-tables.erd.json': JSON.stringify({ entities: [{ id: 'EKKO', attributes: [{ name: 'EBELN' }, { name: 'GHOST' }] }] }, null, 1) });
+  const runner = ({ outHtml }) => fs.writeFileSync(outHtml, '<html><head></head><body></body></html>');
+  const pages = [page('proc-p2p-tables', 'p2p-tables', env.contentDir),
+    { id: 'table-EKKO', title: 'EKKO', file: 'x', allFields: { table: 'EKKO', fields: [{ name: 'EBELN' }] } }];
+  const r = renderDiagrams(pages, { ...env, runner });
+  assert.equal(r.errors.length, 1);
+  assert.match(r.errors[0].message, /EKKO 的字段 GHOST 不在系统字段清单/);
+  assert.ok(r.errors[0].line > 0);
+});

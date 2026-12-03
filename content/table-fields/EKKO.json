@@ -1,0 +1,1714 @@
+{
+ "table": "EKKO",
+ "release": "S/4HANA 2020 (S4CORE 105)",
+ "date": "2026-12-03",
+ "source": "DD03L/DD04T",
+ "fields": [
+  {
+   "name": "MANDT",
+   "key": true,
+   "rollname": "MANDT",
+   "checktable": "T000",
+   "type": "CLNT",
+   "length": 3,
+   "decimals": 0,
+   "text": "集团"
+  },
+  {
+   "name": "EBELN",
+   "key": true,
+   "rollname": "EBELN",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "采购凭证编号"
+  },
+  {
+   "name": "BUKRS",
+   "key": false,
+   "rollname": "BUKRS",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "公司代码"
+  },
+  {
+   "name": "BSTYP",
+   "key": false,
+   "rollname": "EBSTYP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购凭证类别"
+  },
+  {
+   "name": "BSART",
+   "key": false,
+   "rollname": "ESART",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "采购凭证类型"
+  },
+  {
+   "name": "BSAKZ",
+   "key": false,
+   "rollname": "BSAKZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购凭证类型的控制标识"
+  },
+  {
+   "name": "LOEKZ",
+   "key": false,
+   "rollname": "ELOEK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购凭证删除标识"
+  },
+  {
+   "name": "STATU",
+   "key": false,
+   "rollname": "ESTAK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购凭证的状态"
+  },
+  {
+   "name": "AEDAT",
+   "key": false,
+   "rollname": "ERDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "记录创建日期"
+  },
+  {
+   "name": "ERNAM",
+   "key": false,
+   "rollname": "ERNAM",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "创建对象的人员名称"
+  },
+  {
+   "name": "LASTCHANGEDATETIME",
+   "key": false,
+   "rollname": "CHANGEDATETIME",
+   "type": "DEC",
+   "length": 21,
+   "decimals": 7,
+   "text": "更改时戳"
+  },
+  {
+   "name": "PINCR",
+   "key": false,
+   "rollname": "PINCR",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "项目编号间隔"
+  },
+  {
+   "name": "LPONR",
+   "key": false,
+   "rollname": "LPONR",
+   "checktable": "EKPO",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "最后项目编号"
+  },
+  {
+   "name": "LIFNR",
+   "key": false,
+   "rollname": "ELIFN",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "供应商帐户号"
+  },
+  {
+   "name": "SPRAS",
+   "key": false,
+   "rollname": "SPRAS",
+   "checktable": "T002",
+   "type": "LANG",
+   "length": 1,
+   "decimals": 0,
+   "text": "语言代码"
+  },
+  {
+   "name": "ZTERM",
+   "key": false,
+   "rollname": "DZTERM",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "收付条件代码"
+  },
+  {
+   "name": "ZBD1T",
+   "key": false,
+   "rollname": "DZBDET",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "现金(提示付款)折扣天数"
+  },
+  {
+   "name": "ZBD2T",
+   "key": false,
+   "rollname": "DZBDET",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "现金(提示付款)折扣天数"
+  },
+  {
+   "name": "ZBD3T",
+   "key": false,
+   "rollname": "DZBDET",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "现金(提示付款)折扣天数"
+  },
+  {
+   "name": "ZBD1P",
+   "key": false,
+   "rollname": "DZBD1P",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 3,
+   "text": "现金折扣百分比 1"
+  },
+  {
+   "name": "ZBD2P",
+   "key": false,
+   "rollname": "DZBD2P",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 3,
+   "text": "现金折扣百分率 2"
+  },
+  {
+   "name": "EKORG",
+   "key": false,
+   "rollname": "EKORG",
+   "checktable": "T024E",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "采购组织"
+  },
+  {
+   "name": "EKGRP",
+   "key": false,
+   "rollname": "BKGRP",
+   "checktable": "T024",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "采购组"
+  },
+  {
+   "name": "WAERS",
+   "key": false,
+   "rollname": "WAERS",
+   "checktable": "TCURC",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "货币码"
+  },
+  {
+   "name": "WKURS",
+   "key": false,
+   "rollname": "WKURS",
+   "type": "DEC",
+   "length": 9,
+   "decimals": 5,
+   "text": "汇率"
+  },
+  {
+   "name": "KUFIX",
+   "key": false,
+   "rollname": "KUFIX",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "固定汇率标识"
+  },
+  {
+   "name": "BEDAT",
+   "key": false,
+   "rollname": "EBDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "采购凭证日期"
+  },
+  {
+   "name": "KDATB",
+   "key": false,
+   "rollname": "KDATB",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "有效起始日期"
+  },
+  {
+   "name": "KDATE",
+   "key": false,
+   "rollname": "KDATE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "有效截至日期"
+  },
+  {
+   "name": "BWBDT",
+   "key": false,
+   "rollname": "BWBDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "应用程序结算日期"
+  },
+  {
+   "name": "ANGDT",
+   "key": false,
+   "rollname": "ANGAB",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "投标/报价提交限期"
+  },
+  {
+   "name": "BNDDT",
+   "key": false,
+   "rollname": "EBNDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "报价约束期"
+  },
+  {
+   "name": "GWLDT",
+   "key": false,
+   "rollname": "MM_GWLDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "担保日期"
+  },
+  {
+   "name": "AUSNR",
+   "key": false,
+   "rollname": "AUSCH",
+   "checktable": "EKKO",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "招标号"
+  },
+  {
+   "name": "ANGNR",
+   "key": false,
+   "rollname": "ANGNR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "报价单编号"
+  },
+  {
+   "name": "IHRAN",
+   "key": false,
+   "rollname": "IHRAN",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "报价提交日期"
+  },
+  {
+   "name": "IHREZ",
+   "key": false,
+   "rollname": "IHREZ",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "贵方参考"
+  },
+  {
+   "name": "VERKF",
+   "key": false,
+   "rollname": "EVERK",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "供应商办公室的负责销售人员"
+  },
+  {
+   "name": "TELF1",
+   "key": false,
+   "rollname": "TELF0",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "供应商电话号码"
+  },
+  {
+   "name": "LLIEF",
+   "key": false,
+   "rollname": "LLIEF",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "供货商"
+  },
+  {
+   "name": "KUNNR",
+   "key": false,
+   "rollname": "KUNNR",
+   "checktable": "KNA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "客户编号"
+  },
+  {
+   "name": "ACTIVE_ID",
+   "key": false,
+   "rollname": "EBELN_AD",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "已激活采购凭证"
+  },
+  {
+   "name": "KONNR",
+   "key": false,
+   "rollname": "KONNR",
+   "checktable": "EKKO",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "重要的采购协议号"
+  },
+  {
+   "name": "ABGRU",
+   "key": false,
+   "rollname": "ABDUM",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "没有使用的字段"
+  },
+  {
+   "name": "AUTLF",
+   "key": false,
+   "rollname": "KMPLF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "对每个采购订单规定全部交货"
+  },
+  {
+   "name": "WEAKT",
+   "key": false,
+   "rollname": "WEAKT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：收货信息"
+  },
+  {
+   "name": "RESWK",
+   "key": false,
+   "rollname": "RESWK",
+   "checktable": "T001W",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "转储单的供应(发出)工厂"
+  },
+  {
+   "name": "LBLIF",
+   "key": false,
+   "rollname": "LBLIF",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "未使用的字段"
+  },
+  {
+   "name": "INCO1",
+   "key": false,
+   "rollname": "INCO1",
+   "checktable": "TINC",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "国际贸易条款（第 1 部分）"
+  },
+  {
+   "name": "INCO2",
+   "key": false,
+   "rollname": "INCO2",
+   "type": "CHAR",
+   "length": 28,
+   "decimals": 0,
+   "text": "国际贸易条款（第 2 部分）"
+  },
+  {
+   "name": "KTWRT",
+   "key": false,
+   "rollname": "KTWRT",
+   "type": "CURR",
+   "length": 15,
+   "decimals": 2,
+   "text": "按分配的标题范围的目标值"
+  },
+  {
+   "name": "DISTRIBUTIONTYPE",
+   "key": false,
+   "rollname": "MMPUR_DISTR_TYPE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购凭证的分配类型"
+  },
+  {
+   "name": "SUBMI",
+   "key": false,
+   "rollname": "SUBMI",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "汇总号"
+  },
+  {
+   "name": "KNUMV",
+   "key": false,
+   "rollname": "KNUMV",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "凭证条件号"
+  },
+  {
+   "name": "KALSM",
+   "key": false,
+   "rollname": "KALSM_D",
+   "checktable": "T683",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "过程（定价、输出控制、科目、细节、成本...）"
+  },
+  {
+   "name": "STAFO",
+   "key": false,
+   "rollname": "STAFO",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "用于统计更新的更新组"
+  },
+  {
+   "name": "LIFRE",
+   "key": false,
+   "rollname": "LIFRE",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "不同出票方"
+  },
+  {
+   "name": "EXNUM",
+   "key": false,
+   "rollname": "EXNUM",
+   "checktable": "EIKP",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "物料管理与销售和分销凭证中的外贸数据编号"
+  },
+  {
+   "name": "UNSEZ",
+   "key": false,
+   "rollname": "UNSEZ",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "我方参考"
+  },
+  {
+   "name": "LOGSY",
+   "key": false,
+   "rollname": "LOGSYSTEM",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "逻辑系统"
+  },
+  {
+   "name": "UPINC",
+   "key": false,
+   "rollname": "UPINC",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "子项目的项目编号间隔"
+  },
+  {
+   "name": "STAKO",
+   "key": false,
+   "rollname": "STAKO",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "含时间依赖条件的凭证"
+  },
+  {
+   "name": "FRGGR",
+   "key": false,
+   "rollname": "FRGGR",
+   "checktable": "T16FG",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "审批组"
+  },
+  {
+   "name": "FRGSX",
+   "key": false,
+   "rollname": "FRGSX",
+   "checktable": "T16FS",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "审批策略"
+  },
+  {
+   "name": "FRGKE",
+   "key": false,
+   "rollname": "FRGKE",
+   "checktable": "T16FB",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "批准标识：采购凭证"
+  },
+  {
+   "name": "FRGZU",
+   "key": false,
+   "rollname": "FRGZU",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "发布状态"
+  },
+  {
+   "name": "FRGRL",
+   "key": false,
+   "rollname": "FRGRL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "批准尚未完全生效"
+  },
+  {
+   "name": "LANDS",
+   "key": false,
+   "rollname": "LAND1_STML",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "纳税返回国家"
+  },
+  {
+   "name": "LPHIS",
+   "key": false,
+   "rollname": "LPHIS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "计划协议批准凭证标识"
+  },
+  {
+   "name": "ADRNR",
+   "key": false,
+   "rollname": "AD_ADDRNUM",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "地址号码"
+  },
+  {
+   "name": "STCEG_L",
+   "key": false,
+   "rollname": "STCEG_L",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "国家销售税ID编号"
+  },
+  {
+   "name": "STCEG",
+   "key": false,
+   "rollname": "STCEG",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "增值税注册号"
+  },
+  {
+   "name": "ABSGR",
+   "key": false,
+   "rollname": "ABSGR",
+   "checktable": "T165R",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "取消原因"
+  },
+  {
+   "name": "ADDNR",
+   "key": false,
+   "rollname": "ADDI_BELNR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "附加项目的凭证号"
+  },
+  {
+   "name": "KORNR",
+   "key": false,
+   "rollname": "KORNR",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "混合供应修正"
+  },
+  {
+   "name": "MEMORY",
+   "key": false,
+   "rollname": "MEMER",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购订单未完成"
+  },
+  {
+   "name": "PROCSTAT",
+   "key": false,
+   "rollname": "MEPROCSTATE",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "采购凭证处理状态"
+  },
+  {
+   "name": "PROCESS_INDICATOR",
+   "key": false,
+   "rollname": "MMPUR_PROCESS_INDICATOR",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "采购订单的流程标识"
+  },
+  {
+   "name": "RLWRT",
+   "key": false,
+   "rollname": "RLWRT",
+   "type": "CURR",
+   "length": 15,
+   "decimals": 2,
+   "text": "下达时的总计值"
+  },
+  {
+   "name": "CR_STAT",
+   "key": false,
+   "rollname": "CR_STAT",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "变更请求状态"
+  },
+  {
+   "name": "REVNO",
+   "key": false,
+   "rollname": "REVNO",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "采购的版本号"
+  },
+  {
+   "name": "SCMPROC",
+   "key": false,
+   "rollname": "SCMPROC",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "创建此采购订单的 SCM 过程"
+  },
+  {
+   "name": "REASON_CODE",
+   "key": false,
+   "rollname": "/SAPPSPRO/_GR_REASON_CODE",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "收货原因代码"
+  },
+  {
+   "name": "MEMORYTYPE",
+   "key": false,
+   "rollname": "MEMORYTYPE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "不完整性的类别"
+  },
+  {
+   "name": "RETTP",
+   "key": false,
+   "rollname": "RETTP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "保留标识"
+  },
+  {
+   "name": "RETPC",
+   "key": false,
+   "rollname": "RETPZ",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 2,
+   "text": "以百分比计的保留"
+  },
+  {
+   "name": "DPTYP",
+   "key": false,
+   "rollname": "ME_DPTYP",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "预付款标识"
+  },
+  {
+   "name": "DPPCT",
+   "key": false,
+   "rollname": "ME_DPPCNT",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 2,
+   "text": "预付款百分比"
+  },
+  {
+   "name": "DPAMT",
+   "key": false,
+   "rollname": "ME_DPAMNT",
+   "type": "CURR",
+   "length": 11,
+   "decimals": 2,
+   "text": "按凭证货币计的预付款金额"
+  },
+  {
+   "name": "DPDAT",
+   "key": false,
+   "rollname": "ME_DPDDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "预付款到期日"
+  },
+  {
+   "name": "MSR_ID",
+   "key": false,
+   "rollname": "MSR_PROCESS_ID",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "处理标识编号"
+  },
+  {
+   "name": "HIERARCHY_EXISTS",
+   "key": false,
+   "rollname": "HIERARCHY_EXISTS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "合同层次部分"
+  },
+  {
+   "name": "GROUPING_ID",
+   "key": false,
+   "rollname": "MMPUR_D_CC_GROUPING_ID",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "公司代码的分组标识"
+  },
+  {
+   "name": "PARENT_ID",
+   "key": false,
+   "rollname": "MMPUR_PARENT_DOCUMENT_ID",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "上级凭证标识"
+  },
+  {
+   "name": "THRESHOLD_EXISTS",
+   "key": false,
+   "rollname": "EX_RATE_THRESHOLD",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "存在汇率的临界值"
+  },
+  {
+   "name": "LEGAL_CONTRACT",
+   "key": false,
+   "rollname": "LEGAL_CONTRACT_ID",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "法律合同编号"
+  },
+  {
+   "name": "DESCRIPTION",
+   "key": false,
+   "rollname": "CONTRACT_DESCRIPTION",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "合同名称"
+  },
+  {
+   "name": "RELEASE_DATE",
+   "key": false,
+   "rollname": "RELEASE_DATE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "合同的审批日期"
+  },
+  {
+   "name": "VSART",
+   "key": false,
+   "rollname": "VERSART",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "装运类型"
+  },
+  {
+   "name": "HANDOVERLOC",
+   "key": false,
+   "rollname": "HANDOVER_LOC",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "货物实际移交地点"
+  },
+  {
+   "name": "SHIPCOND",
+   "key": false,
+   "rollname": "VSBED",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "装运条件"
+  },
+  {
+   "name": "INCOV",
+   "key": false,
+   "rollname": "INCOV",
+   "checktable": "TINCV",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "国际贸易条款版本"
+  },
+  {
+   "name": "INCO2_L",
+   "key": false,
+   "rollname": "INCO2_L",
+   "type": "CHAR",
+   "length": 70,
+   "decimals": 0,
+   "text": "国际贸易条款位置 1"
+  },
+  {
+   "name": "INCO3_L",
+   "key": false,
+   "rollname": "INCO3_L",
+   "type": "CHAR",
+   "length": 70,
+   "decimals": 0,
+   "text": "国际贸易条款位置 2"
+  },
+  {
+   "name": "GRWCU",
+   "key": false,
+   "rollname": "GRWCU",
+   "checktable": "*",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "外贸统计值货币"
+  },
+  {
+   "name": "INTRA_REL",
+   "key": false,
+   "rollname": "INTRA_REL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "与欧盟内部贸易统计报表相关"
+  },
+  {
+   "name": "INTRA_EXCL",
+   "key": false,
+   "rollname": "INTRA_EXCL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "自欧盟内部贸易统计报表中排除"
+  },
+  {
+   "name": "QTN_ERLST_SUBMSN_DATE",
+   "key": false,
+   "rollname": "QTN_ERLST_SUBMSN_DATE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "可以提交报价的起始日期"
+  },
+  {
+   "name": "FOLLOWON_DOC_CAT",
+   "key": false,
+   "rollname": "FOLLOWONDOCCAT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "后续采购凭证类别"
+  },
+  {
+   "name": "FOLLOWON_DOC_TYPE",
+   "key": false,
+   "rollname": "FOLLOWONDOCTYPE",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "后续采购凭证类型"
+  },
+  {
+   "name": "DUMMY_EKKO_INCL_EEW_PS",
+   "key": false,
+   "rollname": "EKKO_INCL_EEW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购凭证抬头可扩展性的数据元素"
+  },
+  {
+   "name": "EXTERNALSYSTEM",
+   "key": false,
+   "rollname": "MMPUR_EXTREFERENCESYSTEMID",
+   "type": "CHAR",
+   "length": 60,
+   "decimals": 0,
+   "text": "外部参考系统标识"
+  },
+  {
+   "name": "EXTERNALREFERENCEID",
+   "key": false,
+   "rollname": "MMPUR_EXTERNALREFERENCEID",
+   "type": "CHAR",
+   "length": 70,
+   "decimals": 0,
+   "text": "外部参考标识"
+  },
+  {
+   "name": "EXT_REV_TMSTMP",
+   "key": false,
+   "rollname": "MM_EXT_REV_TMSTMP",
+   "type": "DEC",
+   "length": 21,
+   "decimals": 7,
+   "text": "外部调用修订时戳"
+  },
+  {
+   "name": "ISEOPBLOCKED",
+   "key": false,
+   "rollname": "EOPBLOCKED",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务目的已完成"
+  },
+  {
+   "name": "ISAGED",
+   "key": false,
+   "rollname": "MMPUR_ISAGED",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "凭证已老化"
+  },
+  {
+   "name": "FORCE_ID",
+   "key": false,
+   "rollname": "/ISDFPS/FORCE_ID",
+   "type": "CHAR",
+   "length": 32,
+   "decimals": 0,
+   "text": "Internal Key for Force Element"
+  },
+  {
+   "name": "FORCE_CNT",
+   "key": false,
+   "rollname": "/ISDFPS/FORCE_CNT",
+   "type": "NUMC",
+   "length": 6,
+   "decimals": 0,
+   "text": "Internal (Version) Counter"
+  },
+  {
+   "name": "RELOC_ID",
+   "key": false,
+   "rollname": "/ISDFPS/RELOC_ID",
+   "checktable": "/ISDFPS/REL",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "Relocation ID"
+  },
+  {
+   "name": "RELOC_SEQ_ID",
+   "key": false,
+   "rollname": "/ISDFPS/RELOC_SEQ_ID",
+   "checktable": "/ISDFPS/RELSEQ",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "Relocation Step ID"
+  },
+  {
+   "name": "SOURCE_LOGSYS",
+   "key": false,
+   "rollname": "LOGSYS",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "逻辑系统"
+  },
+  {
+   "name": "FSH_TRANSACTION",
+   "key": false,
+   "rollname": "FSH_TRANSACTION",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "事务编号"
+  },
+  {
+   "name": "FSH_ITEM_GROUP",
+   "key": false,
+   "rollname": "FSH_ITEM_GROUP",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "项目组"
+  },
+  {
+   "name": "FSH_VAS_LAST_ITEM",
+   "key": false,
+   "rollname": "FSH_VAS_LAST_ITEM",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "最后一个增值服务项目编号"
+  },
+  {
+   "name": "FSH_OS_STG_CHANGE",
+   "key": false,
+   "rollname": "FSH_OS_STG_CHANGE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "订单计划策略字段已手动更改"
+  },
+  {
+   "name": "TMS_REF_UUID",
+   "key": false,
+   "rollname": "TMS_REF_UUID",
+   "type": "CHAR",
+   "length": 22,
+   "decimals": 0,
+   "text": "运输管理的参考 UUID"
+  },
+  {
+   "name": "ZAPCGK",
+   "key": false,
+   "rollname": "/ILE/TAPCGK",
+   "checktable": "/ILE/TV01",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "Annexing package key"
+  },
+  {
+   "name": "APCGK_EXTEND",
+   "key": false,
+   "rollname": "/ILE/TAPCGK_EXT",
+   "type": "NUMC",
+   "length": 10,
+   "decimals": 0,
+   "text": "Extended key for annexing package"
+  },
+  {
+   "name": "ZBAS_DATE",
+   "key": false,
+   "rollname": "/ILE/TBASDATE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "Base Date"
+  },
+  {
+   "name": "ZADATTYP",
+   "key": false,
+   "rollname": "/ILE/TADATTYP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Annexing Date Type"
+  },
+  {
+   "name": "ZSTART_DAT",
+   "key": false,
+   "rollname": "/ILE/TASDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "Annexing start date"
+  },
+  {
+   "name": "Z_DEV",
+   "key": false,
+   "rollname": "/ILE/TMPERC",
+   "type": "DEC",
+   "length": 6,
+   "decimals": 3,
+   "text": "deviation percentage"
+  },
+  {
+   "name": "ZINDANX",
+   "key": false,
+   "rollname": "/ILE/TMANIND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "indicator for annexed order type"
+  },
+  {
+   "name": "ZLIMIT_DAT",
+   "key": false,
+   "rollname": "/ILE/TALDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "Annexing limit date (purchasing)"
+  },
+  {
+   "name": "NUMERATOR",
+   "key": false,
+   "rollname": "CHAR20",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "字符 20"
+  },
+  {
+   "name": "HASHCAL_BDAT",
+   "key": false,
+   "rollname": "/ILE/HASHCAL_BDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "\"The general acountant method\" New base date."
+  },
+  {
+   "name": "HASHCAL",
+   "key": false,
+   "rollname": "/ILE/MTG_CHASHCAL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Accountant general method"
+  },
+  {
+   "name": "NEGATIVE",
+   "key": false,
+   "rollname": "/ILE/NEGATIVE_ANNEXING",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Do not allow negative annexing"
+  },
+  {
+   "name": "HASHCAL_EXISTS",
+   "key": false,
+   "rollname": "EKORG",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "采购组织"
+  },
+  {
+   "name": "KNOWN_INDEX",
+   "key": false,
+   "rollname": "/ILE/KNOWN_INDEX_ANX",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Known Index indicator in /ILE/T_ANNEXING_CALCULATION Func"
+  },
+  {
+   "name": "POSTAT",
+   "key": false,
+   "rollname": "ADSPC_POSTAT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "S1POSTAT 消息的标志"
+  },
+  {
+   "name": "VZSKZ",
+   "key": false,
+   "rollname": "VZSKZ",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "利息标识"
+  },
+  {
+   "name": "FSH_SNST_STATUS",
+   "key": false,
+   "rollname": "FSH_SNST_STATUS",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "快照状态"
+  },
+  {
+   "name": "PROCE",
+   "key": false,
+   "rollname": "PFM_01NUMPROCEDIMENTO",
+   "checktable": "PFM_01TD04",
+   "type": "NUMC",
+   "length": 9,
+   "decimals": 0,
+   "text": "Procedure number"
+  },
+  {
+   "name": "CONC",
+   "key": false,
+   "rollname": "PFM_01CONCURSO",
+   "checktable": "PFM_01TP12",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "Adjustment/contest"
+  },
+  {
+   "name": "CONT",
+   "key": false,
+   "rollname": "PFM_01CONTRATO",
+   "checktable": "PFM_01TP13",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "Contract"
+  },
+  {
+   "name": "COMP",
+   "key": false,
+   "rollname": "PFM_01COMPETENCIA",
+   "checktable": "PFM_01TP14",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "Legal competence"
+  },
+  {
+   "name": "OUTR",
+   "key": false,
+   "rollname": "PFM_01OUTROS",
+   "checktable": "PFM_01TP15",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "Miscellaneous"
+  },
+  {
+   "name": "DESP",
+   "key": false,
+   "rollname": "PFM_01DESPACHO",
+   "type": "CHAR",
+   "length": 100,
+   "decimals": 0,
+   "text": "Despatch"
+  },
+  {
+   "name": "DESP_DAT",
+   "key": false,
+   "rollname": "DATUM",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "日期"
+  },
+  {
+   "name": "DESP_CARGO",
+   "key": false,
+   "rollname": "PFM_01CARGO",
+   "checktable": "PFM_01TP16",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "Job"
+  },
+  {
+   "name": "PARE",
+   "key": false,
+   "rollname": "PFM_01PARECER",
+   "type": "CHAR",
+   "length": 100,
+   "decimals": 0,
+   "text": "Assessment"
+  },
+  {
+   "name": "PARE_DAT",
+   "key": false,
+   "rollname": "DATUM",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "日期"
+  },
+  {
+   "name": "PARE_CARGO",
+   "key": false,
+   "rollname": "PFM_01CARGO",
+   "checktable": "PFM_01TP16",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "Job"
+  },
+  {
+   "name": "PFM_CONTRACT",
+   "key": false,
+   "rollname": "PFM_CONTRACT",
+   "type": "NUMC",
+   "length": 8,
+   "decimals": 0,
+   "text": "PTFM: Contract in Purchasing process"
+  },
+  {
+   "name": "POHF_TYPE",
+   "key": false,
+   "rollname": "WRF_POHF_TYPE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "季节采购订单处理的凭证"
+  },
+  {
+   "name": "EQ_EINDT",
+   "key": false,
+   "rollname": "WRF_POHF_EQ_EINDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "交货日期表头：全部项目具有相同的交货日期"
+  },
+  {
+   "name": "EQ_WERKS",
+   "key": false,
+   "rollname": "WRF_POHF_EQ_EWERK",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "工厂表头：全部项目具有相同的接收工厂"
+  },
+  {
+   "name": "FIXPO",
+   "key": false,
+   "rollname": "WRF_POHF_FIXPO",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "公司交易标识"
+  },
+  {
+   "name": "EKGRP_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_EKGRP_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑采购组"
+  },
+  {
+   "name": "WERKS_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_WERKS_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑工厂"
+  },
+  {
+   "name": "CONTRACT_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_CONTRACT_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑合同"
+  },
+  {
+   "name": "PSTYP_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_PSTYP_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑项目类别"
+  },
+  {
+   "name": "FIXPO_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_FIXPO_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑固定日期采购标识"
+  },
+  {
+   "name": "KEY_ID_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_KEY_ID_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑预算"
+  },
+  {
+   "name": "AUREL_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_AUREL_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑分配表相关性"
+  },
+  {
+   "name": "DELPER_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_DELPER_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑交付期"
+  },
+  {
+   "name": "EINDT_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_EINDT_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑交货日期"
+  },
+  {
+   "name": "LTSNR_ALLOW",
+   "key": false,
+   "rollname": "WRF_POHF_LTSNR_ALLOW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "包括供应商子范围"
+  },
+  {
+   "name": "OTB_LEVEL",
+   "key": false,
+   "rollname": "WRF_POTB_CHECK_LEVEL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "OTB 检查级别"
+  },
+  {
+   "name": "OTB_COND_TYPE",
+   "key": false,
+   "rollname": "WRF_POTB_COND_TYPE",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "OTB 条件类型"
+  },
+  {
+   "name": "KEY_ID",
+   "key": false,
+   "rollname": "WRF_BUDG_KEY_ID",
+   "type": "NUMC",
+   "length": 16,
+   "decimals": 0,
+   "text": "预算的唯一编号"
+  },
+  {
+   "name": "OTB_VALUE",
+   "key": false,
+   "rollname": "WRF_POTB_VALUE",
+   "type": "CURR",
+   "length": 17,
+   "decimals": 2,
+   "text": "必需的预算"
+  },
+  {
+   "name": "OTB_CURR",
+   "key": false,
+   "rollname": "WRF_POTB_CURRENCY",
+   "checktable": "*",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "OTB 货币"
+  },
+  {
+   "name": "OTB_RES_VALUE",
+   "key": false,
+   "rollname": "WRF_POTB_RES_VALUE",
+   "type": "CURR",
+   "length": 17,
+   "decimals": 2,
+   "text": "保留 OTB-相关采购凭证的预算"
+  },
+  {
+   "name": "OTB_SPEC_VALUE",
+   "key": false,
+   "rollname": "WRF_POTB_SPECIAL_VALUE",
+   "type": "CURR",
+   "length": 17,
+   "decimals": 2,
+   "text": "特殊发布预算"
+  },
+  {
+   "name": "SPR_RSN_PROFILE",
+   "key": false,
+   "rollname": "WRF_POTB_SPR_RSN_PROFILE",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "OTB 特别审批的参数文件原因"
+  },
+  {
+   "name": "BUDG_TYPE",
+   "key": false,
+   "rollname": "WRF_BUDG_TYPE",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "预算类型"
+  },
+  {
+   "name": "OTB_STATUS",
+   "key": false,
+   "rollname": "WRF_POTB_STATUS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "OTB 检查状态"
+  },
+  {
+   "name": "OTB_REASON",
+   "key": false,
+   "rollname": "WRF_POTB_STATUS_REASON",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "OTB 检查状态的原因标识"
+  },
+  {
+   "name": "CHECK_TYPE",
+   "key": false,
+   "rollname": "WRF_BUDG_OTB_CHECK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "OTB 检查的类型"
+  },
+  {
+   "name": "CON_OTB_REQ",
+   "key": false,
+   "rollname": "WRF_POTB_CON_REQ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "OTB 相关的合同"
+  },
+  {
+   "name": "CON_PREBOOK_LEV",
+   "key": false,
+   "rollname": "WRF_POTB_PREBOOK_LEVEL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "合同的 OTB 标识级别"
+  },
+  {
+   "name": "CON_DISTR_LEV",
+   "key": false,
+   "rollname": "WRF_POTB_DISTRIB_LEVEL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "使用目标值或项目数据分配"
+  }
+ ]
+}

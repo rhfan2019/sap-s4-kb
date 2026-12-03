@@ -198,6 +198,26 @@ function badLinkErrors(relJson, text, bad) {
   });
 }
 
+/** ERD attributes must exist in the entity's system field list (table-fields/<id>.json), when that list exists. */
+function erdFieldErrors(d, json, pages, text) {
+  if (d.type !== 'erd' || !Array.isArray(json?.entities)) return [];
+  const byLower = new Map(pages.filter(p => p.allFields).map(p => [p.id.toLowerCase(), p.allFields]));
+  const lines = text.split(/\r?\n/);
+  const out = [];
+  for (const e of json.entities) {
+    const all = typeof e?.id === 'string' && byLower.get(`table-${e.id}`.toLowerCase());
+    if (!all) continue;
+    const names = new Set(all.fields.map(f => f.name.toLowerCase()));
+    for (const a of Array.isArray(e.attributes) ? e.attributes : [])
+      if (a?.name && !names.has(String(a.name).toLowerCase())) {
+        const i = lines.findIndex(x => x.includes(JSON.stringify(a.name)));
+        const message = `ERD 实体 ${e.id} 的字段 ${a.name} 不在系统字段清单 table-fields/${all.table}.json 中`;
+        out.push(i >= 0 ? { file: d.file, line: i + 1, message } : { file: d.file, message });
+      }
+  }
+  return out;
+}
+
 /** Only the dead-link check (for `check`, which does not render). */
 export function checkDiagramLinks(pages, { contentDir }) {
   return scan(pages, contentDir).flatMap(d => d.errors);
@@ -236,7 +256,7 @@ function scan(pages, contentDir) {
     d.links = diagramLinks(json).filter(l => !hrefProblem(l.href, pageIds));
     d.entityLinks = d.type === 'erd' ? erdEntityLinks(json, pageIds) : [];
     for (const l of d.entityLinks) if (!d.links.some(x => x.href === l.href)) d.links.push({ href: l.href, label: l.id });
-    d.errors = badLinkErrors(d.file, text, bad);
+    d.errors = [...badLinkErrors(d.file, text, bad), ...erdFieldErrors(d, json, pages, text)];
     return d;
   });
 }
