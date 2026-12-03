@@ -51,8 +51,8 @@ export function loadContent(contentDir) {
   const seen = new Map();
   const seenLower = new Map();
   for (const p of pages) {
-    if (RESERVED_IDS.includes(p.id) || p.id.startsWith('dia-'))
-      err(p.file, `id "${p.id}" 是保留名，会与站点输出文件冲突（保留：${RESERVED_IDS.join('、')}，以及以 dia- 开头的 id）`, 1);
+    if (RESERVED_IDS.includes(p.id.toLowerCase()) || p.id.toLowerCase().startsWith('dia-'))
+      err(p.file, `id "${p.id}" 是保留名，会与站点输出文件冲突（保留：${RESERVED_IDS.join('、')}，以及以 dia- 开头的 id，不分大小写）`, 1);
     if (seen.has(p.id)) err(p.file, `id "${p.id}" 重复，另见 ${seen.get(p.id)}`, 1);
     else {
       seen.set(p.id, p.file);

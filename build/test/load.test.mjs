@@ -60,7 +60,7 @@ function tmpContent(files) {
 const page = (id, type = 'concept') => `---\nid: ${id}\ntype: ${type}\ntitle: T ${id}\nsummary: S\n---\n正文\n`;
 
 test('reserved output names are rejected as page ids', () => {
-  for (const id of ['index', 'search-index', 'dia-foo']) {
+  for (const id of ['index', 'search-index', 'dia-foo', 'Index', 'Dia-Foo']) {
     const r = loadContent(tmpContent({ [`concept/${id}.md`]: page(id) }));
     assert.ok(hasErr(r, new RegExp(`${id}\\.md$`), /保留|冲突/), id);
   }

@@ -13,7 +13,7 @@ content/
 ```
 
 - 页面文件名 = `<id>.md`，放在与 `type` 同名的目录里（目录与 `type` 不一致 → 构建错误）。
-- 输出为 `site/<id>.html`。id 不得为 `index`、`search-index`，不得以 `dia-` 开头，也不得与其他页面 id 仅大小写不同，否则构建报错。
+- 输出为 `site/<id>.html`。id 不得为 `index`、`search-index`，不得以 `dia-` 开头（以上均不分大小写），也不得与其他页面 id 仅大小写不同，否则构建报错。
 
 ## 2. 页面 id
 
