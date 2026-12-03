@@ -1,0 +1,7 @@
+{
+  "name": "sap-kb-build",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": { "marked": "^12.0.0", "yaml": "^2.5.0" }
+}

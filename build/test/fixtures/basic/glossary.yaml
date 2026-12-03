@@ -1,0 +1,2 @@
+- { term: "GR/IR", aliases: ["GR/IR 清账科目"], def: "收货/发票收据清账科目", link: concept-grir }
+- { term: "三单匹配", def: "订单、收货、发票三方匹配" }
