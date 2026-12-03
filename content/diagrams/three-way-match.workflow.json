@@ -1,0 +1,34 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "三单匹配：订单 + 收货 + 发票 → 付款或冻结",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "dia-three-way-match.html",
+    "legend": { "mode": "hidden" }
+  },
+  "lanes": [
+    { "id": "docs", "label": "三样单据" },
+    { "id": "check", "label": "发票校验" },
+    { "id": "after", "label": "结果" }
+  ],
+  "mainPath": ["po", "gr", "inv", "match", "ok"],
+  "nodes": [
+    { "id": "po", "lane": "docs", "col": 0, "type": "external", "label": "采购订单 PO", "sublabel": "约定数量和单价" },
+    { "id": "gr", "lane": "docs", "col": 1, "type": "backend", "label": "收货 GR", "sublabel": "实际到了多少" },
+    { "id": "inv", "lane": "docs", "col": 2, "type": "frontend", "label": "供应商发票", "sublabel": "要收多少钱" },
+    { "id": "match", "lane": "check", "col": 2, "type": "security", "label": "MIRO 核对", "sublabel": "数量、价格比一比", "href": "tcode-MIRO.html" },
+    { "id": "ok", "lane": "after", "col": 2, "type": "database", "label": "可付款", "sublabel": "差异在容差内" },
+    { "id": "blocked", "lane": "after", "col": 3, "type": "messagebus", "label": "冻结付款", "sublabel": "差异超出容差" },
+    { "id": "release", "lane": "check", "col": 3, "type": "backend", "label": "MRBR 解除冻结", "sublabel": "核实后放行", "href": "tcode-MRBR.html" }
+  ],
+  "edges": [
+    { "id": "po-gr", "from": "po", "to": "gr", "label": "货到了" },
+    { "id": "gr-inv", "from": "gr", "to": "inv", "label": "发票到了" },
+    { "id": "inv-match", "from": "inv", "to": "match", "label": "登记发票" },
+    { "id": "match-ok", "from": "match", "to": "ok", "label": "对得上" },
+    { "id": "match-blocked", "from": "match", "to": "blocked", "label": "差太多", "variant": "dashed" },
+    { "id": "blocked-release", "from": "blocked", "to": "release", "variant": "dashed" }
+  ]
+}

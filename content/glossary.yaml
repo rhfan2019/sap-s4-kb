@@ -20,3 +20,6 @@
 - { term: "应付账款", aliases: ["Accounts Payable", "AP"], def: "公司欠供应商、还没付的钱。记在供应商账上，付款后减少。" }
 - { term: "抬头", aliases: ["Header"], def: "一张单据的“表头”部分：整张单子共用的信息，如单号、日期、供应商。" }
 - { term: "行项目", aliases: ["Item", "Line Item"], def: "一张单据里的每一行明细，例如订单第 10 行买什么、买多少。" }
+- { term: "三单匹配", aliases: ["Three-Way Match", "3-way match", "三方匹配"], def: "付钱给供应商之前，把采购订单（订了什么价）、收货（到了多少）、发票（要收多少钱）三样东西放在一起核对，对得上才放心付款。", link: concept-three-way-match }
+- { term: "容差", aliases: ["Tolerance", "容差范围", "Tolerance Limit"], def: "允许的“误差范围”：差异在这个范围内，系统就当作对上了；超出范围，系统就会提醒或拦住。" }
+- { term: "冻结付款", aliases: ["Payment Block", "付款冻结", "Blocked for Payment"], def: "给一笔应付款打上“先别付”的标记。发票照样记账，但自动付款时会跳过它，直到有人解除冻结。" }

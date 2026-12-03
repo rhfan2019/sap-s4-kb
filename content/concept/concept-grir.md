@@ -5,7 +5,7 @@ title: GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)
 summary: GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。
 aliases: [GR/IR, GR/IR 清账科目, 收货发票暂估, GR/IR clearing account, WE/RE]
 prereqs: [basics-documents]
-related: [table-EKBE]
+related: [table-EKBE, concept-three-way-match]
 diagram: grir-flow
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
