@@ -10,8 +10,8 @@
 - { term: "借方", aliases: ["借", "Debit"], def: "复式记账中每笔分录的左边一栏。资产、费用增加记在借方。", link: basics-double-entry }
 - { term: "贷方", aliases: ["贷", "Credit"], def: "复式记账中每笔分录的右边一栏。负债增加（例如欠供应商的钱）记在贷方。", link: basics-double-entry }
 - { term: "科目", aliases: ["总账科目", "G/L Account"], def: "账本里的一个分类栏目，例如“库存”“应付账款”。每笔钱都要记到某个科目上。" }
-- { term: "供应商", aliases: ["Supplier", "Vendor"], def: "卖东西给公司的一方。供应商资料属于主数据。" }
-- { term: "物料", aliases: ["Material"], def: "公司买卖或使用的东西（原料、零件、商品等）。物料资料是主数据。" }
+- { term: "供应商", aliases: ["Supplier", "Vendor"], def: "卖东西给公司的一方。供应商资料属于主数据。", link: obj-business-partner }
+- { term: "物料", aliases: ["Material"], def: "公司买卖或使用的东西（原料、零件、商品等）。物料资料是主数据。", link: obj-material }
 - { term: "物料凭证", aliases: ["Material Document"], def: "收货、发货等货物移动过账后生成的凭证，证明“货动了”。" }
 - { term: "会计凭证", aliases: ["Accounting Document"], def: "记录“钱怎么记账”的凭证，每行写明哪个科目、借方还是贷方、多少钱。" }
 - { term: "清账", aliases: ["Clearing"], def: "把一个科目里互相对应的借方和贷方配对并标为已结清。", link: basics-double-entry }
@@ -42,3 +42,17 @@
 - { term: "负债", aliases: ["Liability", "Liabilities"], def: "公司欠别人、将来要还的钱或义务，例如欠供应商的货款。" }
 - { term: "费用", aliases: ["Expense", "Expenses"], def: "公司为做生意花掉、不会再回来的钱，例如房租、办公用品。" }
 - { term: "未清项", aliases: ["Open Item", "未清项目"], def: "还没有被清账的记账行，例如一张还没付钱的供应商发票。清账后它就变成“已清项”。", link: basics-double-entry }
+- { term: "业务伙伴", aliases: ["Business Partner", "BP", "商业伙伴"], def: "S/4HANA 里统一登记“和公司打交道的人或组织”的主数据：同一个伙伴可以同时扮演供应商、客户等多个角色，名称地址只录一次。", link: obj-business-partner }
+- { term: "业务伙伴角色", aliases: ["BP Role", "BP 角色"], def: "给业务伙伴贴的“身份标签”，例如“供应商”。贴上哪个角色，就能维护这个身份需要的那部分资料。" }
+- { term: "CVI", aliases: ["Customer/Vendor Integration", "客户/供应商集成"], def: "S/4HANA 里的一套同步机制：在业务伙伴上维护供应商（或客户）资料后，系统自动把数据写进传统的供应商（或客户）主数据表。" }
+- { term: "物料类型", aliases: ["Material Type"], def: "给物料分大类的代码（例如原材料、非库存物料），它决定这个物料能维护哪些资料、编号怎么取、要不要管库存数量和金额。具体有哪些类型由配置决定。" }
+- { term: "物料组", aliases: ["Material Group"], def: "把相似物料归在一起的分组代码（例如“办公用品”），常用于统计和采购分工。" }
+- { term: "基本计量单位", aliases: ["Base Unit of Measure", "基本单位"], def: "系统内部记这个物料数量用的单位（例如“个”“千克”）。库存数量都按它来记；采购时可以用别的单位，系统再换算。" }
+- { term: "采购信息记录", aliases: ["Purchasing Info Record", "信息记录", "Info Record", "PIR"], def: "记录“某个供应商供应某个物料”的采购资料（价格、交货天数等）的主数据。下采购订单时，系统可以从这里带出默认价格。", link: obj-info-record }
+- { term: "采购申请", aliases: ["Purchase Requisition", "PR", "请购单"], def: "公司内部某个部门交给采购部的“请帮我买”的申请单：要什么、要多少、什么时候要。它只在公司内部流转，不发给供应商。", link: obj-purchase-requisition }
+- { term: "下达", aliases: ["Release", "审批", "批准"], def: "SAP 采购里的“批准”：需要审批的单据被批准（下达）之后，才能继续往下处理，例如把采购申请转成采购订单。" }
+- { term: "物料需求计划", aliases: ["MRP", "Material Requirements Planning"], def: "系统按库存和需求自动算“什么东西、什么时候、缺多少”的计划功能，算出来的缺口可以自动变成采购申请。" }
+- { term: "账户分配", aliases: ["Account Assignment"], def: "说明这笔采购的费用记到谁头上，例如记到某个部门的成本中心（成本中心 = 公司内部按部门归集费用的单位）。不入库、直接用掉的东西通常要填。" }
+- { term: "BAPI", aliases: ["Business API"], def: "SAP 提供给程序调用的标准接口（一种功能模块）。写程序时调用它来创建、修改或读取业务数据，不用在界面上一步步手工操作。" }
+- { term: "BAdI", aliases: ["Business Add-In"], def: "SAP 在标准程序里预留的“插槽”：客户可以在这里写自己的代码（如额外检查），不用修改 SAP 标准程序。" }
+- { term: "功能模块", aliases: ["Function Module", "FM", "函数模块"], def: "ABAP 里可被其他程序调用的一段公共程序，有固定的输入输出参数，像编程里的“函数”。" }
