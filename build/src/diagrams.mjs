@@ -108,7 +108,10 @@ function hrefProblem(href, pageIds) {
 
 /** Figure + accessible fallback: a "图中对象" list of plain top-level links to every linked node. */
 function embedHtml(id, title, links) {
-  const figure = `<figure class="diagram"><iframe class="diagram-frame" src="dia-${id}.html" title="${esc(title)} 流程图" loading="lazy"></iframe>`
+  // The overlay (unhidden by site.js) keeps wheel/touch scrolling on the page until the reader clicks into the diagram.
+  const figure = `<figure class="diagram"><div class="diagram-stage">`
+    + `<iframe class="diagram-frame" src="dia-${id}.html" title="${esc(title)} 流程图" loading="lazy"></iframe>`
+    + `<button type="button" class="diagram-overlay" hidden><span class="diagram-overlay-hint">点击以操作图</span></button></div>`
     + `<figcaption><a href="dia-${id}.html">全屏打开</a></figcaption></figure>`;
   if (!links.length) return figure;
   return `${figure}<nav class="diagram-links" aria-label="图中对象"><span class="diagram-links-label">图中对象</span>`

@@ -202,6 +202,20 @@ sup a { font-size: 0.75em; padding: 0 0.1em; }
   display: block; width: 100%; height: 80vh; min-height: 520px; border: none;
   border-radius: var(--radius); box-shadow: var(--shadow); background: var(--panel);
 }
+.diagram-stage { position: relative; }
+.diagram-overlay {
+  position: absolute; inset: 0; width: 100%; margin: 0; padding: 0 0 1rem;
+  display: flex; align-items: flex-end; justify-content: center;
+  border: none; border-radius: var(--radius); background: transparent; cursor: pointer; font: inherit;
+}
+.diagram-overlay[hidden] { display: none; }
+.diagram-overlay-hint {
+  padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.85rem;
+  color: var(--text); background: var(--header-bg); border: 1px solid var(--panel-border); box-shadow: var(--shadow);
+  opacity: 0; transition: opacity 0.15s;
+}
+.diagram-overlay:hover .diagram-overlay-hint, .diagram-overlay:focus-visible .diagram-overlay-hint { opacity: 1; }
+.diagram-overlay:focus-visible { outline-offset: -2px; }
 .diagram figcaption { margin-top: 0.4rem; text-align: right; font-size: 0.85rem; }
 .diagram-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-size: 0.9rem; }
 .diagram-links-label { color: var(--text-muted); margin-right: 0.2rem; }

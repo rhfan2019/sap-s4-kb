@@ -1,5 +1,10 @@
 import { marked } from 'marked';
 
+/** Block-level placeholder left in renderBody's html where `<!-- diagram -->` stood (see diagramSlot). */
+export const DIAGRAM_SLOT = '<!--\uE000diagram-slot\uE001-->';
+const DIAGRAM_MARKER = /^ {0,3}<!--\s*diagram\s*-->\s*$/;
+const HOLDER = /\uE000(\d+)\uE001/g;
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const TOKEN = new RegExp([
@@ -43,7 +48,7 @@ export function renderBody(page, ctx) {
   for (const g of glossary) for (const t of [g.term, ...(g.aliases ?? [])]) if (!termMap.has(t)) termMap.set(t, g);
 
   let reviewedOpen = null; // { rid, line }
-  const place = html => { holders.push(html); return `${holders.length - 1}`; };
+  const place = html => { holders.push(html); return `\uE000${holders.length - 1}\uE001`; };
 
   const handle = (m, line) => {
     const fail = msg => { errors.push({ file: page.file, line, message: msg }); return place(''); };
@@ -75,7 +80,12 @@ export function renderBody(page, ctx) {
       }
       return fail(`术语 {{${x}}} 在术语表和表字段中都找不到`);
     }
-    if (unv !== undefined) return place(`<mark class="unverified" title="待核实">${esc(unv)}</mark>`);
+    if (unv !== undefined) {
+      if (/<!--\s*\/?reviewed/.test(unv)) return fail('待核实标记 {?…?} 内不能包含 reviewed 标记');
+      // Inner markup goes through the same token handling; plain text is escaped, then nested holders are resolved.
+      const inner = esc(unv.replace(TOKEN, (...a) => handle(a, line))).replace(HOLDER, (_, i) => holders[Number(i)]);
+      return place(`<mark class="unverified" title="待核实">${inner}</mark>`);
+    }
     if (src !== undefined) {
       const n = Number(src);
       if (n < 1 || n > page.sources.length) return fail(`出处 [src:${n}] 越界（本页共 ${page.sources.length} 个出处）`);
@@ -95,6 +105,7 @@ export function renderBody(page, ctx) {
   };
 
   let fence = null;
+  let diagramLine = null;
   const lines = page.body.split('\n').map((text, idx) => {
     const line = page.bodyStartLine + idx;
     const fm = /^\s{0,3}(`{3,}|~{3,})/.exec(text);
@@ -104,6 +115,13 @@ export function renderBody(page, ctx) {
     }
     if (fence) { if (fm && fm[1][0] === fence[0] && fm[1].length >= fence.length) fence = null; return text; }
     if (fm) { fence = fm[1]; return text; }
+    if (DIAGRAM_MARKER.test(text)) {
+      if (diagramLine !== null) errors.push({ file: page.file, line, message: `<!-- diagram --> 只能出现一次（第 ${diagramLine} 行已有）` });
+      else if (!page.diagram) errors.push({ file: page.file, line, message: '<!-- diagram --> 标记所在页面没有 diagram 字段' });
+      else if (reviewedOpen) errors.push({ file: page.file, line, message: '<!-- diagram --> 不能放在 reviewed 块内' });
+      else { diagramLine = line; return DIAGRAM_SLOT; }
+      return '';
+    }
     return splitInlineCode(text).map(seg =>
       seg.code ? seg.text : seg.text.replace(TOKEN, (...a) => handle(a, line))).join('');
   });
@@ -111,6 +129,6 @@ export function renderBody(page, ctx) {
     errors.push({ file: page.file, line: reviewedOpen.line, message: `reviewed 块 "${reviewedOpen.rid}" 没有结束标记 <!-- /reviewed -->` });
 
   let html = marked.parse(lines.join('\n'), { gfm: true });
-  html = html.replace(/(\d+)/g, (_, i) => holders[Number(i)]);
-  return { html, links, errors };
+  html = html.replace(HOLDER, (_, i) => holders[Number(i)]);
+  return { html, links, errors, diagramSlot: diagramLine !== null };
 }

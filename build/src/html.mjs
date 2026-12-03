@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DIAGRAM_SLOT } from './markup.mjs';
 
 export const DIAGRAM_MISSING = '<div class="diagram-missing">图未生成</div>';
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -81,6 +82,22 @@ export function pageSections(page, { pagesById, backlinks, diagramHtml }) {
   s.backlinks = backlinks.length ? section('backlinks', '被这些页面引用', linkList(backlinks)) : '';
   return s;
 }
+
+const BODY_OPEN = '<article class="card body">', BODY_CLOSE = '</article>';
+
+/**
+ * Splice the 流程图 section into the body where renderBody left DIAGRAM_SLOT (closing and reopening the body card).
+ * Returns { body, diagram } for page.html: without a slot the body is unchanged and the diagram keeps its place after it.
+ * The body template var holds the inner html of the card; empty cards left by a slot at either end are dropped.
+ */
+export function placeDiagram(bodyHtml, diagramSection, diagramSlot) {
+  if (!diagramSlot) return { body: bodyHtml, diagram: diagramSection };
+  const body = bodyHtml.replace(DIAGRAM_SLOT, () => `${BODY_CLOSE}\n  ${diagramSection}\n  ${BODY_OPEN}`);
+  return { body, diagram: '' };
+}
+
+/** Drop body cards with nothing in them (a diagram marker at the very start or end of the body). */
+export const dropEmptyCards = html => html.replace(/<article class="card body">\s*<\/article>\s*/g, '');
 
 /** "关键字段" section for table pages; check tables link to table-<check> when that page exists. */
 export function fieldsSection(page, pagesById) {

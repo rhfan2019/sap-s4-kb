@@ -159,7 +159,28 @@
     window.addEventListener('resize', function () { if (current) place(current); });
   }
 
-  function init() { initSearch(); initTerms(); }
+  // ---------- diagram scroll overlay ----------
+  // A transparent button over each embedded diagram so wheel/touch scrolling moves the page, not the diagram.
+  // Activating it (click / Enter / Space) lets the iframe take input until the mouse leaves the diagram or the
+  // reader clicks or tabs elsewhere on the page. Rendered hidden, so without JS the iframe works as before.
+  function initDiagramOverlays() {
+    var overlays = document.querySelectorAll('.diagram-overlay');
+    Array.prototype.forEach.call(overlays, function (btn) {
+      var stage = btn.parentNode;
+      var frame = stage.querySelector('iframe');
+      function arm() { btn.hidden = false; }
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        btn.hidden = true;
+        if (frame) frame.focus();
+      });
+      stage.addEventListener('pointerleave', function (ev) { if (ev.pointerType === 'mouse' && btn.hidden) arm(); });
+      document.addEventListener('pointerdown', function (ev) { if (btn.hidden && !stage.contains(ev.target)) arm(); }, true);
+      document.addEventListener('focusin', function (ev) { if (btn.hidden && !stage.contains(ev.target)) arm(); });
+    });
+  }
+
+  function init() { initSearch(); initTerms(); initDiagramOverlays(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })(window, typeof document === 'undefined' ? undefined : document);

@@ -246,7 +246,7 @@ test('cli lock: writes reviewed.json, unknown rid exits 1', () => {
 test('pages with a diagram embed the archify iframe; dia-<id>.html is copied with <base target="_top">', () => {
   const { out, r } = buildOnce();
   const p2p = read(out, 'proc-p2p.html');
-  assert.match(p2p, /<figure class="diagram"><iframe class="diagram-frame" src="dia-d-p2p\.html" title="采购到付款 \(Procure to Pay\) 流程图"/);
+  assert.match(p2p, /<figure class="diagram"><div class="diagram-stage"><iframe class="diagram-frame" src="dia-d-p2p\.html" title="采购到付款 \(Procure to Pay\) 流程图"/);
   assert.match(p2p, /<a href="dia-d-p2p\.html">全屏打开<\/a>/);
   assert.match(p2p, /<nav class="diagram-links" aria-label="图中对象">.*<a href="obj-po\.html">采购订单<\/a><a href="table-ekbe\.html">EKBE<\/a>/);
   assert.match(read(out, 'dia-d-p2p.html'), /<head><base target="_top">/);
@@ -292,4 +292,47 @@ test('dead diagram node href fails the build and writes nothing', () => {
   const p = runCli('check', '--content', dir);
   assert.equal(p.status, 1);
   assert.match(p.stdout + p.stderr, /d-p2p\.workflow\.json:\d+ .*obj-ghost\.html/);
+});
+
+/** basic fixtures with proc-p2p's body replaced. */
+function withP2pBody(body) {
+  const dir = path.join(tmp(), 'content');
+  fs.cpSync(basic, dir, { recursive: true });
+  const f = path.join(dir, 'process/proc-p2p.md');
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('流程正文。\n', body));
+  return dir;
+}
+
+test('<!-- diagram --> marker places the 流程图 section between body sections', () => {
+  const dir = withP2pBody('## 在 SAP 里怎么体现\n\n体现正文。\n\n<!-- diagram -->\n\n## 技术细节\n\n细节正文。\n');
+  const out = path.join(tmp(), 'site');
+  const r = fakeBuild({ contentDir: dir, outDir: out });
+  assert.deepEqual(r.errors, []);
+  const html = read(out, 'proc-p2p.html');
+  const dia = html.indexOf('<section class="section diagram">');
+  assert.ok(dia > html.indexOf('体现正文') && dia < html.indexOf('技术细节'), html);
+  assert.equal(html.split('<section class="section diagram">').length, 2, 'diagram rendered once');
+  assert.ok(html.indexOf('细节正文') < html.indexOf('</article>', html.indexOf('细节正文')), 'tail stays in a body card');
+  assert.ok(!html.includes(''), 'no placeholder leaks');
+});
+
+test('diagram section follows the body when there is no marker', () => {
+  const { out } = buildOnce();
+  const html = read(out, 'proc-p2p.html');
+  assert.ok(html.indexOf('<section class="section diagram">') > html.indexOf('</article>'));
+});
+
+test('diagram marker errors fail the build with file:line', () => {
+  const dir = withP2pBody('a\n\n<!-- diagram -->\n\n<!-- diagram -->\n');
+  const r = fakeBuild({ contentDir: dir, outDir: path.join(tmp(), 'site') });
+  assert.equal(r.errors.length, 1);
+  assert.match(r.errors[0].file, /proc-p2p\.md$/);
+  assert.equal(typeof r.errors[0].line, 'number');
+});
+
+test('embedded diagram has a scroll overlay button inside figure.diagram', () => {
+  const { out } = buildOnce();
+  const html = read(out, 'proc-p2p.html');
+  assert.match(html, /<figure class="diagram"><div class="diagram-stage"><iframe class="diagram-frame"[^>]*><\/iframe><button type="button" class="diagram-overlay" hidden><span class="diagram-overlay-hint">点击以操作图<\/span><\/button><\/div><figcaption>/);
+  assert.match(read(out, 'assets/site.js'), /diagram-overlay/);
 });
