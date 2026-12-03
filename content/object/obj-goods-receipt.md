@@ -16,7 +16,7 @@ sources:
   - { title: "SAP Learning – Posting a Goods Receipt with Reference（Inventory Management and Physical Inventory in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-a-goods-receipt-with-reference" }
   - { title: "SAP Learning – Posting Cancellations, Return Deliveries, and Returns（Inventory Management and Physical Inventory in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/inventory-management-and-physical-inventory-in-sap-s-4hana/posting-cancellations-return-deliveries-and-returns" }
   - { title: "SAP Help – material document（R/3 4.6C 术语表）", url: "https://help.sap.com/saphelp_46c/helpdata/en/34/55c7b198482bc0e10000009b38f91f/content.htm" }
-  - { title: "SAP KBA 2674902（公开预览）", url: "https://userapps.support.sap.com/sap/support/knowledge/en/2674902" }
+  - { title: "SAP Learning – Understanding Purchasing (MM Integration)（Configuring Additional Settings in Financial Accounting in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/understanding-purchasing-mm-integration" }
   - { title: "SAP Learning – Analyzing Material Valuation（Business Processes in SAP S/4HANA Sourcing & Procurement 课程）", url: "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/analyzing-material-valuation" }
   - { title: "SAP KBA 3757564（公开预览）", url: "https://userapps.support.sap.com/sap/support/knowledge/en/3757564" }
 ---

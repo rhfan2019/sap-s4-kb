@@ -207,6 +207,20 @@
       "variant": "dashed"
     },
     {
+      "id": "gr-acc",
+      "from": "gr",
+      "to": "acc",
+      "label": "会计凭证",
+      "variant": "dashed"
+    },
+    {
+      "id": "iv-acc",
+      "from": "iv",
+      "to": "acc",
+      "label": "会计凭证",
+      "variant": "dashed"
+    },
+    {
       "id": "pay-acc",
       "from": "pay",
       "to": "acc",
