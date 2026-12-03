@@ -13,7 +13,7 @@
 - { term: "供应商", aliases: ["Supplier", "Vendor"], def: "卖东西给公司的一方。供应商资料属于主数据。", link: obj-business-partner }
 - { term: "物料", aliases: ["Material"], def: "公司买卖或使用的东西（原料、零件、商品等）。物料资料是主数据。", link: obj-material }
 - { term: "物料凭证", aliases: ["Material Document"], def: "收货、发货等货物移动过账后生成的凭证，证明“货动了”。", link: obj-goods-receipt }
-- { term: "会计凭证", aliases: ["Accounting Document"], def: "记录“钱怎么记账”的凭证，每行写明哪个科目、借方还是贷方、多少钱。" }
+- { term: "会计凭证", aliases: ["Accounting Document"], def: "记录“钱怎么记账”的凭证，每行写明哪个科目、借方还是贷方、多少钱。", link: obj-accounting-document }
 - { term: "清账", aliases: ["Clearing"], def: "把一个科目里互相对应的借方和贷方配对并标为已结清。", link: basics-double-entry }
 - { term: "冲销", aliases: ["Reversal", "Reverse"], def: "撤销一张已过账的凭证：系统再生成一张方向相反的凭证，把原来那张的影响抵消掉。" }
 - { term: "事务码", aliases: ["Transaction Code", "T-Code", "TCode"], def: "SAP 里每个功能界面的快捷代码，例如 MB5S。在命令框输入它就能直接打开对应界面。", link: basics-tcode-table }
@@ -22,7 +22,7 @@
 - { term: "行项目", aliases: ["Item", "Line Item"], def: "一张单据里的每一行明细，例如订单第 10 行买什么、买多少。" }
 - { term: "三单匹配", aliases: ["Three-Way Match", "3-way match", "三方匹配"], def: "付钱给供应商之前，把采购订单（订了什么价）、收货（到了多少）、发票（要收多少钱）三样东西放在一起核对，对得上才放心付款。", link: concept-three-way-match }
 - { term: "容差", aliases: ["Tolerance", "容差范围", "Tolerance Limit"], def: "允许的“误差范围”：差异在这个范围内，系统就当作对上了；超出范围，系统就会提醒或拦住。" }
-- { term: "冻结付款", aliases: ["Payment Block", "付款冻结", "Blocked for Payment"], def: "给一笔应付款打上“先别付”的标记。发票照样记账，但自动付款时会跳过它，直到有人解除冻结。" }
+- { term: "冻结付款", aliases: ["Payment Block", "付款冻结", "Blocked for Payment"], def: "给一笔应付款打上“先别付”的标记。发票照样记账，但自动付款时会跳过它，直到有人解除冻结。", link: concept-price-variance-block }
 - { term: "集团", aliases: ["Client", "Mandant", "客户端"], def: "一套 SAP 系统里彼此隔开的一份完整业务环境（数据、用户、配置各自独立），用三位数字编号（如 100）；登录时要选集团，只能看到这个集团里的业务数据。", link: basics-sap-client }
 - { term: "组织结构", aliases: ["Organizational Structure", "Enterprise Structure", "组织单元", "Organizational Unit"], def: "在 SAP 里把一家企业“画”出来的方式：哪几家法人公司、哪些工厂和仓库、谁负责采购。几乎每张单据都要写明它属于哪个组织单元。", link: basics-org-structure }
 - { term: "公司代码", aliases: ["Company Code", "BUKRS"], def: "SAP 里独立记账的最小单位（4 位代码），通常对应一家独立记账的法人公司。法定的资产负债表、利润表最基本按公司代码出。", link: basics-org-structure }
@@ -65,3 +65,12 @@
 - { term: "计划行", aliases: ["Schedule Line"], def: "订单的一行下面再按送货日期拆开的明细，例如 100 个分两次送，就有两条计划行，各写日期和数量。" }
 - { term: "冲销凭证", aliases: ["Reversal Document", "Cancellation Document"], def: "为了撤销一张已过账的凭证而新生成的、方向相反的凭证。原凭证不会被删除。", link: basics-documents }
 - { term: "贷项凭证", aliases: ["Credit Memo", "贷项通知单"], def: "方向和发票相反的单据：表示供应商少收钱或要退钱给公司。冲销一张发票时，系统也会生成这样一张单据。", link: obj-supplier-invoice }
+- { term: "付款运行", aliases: ["Payment Run", "Automatic Payment Program", "自动付款", "付款程序"], def: "财务定期让系统自动挑出到期该付的供应商发票，统一生成付款、记账并把这些发票标为已付的批处理。", link: obj-payment-run }
+- { term: "付款建议", aliases: ["Payment Proposal", "建议运行", "Proposal Run"], def: "付款运行正式付钱之前先生成的一份“打算付哪些、付多少”的清单，财务可以检查和修改，确认后才真正付款。", link: obj-payment-run }
+- { term: "冻结原因", aliases: ["Blocking Reason", "冻结原因标记"], def: "发票的某一行为什么被冻结付款的标记，例如价格不对、数量不对、日期不对。", link: concept-price-variance-block }
+- { term: "价格差异", aliases: ["Price Variance", "价差"], def: "发票上的单价和采购订单上约定的单价不一样。差得太多时，发票会被冻结付款。", link: concept-price-variance-block }
+- { term: "通用日记账", aliases: ["Universal Journal", "统一日记账"], def: "S/4HANA 里把财务会计和管理会计的记账行放在同一张表里的做法，一笔业务只记一处，不用两边对账。", link: table-ACDOCA }
+- { term: "财务会计", aliases: ["Financial Accounting", "FI"], def: "对外的会计：按法规记账、出资产负债表和利润表，给股东、税务局等外部的人看。" }
+- { term: "管理会计", aliases: ["Controlling", "CO"], def: "对内的会计：把费用和收入分到部门（成本中心）、产品等对象上，帮管理层看哪里花了钱、哪里赚了钱。" }
+- { term: "凭证类型", aliases: ["Document Type"], def: "会计凭证抬头上的两位代码，用来区分这是哪一类业务的凭证（例如供应商发票、付款）。具体有哪些代码由配置决定。" }
+- { term: "记账码", aliases: ["Posting Key"], def: "会计凭证每一行上的两位代码，决定这一行记哪类科目（总账、供应商、客户等）、记借方还是贷方。", link: table-BSEG }

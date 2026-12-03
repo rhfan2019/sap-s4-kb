@@ -5,7 +5,7 @@ title: "RBKP 发票凭证抬头 (Document Header: Invoice Receipt)"
 summary: RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。
 aliases: [RBKP, 发票抬头, 发票凭证抬头, Invoice Document Header]
 prereqs: [obj-supplier-invoice]
-related: [table-RSEG, tcode-MIRO, bapi-BAPI_INCOMINGINVOICE_CREATE1, table-EKBE]
+related: [table-RSEG, tcode-MIRO, bapi-BAPI_INCOMINGINVOICE_CREATE1, table-EKBE, concept-price-variance-block, table-BKPF]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
@@ -65,4 +65,4 @@ RBKP 在系统中的描述是 “Document Header: Invoice Receipt”。在 [[tco
 
 - 只看 RBKP 里有记录，不代表发票已经过账，要看 {{RBKP-RBSTAT}}。
 - 冲销发票时，系统会根据原发票自动生成一张贷项凭证 [src:3]；{?原发票的 {{RBKP-STBLG}} 记下这张冲销凭证的号。?}冲销用事务码 MR8M（系统描述 “Cancel Invoice Document”）。
-- {?{{RBKP-ZLSPR}} 记的是发票抬头上的付款冻结代码；因数量/价格差异被系统冻结的发票，冻结原因记在行项目上，真正阻止付款的冻结在财务的供应商行上。所以不能只靠 ZLSPR 判断发票是否被冻结。被冻结的发票可用 [[tcode-MRBR]] 解除。?}具体的冻结规则是“价格差异冻结”的话题（尚无页面）。
+- {?{{RBKP-ZLSPR}} 记的是发票抬头上的付款冻结代码；因数量/价格差异被系统冻结的发票，冻结原因记在行项目上，真正阻止付款的冻结在财务的供应商行上。所以不能只靠 ZLSPR 判断发票是否被冻结。被冻结的发票可用 [[tcode-MRBR]] 解除。?}具体的冻结规则见 [[concept-price-variance-block]]。

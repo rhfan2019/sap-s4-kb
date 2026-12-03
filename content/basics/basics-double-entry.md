@@ -5,7 +5,7 @@ title: 复式记账入门：借、贷、科目与清账 (Double-Entry Bookkeepin
 summary: 复式记账就是每一笔钱的变动都记两次：一个科目记在左边的“借方”，另一个科目记在右边的“贷方”，两边金额必须相等；借和贷只是“左栏”和“右栏”，不是“借钱”“贷款”的意思。之后把互相抵消的借、贷配成对并标记已结清，就叫清账。
 aliases: [复式记账, 借贷, 借贷记账法, Double-Entry Bookkeeping, Debit and Credit, 借方和贷方]
 prereqs: [basics-documents]
-related: [concept-grir, basics-org-structure, basics-tcode-table]
+related: [concept-grir, basics-org-structure, basics-tcode-table, obj-accounting-document, obj-payment-run]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

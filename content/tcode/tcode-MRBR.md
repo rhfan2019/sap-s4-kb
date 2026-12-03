@@ -5,7 +5,7 @@ title: MRBR 解除冻结的发票 (Release Blocked Invoices)
 summary: MRBR 用来给“被冻结付款”的发票解冻：差异核实清楚后，在这里放行，发票才能被付款。
 aliases: [MRBR, Release Blocked Invoices, 解除发票冻结]
 prereqs: [concept-three-way-match]
-related: [tcode-MIRO]
+related: [tcode-MIRO, concept-price-variance-block]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
@@ -26,7 +26,7 @@ MRBR 在系统中的描述是 “Release Blocked Invoices”（解除冻结的�
 
 ## 对应的业务动作
 
-在 [[tcode-MIRO]] 里过账时，如果发票和订单、收货差得太多，发票会被 {{冻结付款}}；MRBR 就是解冻的地方 [src:1]。背景知识见 [[concept-three-way-match]]。
+在 [[tcode-MIRO]] 里过账时，如果发票和订单、收货差得太多，发票会被 {{冻结付款}}；MRBR 就是解冻的地方 [src:1]。背景知识见 [[concept-three-way-match]]。冻结原因和冻结记在哪里，见 [[concept-price-variance-block]]。
 
 ## 相关事务码
 

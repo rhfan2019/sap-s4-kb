@@ -5,7 +5,7 @@ title: 三单匹配 (Three-Way Match)
 summary: 三单匹配就是付钱前把“订了什么价”（采购订单）、“到了多少”（收货）、“要收多少钱”（发票）三样东西放在一起核对；对得上就正常记账等付款，差得太多就记账但先冻结付款。
 aliases: [Three-Way Match, 3-way match, 三方匹配, 三单核对]
 prereqs: [basics-documents, concept-grir]
-related: [concept-grir, table-EKBE, tcode-MIRO, tcode-MRBR, obj-supplier-invoice]
+related: [concept-grir, table-EKBE, tcode-MIRO, tcode-MRBR, obj-supplier-invoice, concept-price-variance-block, concept-po-history]
 diagram: three-way-match
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
@@ -63,7 +63,7 @@ sources:
 
 ### 除了数量和价格
 
-价格和数量是最常见的冻结原因。除此之外，财务也可以在发票抬头上手工选一个付款冻结码（例如 R = Invoice Verification），或按金额、随机抽查来冻结 [src:5]。这些不属于三单匹配本身，入门知道“冻结原因不止一种”即可。
+价格和数量是最常见的冻结原因。除此之外，财务也可以在发票抬头上手工选一个付款冻结码（例如 R = Invoice Verification），或按金额、随机抽查来冻结 [src:5]。这些不属于三单匹配本身，入门知道“冻结原因不止一种”即可。冻结原因记在哪里、怎么解冻，见 [[concept-price-variance-block]]。
 
 <!-- diagram -->
 
