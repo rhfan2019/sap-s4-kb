@@ -4,7 +4,7 @@ type: basics
 title: 主数据 vs 业务单据：“凭证”是什么
 summary: SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。
 aliases: [主数据, 业务单据, 凭证, Master Data, Transaction Data, Document]
-related: [concept-grir, table-EKBE]
+related: [concept-grir, table-EKBE, basics-sap-client, basics-org-structure, basics-tcode-table, basics-double-entry]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
@@ -47,4 +47,4 @@ sources:
 - 供应商发票：抬头 RBKP，行项目 RSEG。
 - 采购订单后来发生了什么（收了几次货、来了几张发票），记在 [[table-EKBE]]。
 
-想看一个把这些单据和凭证串起来的例子，读 [[concept-grir]]。
+想看一个把这些单据和凭证串起来的例子，读 [[concept-grir]]。会计凭证里的“借”“贷”是什么意思，先读 [[basics-double-entry]]；单据上的公司代码、工厂等是什么，读 [[basics-org-structure]]；表和界面的关系，读 [[basics-tcode-table]]。

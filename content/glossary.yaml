@@ -7,19 +7,38 @@
 - { term: "收货", aliases: ["Goods Receipt", "GR"], def: "仓库确认供应商的货已经到了，并在系统里登记入库。" }
 - { term: "发票校验", aliases: ["Invoice Verification", "IV", "Logistics Invoice Verification"], def: "收到供应商发票后，在系统里登记并核对它与采购订单、收货是否一致；登记成功后，这笔钱正式记到应付供应商的账上。" }
 - { term: "GR/IR", aliases: ["GR/IR 清账科目", "GR/IR clearing account", "收货/发票暂估科目"], def: "Goods Receipt / Invoice Receipt 的缩写：一个过渡科目，用来记录“货到了但发票还没到”（或反过来）的那笔钱，等两边都到齐就互相抵平。", link: concept-grir }
-- { term: "借方", aliases: ["借", "Debit"], def: "复式记账中每笔分录的左边一栏。资产、费用增加记在借方。" }
-- { term: "贷方", aliases: ["贷", "Credit"], def: "复式记账中每笔分录的右边一栏。负债增加（例如欠供应商的钱）记在贷方。" }
+- { term: "借方", aliases: ["借", "Debit"], def: "复式记账中每笔分录的左边一栏。资产、费用增加记在借方。", link: basics-double-entry }
+- { term: "贷方", aliases: ["贷", "Credit"], def: "复式记账中每笔分录的右边一栏。负债增加（例如欠供应商的钱）记在贷方。", link: basics-double-entry }
 - { term: "科目", aliases: ["总账科目", "G/L Account"], def: "账本里的一个分类栏目，例如“库存”“应付账款”。每笔钱都要记到某个科目上。" }
 - { term: "供应商", aliases: ["Supplier", "Vendor"], def: "卖东西给公司的一方。供应商资料属于主数据。" }
 - { term: "物料", aliases: ["Material"], def: "公司买卖或使用的东西（原料、零件、商品等）。物料资料是主数据。" }
 - { term: "物料凭证", aliases: ["Material Document"], def: "收货、发货等货物移动过账后生成的凭证，证明“货动了”。" }
 - { term: "会计凭证", aliases: ["Accounting Document"], def: "记录“钱怎么记账”的凭证，每行写明哪个科目、借方还是贷方、多少钱。" }
-- { term: "清账", aliases: ["Clearing"], def: "把一个科目里互相对应的借方和贷方配对并标为已结清。" }
+- { term: "清账", aliases: ["Clearing"], def: "把一个科目里互相对应的借方和贷方配对并标为已结清。", link: basics-double-entry }
 - { term: "冲销", aliases: ["Reversal", "Reverse"], def: "撤销一张已过账的凭证：系统再生成一张方向相反的凭证，把原来那张的影响抵消掉。" }
-- { term: "事务码", aliases: ["Transaction Code", "T-Code", "TCode"], def: "SAP 里每个功能界面的快捷代码，例如 MB5S。在命令框输入它就能直接打开对应界面。" }
+- { term: "事务码", aliases: ["Transaction Code", "T-Code", "TCode"], def: "SAP 里每个功能界面的快捷代码，例如 MB5S。在命令框输入它就能直接打开对应界面。", link: basics-tcode-table }
 - { term: "应付账款", aliases: ["Accounts Payable", "AP"], def: "公司欠供应商、还没付的钱。记在供应商账上，付款后减少。" }
 - { term: "抬头", aliases: ["Header"], def: "一张单据的“表头”部分：整张单子共用的信息，如单号、日期、供应商。" }
 - { term: "行项目", aliases: ["Item", "Line Item"], def: "一张单据里的每一行明细，例如订单第 10 行买什么、买多少。" }
 - { term: "三单匹配", aliases: ["Three-Way Match", "3-way match", "三方匹配"], def: "付钱给供应商之前，把采购订单（订了什么价）、收货（到了多少）、发票（要收多少钱）三样东西放在一起核对，对得上才放心付款。", link: concept-three-way-match }
 - { term: "容差", aliases: ["Tolerance", "容差范围", "Tolerance Limit"], def: "允许的“误差范围”：差异在这个范围内，系统就当作对上了；超出范围，系统就会提醒或拦住。" }
 - { term: "冻结付款", aliases: ["Payment Block", "付款冻结", "Blocked for Payment"], def: "给一笔应付款打上“先别付”的标记。发票照样记账，但自动付款时会跳过它，直到有人解除冻结。" }
+- { term: "集团", aliases: ["Client", "Mandant", "客户端"], def: "一套 SAP 系统里彼此隔开的“独立账套”，用三位数字编号（如 100）。登录时要选集团，你只能看到这个集团里的业务数据。", link: basics-sap-client }
+- { term: "组织结构", aliases: ["Organizational Structure", "Enterprise Structure", "组织单元", "Organizational Unit"], def: "在 SAP 里把一家企业“画”出来的方式：哪几家法人公司、哪些工厂和仓库、谁负责采购。几乎每张单据都要写明它属于哪个组织单元。", link: basics-org-structure }
+- { term: "公司代码", aliases: ["Company Code", "BUKRS"], def: "一家独立记账的法人公司在 SAP 里的代号（4 位）。资产负债表、利润表都是按公司代码出的。", link: basics-org-structure }
+- { term: "工厂", aliases: ["Plant", "WERKS"], def: "生产、存放或采购物料的地点（4 位代码），例如一座工厂或一个配送中心。每个工厂只属于一个公司代码。", link: basics-org-structure }
+- { term: "库存地点", aliases: ["Storage Location", "LGORT", "仓储地点"], def: "工厂里面再细分的“仓库”（4 位代码），货物具体放在哪里、各有多少，按库存地点记。", link: basics-org-structure }
+- { term: "采购组织", aliases: ["Purchasing Organization", "EKORG", "Purch. Org."], def: "负责对外采购、和供应商谈价格条件的组织单元。采购订单抬头上会写明是哪个采购组织下的单。", link: basics-org-structure }
+- { term: "采购组", aliases: ["Purchasing Group", "EKGRP", "采购员组"], def: "一个采购员或一组采购员的代号：对内负责某类物料的采购，对外是供应商的联系人。", link: basics-org-structure }
+- { term: "数据库表", aliases: ["Database Table", "表", "透明表", "Transparent Table"], def: "SAP 把数据存在数据库的一张张“表格”里，每行一条记录、每列一个字段，例如采购订单抬头存在表 EKKO。", link: basics-tcode-table }
+- { term: "字段", aliases: ["Field", "列"], def: "数据库表里的一列，例如“采购订单号”“公司代码”。SAP 的字段名通常是几个大写字母的缩写，如 BUKRS（公司代码）。" }
+- { term: "主键", aliases: ["Primary Key", "Key Field", "关键字段"], def: "能唯一确定表中一行的那几个字段的组合，就像“学号”能唯一确定一个学生。" }
+- { term: "ABAP 字典", aliases: ["ABAP Dictionary", "数据字典", "DDIC", "SE11"], def: "SAP 系统里登记所有表、字段及其类型的“目录”。想知道一张表有哪些字段，就去 ABAP 字典（事务码 SE11）里查。", link: basics-tcode-table }
+- { term: "ABAP 程序", aliases: ["ABAP Program", "程序", "Program"], def: "用 SAP 自己的编程语言 ABAP 写的程序。每个界面背后都是一个 ABAP 程序在读写数据库表。" }
+- { term: "复式记账", aliases: ["Double-Entry Bookkeeping", "Double Entry", "借贷记账法"], def: "每一笔钱的变动都同时记两次：一个科目记借方、另一个科目记贷方，两边金额相等。", link: basics-double-entry }
+- { term: "分录", aliases: ["会计分录", "Journal Entry", "记账分录"], def: "一笔业务的记账结果：写明借记哪个科目多少钱、贷记哪个科目多少钱。SAP 里一张会计凭证就是一条分录。", link: basics-double-entry }
+- { term: "余额", aliases: ["Balance"], def: "一个科目的借方合计减去贷方合计后剩下的数。" }
+- { term: "资产", aliases: ["Asset", "Assets"], def: "公司拥有、将来能带来好处的东西，例如银行存款、库存的货物。" }
+- { term: "负债", aliases: ["Liability", "Liabilities"], def: "公司欠别人、将来要还的钱或义务，例如欠供应商的货款。" }
+- { term: "费用", aliases: ["Expense", "Expenses"], def: "公司为做生意花掉、不会再回来的钱，例如房租、办公用品。" }
+- { term: "未清项", aliases: ["Open Item", "未清项目"], def: "还没有被清账的记账行，例如一张还没付钱的供应商发票。清账后它就变成“已清项”。", link: basics-double-entry }
