@@ -197,8 +197,19 @@ sup a { font-size: 0.75em; padding: 0 0.1em; }
 .section h2 { font-size: 1rem; color: var(--text-muted); letter-spacing: 0.04em; }
 .prereqs { margin-top: 0.5rem; }
 .prereqs h2 { margin-top: 0.8rem; }
-.diagram-embed { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--panel-border); background: var(--panel); }
-.diagram-embed iframe { display: block; width: 100%; min-height: 28rem; border: 0; }
+.diagram { margin: 0; }
+.diagram-frame {
+  display: block; width: 100%; height: 70vh; min-height: 420px; border: none;
+  border-radius: var(--radius); box-shadow: var(--shadow); background: var(--panel);
+}
+.diagram figcaption { margin-top: 0.4rem; text-align: right; font-size: 0.85rem; }
+.diagram-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-size: 0.9rem; }
+.diagram-links-label { color: var(--text-muted); margin-right: 0.2rem; }
+.diagram-links a {
+  padding: 0.15rem 0.65rem; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--panel-border);
+}
+.diagram-links a:hover { text-decoration: none; border-color: var(--accent); }
 .diagram-missing {
   padding: 2rem 1rem; text-align: center; color: var(--text-muted);
   border: 1px dashed var(--panel-border); border-radius: var(--radius); background: var(--panel);

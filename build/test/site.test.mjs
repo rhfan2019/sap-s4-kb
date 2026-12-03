@@ -21,11 +21,22 @@ function brokenContent() {
   return dir;
 }
 
+/** Fake archify runner (no Chrome): writes a minimal diagram HTML; records calls. */
+function fakeRunner() {
+  const calls = [];
+  const run = ({ outHtml, type }) => { calls.push(type); fs.writeFileSync(outHtml, '<html><head></head><body>dia</body></html>'); };
+  run.calls = calls;
+  return run;
+}
+
+/** buildSite with a fake runner and a throwaway cache, so tests never start archify/Chrome. */
+const fakeBuild = opts => buildSite({ cacheDir: path.join(tmp(), 'cache'), runner: fakeRunner(), ...opts });
+
 let built;
 function buildOnce() {
   if (!built) {
     const out = path.join(tmp(), 'site');
-    const r = buildSite({ contentDir: basic, outDir: out });
+    const r = buildSite({ contentDir: basic, outDir: out, cacheDir: path.join(tmp(), 'cache'), runner: fakeRunner() });
     built = { out, r };
   }
   return built;
@@ -136,12 +147,12 @@ test('site.js search: case-insensitive substring over title/aliases/summary', ()
 test('build errors: outDir not created, existing outDir untouched', () => {
   const content = brokenContent();
   const out = path.join(tmp(), 'site');
-  const r = buildSite({ contentDir: content, outDir: out });
+  const r = fakeBuild({ contentDir: content, outDir: out });
   assert.ok(r.errors.some(e => e.file.endsWith('obj-bad.md') && e.line === 7 && /obj-ghost/.test(e.message)));
   assert.ok(!fs.existsSync(out));
   fs.mkdirSync(out);
   fs.writeFileSync(path.join(out, 'keep.txt'), 'x');
-  buildSite({ contentDir: content, outDir: out });
+  fakeBuild({ contentDir: content, outDir: out });
   assert.deepEqual(fs.readdirSync(out), ['keep.txt']);
 });
 
@@ -149,7 +160,7 @@ test('rebuild replaces outDir contents', () => {
   const out = path.join(tmp(), 'site');
   fs.mkdirSync(out);
   fs.writeFileSync(path.join(out, 'stale.html'), 'x');
-  const r = buildSite({ contentDir: basic, outDir: out });
+  const r = fakeBuild({ contentDir: basic, outDir: out });
   assert.deepEqual(r.errors, []);
   assert.ok(!fs.existsSync(path.join(out, 'stale.html')));
   assert.ok(fs.existsSync(path.join(out, 'index.html')));
@@ -160,7 +171,7 @@ test('reviewed.json mismatch fails the build', () => {
   fs.cpSync(basic, dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'reviewed.json'), JSON.stringify({ r1: { page: 'obj-po', sha256: 'x', date: '2026-01-01' } }));
   const out = path.join(tmp(), 'site');
-  const r = buildSite({ contentDir: dir, outDir: out });
+  const r = fakeBuild({ contentDir: dir, outDir: out });
   assert.ok(r.errors.some(e => /r1/.test(e.message)));
   assert.ok(!fs.existsSync(out));
 });
@@ -208,7 +219,7 @@ test('cli build: exit 1 with file:line on errors, writes nothing', () => {
 
 test('cli build success and check', () => {
   const out = path.join(tmp(), 'site');
-  const p = runCli('build', '--content', basic, '--out', out);
+  const p = runCli('build', '--no-diagrams', '--content', basic, '--out', out);
   assert.equal(p.status, 0, p.stderr);
   assert.match(p.stdout, /6/);
   assert.match(p.stdout, /d-sap/);
@@ -230,4 +241,38 @@ test('cli lock: writes reviewed.json, unknown rid exits 1', () => {
   const bad = runCli('lock', 'nope', '--content', dir);
   assert.equal(bad.status, 1);
   assert.match(bad.stderr, /nope/);
+});
+
+test('pages with a diagram embed the archify iframe; dia-<id>.html is copied with <base target="_top">', () => {
+  const { out, r } = buildOnce();
+  const p2p = read(out, 'proc-p2p.html');
+  assert.match(p2p, /<figure class="diagram"><iframe class="diagram-frame" src="dia-d-p2p\.html" title="采购到付款 \(Procure to Pay\) 流程图"/);
+  assert.match(p2p, /<a href="dia-d-p2p\.html">全屏打开<\/a>/);
+  assert.match(p2p, /<nav class="diagram-links" aria-label="图中对象">.*<a href="obj-po\.html">采购订单<\/a><a href="table-ekbe\.html">EKBE<\/a>/);
+  assert.match(read(out, 'dia-d-p2p.html'), /<head><base target="_top">/);
+  assert.ok(!r.warnings.some(w => w.includes('d-p2p')), r.warnings.join('\n'));
+  assert.equal(r.warnings.filter(w => w.includes('d-sap')).length, 1, 'one warning per missing diagram');
+});
+
+test('diagrams: false uses the cache only and never runs archify', () => {
+  const cacheDir = path.join(tmp(), 'cache');
+  const never = () => { throw new Error('runner must not run'); };
+  let r = buildSite({ contentDir: basic, outDir: path.join(tmp(), 'site'), diagrams: false, cacheDir, runner: never });
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some(w => w.includes('d-p2p') && w.includes('--no-diagrams')), r.warnings.join('\n'));
+  buildSite({ contentDir: basic, outDir: path.join(tmp(), 'site'), cacheDir, runner: fakeRunner() });
+  const out = path.join(tmp(), 'site');
+  r = buildSite({ contentDir: basic, outDir: out, diagrams: false, cacheDir, runner: never });
+  assert.ok(!r.warnings.some(w => w.includes('d-p2p')));
+  assert.ok(fs.existsSync(path.join(out, 'dia-d-p2p.html')));
+});
+
+test('archify failure keeps the build going with a placeholder', () => {
+  const out = path.join(tmp(), 'site');
+  const r = buildSite({ contentDir: basic, outDir: out, cacheDir: path.join(tmp(), 'cache'),
+    runner: () => { throw new Error('Chrome not found'); } });
+  assert.deepEqual(r.errors, []);
+  assert.match(read(out, 'proc-p2p.html'), /图未生成/);
+  assert.ok(r.warnings.some(w => w.includes('d-p2p') && w.includes('Chrome not found')));
+  assert.ok(fs.existsSync(path.join(out, 'obj-po.html')));
 });

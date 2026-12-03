@@ -1,0 +1,208 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { renderDiagrams, MISSING_HTML } from '../src/diagrams.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'kb-dia-'));
+
+/** content dir with diagrams/<id>.<type>.json files; returns { contentDir, outDir, cacheDir }. */
+function setup(files = { 'd-p2p.workflow.json': '{"nodes":[]}' }) {
+  const root = tmp();
+  const contentDir = path.join(root, 'content');
+  fs.mkdirSync(path.join(contentDir, 'diagrams'), { recursive: true });
+  for (const [name, body] of Object.entries(files)) fs.writeFileSync(path.join(contentDir, 'diagrams', name), body);
+  const outDir = path.join(root, 'out');
+  fs.mkdirSync(outDir);
+  return { contentDir, outDir, cacheDir: path.join(root, 'cache') };
+}
+
+const page = (id, diagram, contentDir) => ({
+  id, title: `标题 ${id}`, diagram, file: path.join(contentDir, 'process', `${id}.md`),
+});
+
+/** Fake runner: records calls and writes a minimal archify-like HTML. */
+function fakeRunner() {
+  const calls = [];
+  const run = ({ type, jsonPath, outHtml }) => {
+    calls.push({ type, jsonPath, outHtml });
+    fs.writeFileSync(outHtml, '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n</head><body>dia</body></html>');
+  };
+  run.calls = calls;
+  return run;
+}
+
+test('renders via runner, copies with <base target="_top">, returns iframe embed', () => {
+  const env = setup();
+  const runner = fakeRunner();
+  const r = renderDiagrams([page('proc-p2p', 'd-p2p', env.contentDir)], { ...env, runner });
+  assert.deepEqual(r.warnings, []);
+  assert.equal(runner.calls.length, 1);
+  assert.equal(runner.calls[0].type, 'workflow');
+  assert.equal(runner.calls[0].jsonPath, path.join(env.contentDir, 'diagrams', 'd-p2p.workflow.json'));
+  assert.equal(path.basename(runner.calls[0].outHtml), 'dia-d-p2p.html');
+  assert.ok(runner.calls[0].outHtml.startsWith(env.cacheDir + path.sep));
+
+  const out = fs.readFileSync(path.join(env.outDir, 'dia-d-p2p.html'), 'utf8');
+  assert.match(out, /<head>\n?<base target="_top">/);
+  assert.equal((out.match(/<base /g) || []).length, 1);
+
+  const embed = r.embeds.get('d-p2p');
+  assert.match(embed, /^<figure class="diagram">/);
+  assert.match(embed, /<iframe class="diagram-frame" src="dia-d-p2p\.html" title="标题 proc-p2p 流程图" loading="lazy"><\/iframe>/);
+  assert.match(embed, /<figcaption><a href="dia-d-p2p\.html">全屏打开<\/a><\/figcaption><\/figure>$/);
+});
+
+test('cache hit: runner not called again for unchanged JSON', () => {
+  const env = setup();
+  const runner = fakeRunner();
+  const pages = [page('proc-p2p', 'd-p2p', env.contentDir)];
+  renderDiagrams(pages, { ...env, runner });
+  const out2 = path.join(path.dirname(env.outDir), 'out2');
+  fs.mkdirSync(out2);
+  const r = renderDiagrams(pages, { ...env, outDir: out2, runner });
+  assert.equal(runner.calls.length, 1);
+  assert.deepEqual(r.warnings, []);
+  assert.ok(fs.existsSync(path.join(out2, 'dia-d-p2p.html')));
+});
+
+test('changed JSON re-runs the runner into a new cache entry', () => {
+  const env = setup();
+  const runner = fakeRunner();
+  const pages = [page('proc-p2p', 'd-p2p', env.contentDir)];
+  renderDiagrams(pages, { ...env, runner });
+  fs.writeFileSync(path.join(env.contentDir, 'diagrams', 'd-p2p.workflow.json'), '{"nodes":[1]}');
+  renderDiagrams(pages, { ...env, runner });
+  assert.equal(runner.calls.length, 2);
+  assert.notEqual(path.dirname(runner.calls[0].outHtml), path.dirname(runner.calls[1].outHtml));
+});
+
+test('runner failure → placeholder + warning with first error line, no throw, no cache entry', () => {
+  const env = setup();
+  const pages = [page('proc-p2p', 'd-p2p', env.contentDir)];
+  const r = renderDiagrams(pages, {
+    ...env, runner: () => { throw new Error('Chrome 未找到\n详细堆栈'); },
+  });
+  assert.equal(r.embeds.get('d-p2p'), MISSING_HTML);
+  assert.match(MISSING_HTML, /图未生成/);
+  assert.equal(r.warnings.length, 1);
+  assert.match(r.warnings[0], /d-p2p/);
+  assert.match(r.warnings[0], /Chrome 未找到/);
+  assert.ok(!r.warnings[0].includes('详细堆栈'));
+  assert.ok(!fs.existsSync(path.join(env.outDir, 'dia-d-p2p.html')));
+  // a later good run is not mistaken for a cache hit of the failed attempt
+  const runner = fakeRunner();
+  renderDiagrams(pages, { ...env, runner });
+  assert.equal(runner.calls.length, 1);
+});
+
+test('runner that writes nothing counts as failure', () => {
+  const env = setup();
+  const r = renderDiagrams([page('proc-p2p', 'd-p2p', env.contentDir)], { ...env, runner: () => {} });
+  assert.equal(r.embeds.get('d-p2p'), MISSING_HTML);
+  assert.equal(r.warnings.length, 1);
+});
+
+test('cacheOnly (--no-diagrams): uses cache, never runs; uncached → placeholder + warning', () => {
+  const env = setup();
+  const pages = [page('proc-p2p', 'd-p2p', env.contentDir)];
+  const never = () => { throw new Error('runner must not be called'); };
+  let r = renderDiagrams(pages, { ...env, runner: never, cacheOnly: true });
+  assert.equal(r.embeds.get('d-p2p'), MISSING_HTML);
+  assert.match(r.warnings[0], /--no-diagrams/);
+  assert.ok(!r.warnings[0].includes('must not'));
+
+  renderDiagrams(pages, { ...env, runner: fakeRunner() });
+  r = renderDiagrams(pages, { ...env, runner: never, cacheOnly: true });
+  assert.deepEqual(r.warnings, []);
+  assert.match(r.embeds.get('d-p2p'), /<iframe/);
+});
+
+test('missing or ambiguous diagram file → placeholder + warning with content-relative paths', () => {
+  const env = setup({ 'd-two.workflow.json': '{}', 'd-two.sequence.json': '{}' });
+  const runner = fakeRunner();
+  const r = renderDiagrams([
+    page('proc-a', 'd-none', env.contentDir),
+    page('proc-b', 'd-two', env.contentDir),
+  ], { ...env, runner });
+  assert.equal(runner.calls.length, 0);
+  assert.equal(r.embeds.get('d-none'), MISSING_HTML);
+  assert.equal(r.embeds.get('d-two'), MISSING_HTML);
+  const wNone = r.warnings.find(w => w.includes('d-none'));
+  assert.ok(wNone.startsWith(path.join('process', 'proc-a.md')), wNone);
+  assert.ok(wNone.includes(path.join('diagrams', 'd-none.<type>.json')), wNone);
+  const wTwo = r.warnings.find(w => w.includes('d-two'));
+  assert.ok(wTwo.includes(path.join('diagrams', 'd-two.sequence.json')) && wTwo.includes('d-two.workflow.json'), wTwo);
+  assert.ok(!wTwo.includes(env.contentDir), 'paths are content-relative');
+});
+
+test('only referenced diagrams are rendered/copied; shared id rendered once', () => {
+  const env = setup({ 'd-p2p.workflow.json': '{}', 'd-unused.workflow.json': '{}' });
+  const runner = fakeRunner();
+  const r = renderDiagrams([
+    page('proc-a', 'd-p2p', env.contentDir),
+    page('proc-b', 'd-p2p', env.contentDir),
+    { ...page('proc-c', undefined, env.contentDir) },
+  ], { ...env, runner });
+  assert.equal(runner.calls.length, 1);
+  assert.deepEqual([...r.embeds.keys()], ['d-p2p']);
+  assert.ok(!fs.existsSync(path.join(env.outDir, 'dia-d-unused.html')));
+});
+
+test('unsafe diagram id is rejected with a warning, not used as a path', () => {
+  const env = setup();
+  const runner = fakeRunner();
+  const r = renderDiagrams([page('proc-a', '../evil', env.contentDir)], { ...env, runner });
+  assert.equal(runner.calls.length, 0);
+  assert.equal(r.embeds.get('../evil'), MISSING_HTML);
+  assert.equal(r.warnings.length, 1);
+});
+
+test('archifyFailure: first diagnostic from --json stdout, else first stderr line', async () => {
+  const { archifyFailure } = await import('../src/diagrams.mjs');
+  const stdout = JSON.stringify({ ok: false, failedStage: 'validate',
+    diagnostics: [{ message: '/lanes must NOT have fewer than 1 items' }, { message: 'second' }] });
+  assert.equal(archifyFailure(stdout, ''), 'archify validate 未通过：/lanes must NOT have fewer than 1 items');
+  assert.equal(archifyFailure('', '\nChrome executable not found\nat x'), 'archify：Chrome executable not found');
+});
+
+test('fallback "图中对象" list under the figure, from JSON node href + label (base target=_top is not enough)', () => {
+  const json = JSON.stringify({ nodes: [
+    { id: 'a', label: '采购订单', href: 'obj-po.html' },
+    { id: 'b', label: 'EKBE <历史>', href: 'table-ekbe.html#f' },
+    { id: 'c', label: '无链接' },
+    { id: 'd', label: '重复', href: 'obj-po.html' },
+    { id: 'e', label: '多目标', drilldowns: [{ href: 'proc-p2p.html', label: 'P2P' }] },
+    { id: 'f', label: '坏', href: 'javascript:alert(1)' },
+  ] });
+  const env = setup({ 'd-p2p.workflow.json': json });
+  const pages = [page('proc-p2p', 'd-p2p', env.contentDir), page('obj-po', undefined, env.contentDir),
+    page('table-ekbe', undefined, env.contentDir)];
+  const r = renderDiagrams(pages, { ...env, runner: fakeRunner() });
+  assert.deepEqual(r.warnings, []);
+  const embed = r.embeds.get('d-p2p');
+  const list = embed.slice(embed.indexOf('</figure>'));
+  assert.match(list, /class="diagram-links"/);
+  assert.match(list, /图中对象/);
+  assert.deepEqual([...list.matchAll(/<a href="([^"]+)">([^<]*)<\/a>/g)].map(m => [m[1], m[2]]), [
+    ['obj-po.html', '采购订单'], ['table-ekbe.html#f', 'EKBE &lt;历史&gt;'], ['proc-p2p.html', 'P2P'],
+  ]);
+  assert.ok(!embed.includes('javascript:'));
+});
+
+test('no linked nodes → no "图中对象" list', () => {
+  const env = setup({ 'd-p2p.workflow.json': JSON.stringify({ nodes: [{ id: 'a', label: 'x' }] }) });
+  const r = renderDiagrams([page('proc-p2p', 'd-p2p', env.contentDir)], { ...env, runner: fakeRunner() });
+  assert.ok(!r.embeds.get('d-p2p').includes('图中对象'));
+});
+
+test('diagram node href to a page that does not exist → warning naming the JSON file and href', () => {
+  const env = setup({ 'd-p2p.workflow.json': JSON.stringify({ nodes: [
+    { label: 'ok', href: 'proc-p2p.html' }, { label: 'ghost', href: 'obj-ghost.html?x=1' }] }) });
+  const r = renderDiagrams([page('proc-p2p', 'd-p2p', env.contentDir)], { ...env, runner: fakeRunner() });
+  assert.equal(r.warnings.length, 1);
+  assert.ok(r.warnings[0].startsWith(path.join('diagrams', 'd-p2p.workflow.json')), r.warnings[0]);
+  assert.match(r.warnings[0], /obj-ghost\.html/);
+  assert.ok(!r.embeds.get('d-p2p').includes('obj-ghost'), 'dead link is not listed');
+});

@@ -4,17 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { loadContent } from './load.mjs';
 import { renderBody } from './markup.mjs';
 import { checkReviewed } from './reviewed.mjs';
+import { renderDiagrams, DEFAULT_CACHE_DIR } from './diagrams.mjs';
 import {
   esc, chip, header, footer, badges, pageSections, indexGroups, fillTemplate, TYPE_LABELS,
   fieldsSection, borLabel,
 } from './html.mjs';
 
 const buildRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-
-// Task 5 replaces this stub with: import { renderDiagrams } from './diagrams.mjs';
-function renderDiagrams(pages, { contentDir, outDir, cacheDir, runner } = {}) {
-  return { embeds: new Map(), warnings: [] };
-}
 
 /**
  * Load, render and validate everything without writing.
@@ -85,7 +81,8 @@ function swapDir(tmpDir, outDir) {
   if (had) fs.rmSync(old, { recursive: true, force: true });
 }
 
-export function buildSite({ contentDir, outDir, diagrams = true, cacheDir = path.join(buildRoot, '.cache'), runner }) {
+/** diagrams: false (CLI --no-diagrams) = use cached diagrams only, never run archify. */
+export function buildSite({ contentDir, outDir, diagrams = true, cacheDir = DEFAULT_CACHE_DIR, runner }) {
   const { pages, rendered, errors, warnings } = checkSite({ contentDir });
   if (errors.length) return { pages: pages.length, errors, warnings };
 
@@ -94,15 +91,9 @@ export function buildSite({ contentDir, outDir, diagrams = true, cacheDir = path
   const tmpDir = path.join(path.dirname(outDir), `.${path.basename(outDir)}.tmp-${process.pid}-${Date.now()}`);
   fs.mkdirSync(tmpDir);
   try {
-    let embeds = new Map();
-    if (diagrams) {
-      const d = renderDiagrams(pages, { contentDir, outDir: tmpDir, cacheDir, runner });
-      embeds = d.embeds;
-      warnings.push(...d.warnings);
-    }
-    for (const p of pages)
-      if (p.diagram && !embeds.has(p.diagram))
-        warnings.push(`${path.relative(contentDir, p.file)}: 页面 ${p.id} 的图 "${p.diagram}" 未生成${diagrams ? '' : '（--no-diagrams）'}`);
+    const { embeds, warnings: diagramWarnings } =
+      renderDiagrams(pages, { contentDir, outDir: tmpDir, cacheDir, runner, cacheOnly: !diagrams });
+    warnings.push(...diagramWarnings);
     writeSite(tmpDir, { pages, rendered, embeds });
     swapDir(tmpDir, outDir);
   } catch (e) {

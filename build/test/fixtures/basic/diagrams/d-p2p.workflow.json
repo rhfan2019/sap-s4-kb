@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "采购到付款：凭证流",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "dia-d-p2p.html",
+    "legend": { "mode": "hidden" }
+  },
+  "lanes": [
+    { "id": "proc", "label": "采购流程" },
+    { "id": "data", "label": "SAP 数据" }
+  ],
+  "mainPath": ["p2p", "po", "ekbe"],
+  "nodes": [
+    { "id": "p2p", "lane": "proc", "col": 0, "type": "external", "label": "采购到付款", "sublabel": "Procure to Pay", "href": "proc-p2p.html" },
+    { "id": "po", "lane": "proc", "col": 1, "type": "backend", "label": "采购订单", "sublabel": "Purchase Order", "href": "obj-po.html" },
+    { "id": "ekbe", "lane": "data", "col": 2, "type": "database", "label": "EKBE", "sublabel": "采购订单历史", "href": "table-ekbe.html" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "p2p", "to": "po", "label": "下单" },
+    { "id": "e2", "from": "po", "to": "ekbe", "label": "收货/发票记历史" }
+  ]
+}

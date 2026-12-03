@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export const DIAGRAM_MISSING = '<div class="diagram-missing">图未生成</div>';
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const SITE_NAME = 'SAP 业务知识库';
@@ -67,11 +68,7 @@ export function pageSections(page, { pagesById, backlinks, diagramHtml }) {
   const refs = ids => ids.map(id => pagesById.get(id)).filter(Boolean);
   const s = {};
   s.prereqs = page.prereqs.length ? section('prereqs', '读这页之前要懂', linkList(refs(page.prereqs))) : '';
-  s.diagram = page.diagram
-    ? section('diagram', '流程图', diagramHtml
-      ? `<div class="diagram-embed">${diagramHtml}</div>`
-      : '<div class="diagram-missing">图未生成</div>')
-    : '';
+  s.diagram = page.diagram ? section('diagram', '流程图', diagramHtml || DIAGRAM_MISSING) : '';
   s.sources = page.sources.length
     ? section('sources', '出处', `<ol class="source-list">${page.sources.map((src, i) => {
       const t = esc(src.title);
