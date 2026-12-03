@@ -10,7 +10,7 @@ related: [table-EKKO, table-EKPO, tcode-ME21N, bapi-BAPI_PO_CREATE1, enh-ME_PROC
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [BUS2012, ME21N, ME22N, ME23N, ME29N, ME2L, ME2M, ME2N, EKKO, EKPO, EKET, EKKN, EKBE, "EKKO-EBELN", "EKKO-LIFNR", "EKKO-BUKRS", "EKKO-EKORG", "EKKO-EKGRP", "EKKO-ZTERM", "EKKO-FRGKE", "EKPO-EBELP", "EKPO-MATNR", "EKPO-MENGE", "EKPO-NETPR", "EKPO-WERKS", "EKPO-ELIKZ", "EKPO-EREKZ", "EKPO-BANFN", "EKKO-BSTYP 域值 F", BAPI_PO_CREATE1, BAPI_PO_CHANGE, BAPI_PO_GETDETAIL1, ME_PROCESS_PO_CUST]
+  items: [BUS2012, ME21N, ME22N, ME23N, ME29N, ME2L, ME2M, ME2N, EKKO, EKPO, EKET, EKKN, EKBE, "EKKO-EBELN", "EKKO-LIFNR", "EKKO-BUKRS", "EKKO-EKORG", "EKKO-EKGRP", "EKKO-ZTERM", "EKKO-FRGKE", "EKPO-EBELP", "EKPO-MATNR", "EKPO-MENGE", "EKPO-NETPR", "EKPO-WERKS", "EKPO-ELIKZ", "EKPO-EREKZ", "EKPO-BANFN", "EKKO-BSART", "EKPO-PEINH", "EKPO-PSTYP", "EKPO-KNTTP", "EKPO-WEBRE", "EKKO-BSTYP 域值 F", BAPI_PO_CREATE1, BAPI_PO_CHANGE, BAPI_PO_GETDETAIL1, ME_PROCESS_PO_CUST]
 sources:
   - { title: "SAP Help – Purchase Order（SAP Simple Finance 1.0 文档集中的 MM 说明）", url: "https://help.sap.com/doc/saphelp_sfin100/1.9/en-US/a0/7eb65334e6b54ce10000000a174cb4/content.htm" }
   - { title: "SAP Help – Purchase Orders (MM-PUR-PO)（R/3 4.6C）", url: "https://help.sap.com/saphelp_46C/helpdata/EN/75/ee0ccb55c811d189900000e8322d00/content.htm" }
@@ -57,12 +57,18 @@ sources:
 | 采购组织 / 采购组 | 哪个组织对外下单、哪个采购员负责 | {{EKKO-EKORG}} / {{EKKO-EKGRP}} |
 | 付款条件 | 多少天内付款 | {{EKKO-ZTERM}} |
 | 物料 | 买什么 | {{EKPO-MATNR}} |
-| 数量、价格 | 买多少、什么价（例：100 个，每个 10 元） | {{EKPO-MENGE}}、{{EKPO-NETPR}} |
+| 凭证类型 | 订单的细分类型（如标准采购订单），取值由配置决定 | {{EKKO-BSART}} |
+| 数量、净价 | 买多少、什么价（例：100 个，每个 10 元）；净价是“每个价格单位”的价格 | {{EKPO-MENGE}}、{{EKPO-NETPR}} |
+| 价格单位 | 净价按每多少个计（例：1） | {{EKPO-PEINH}} |
+| 行项目类别 / 账户分配类别 | 这一行是标准、委外加工还是寄售等；费用记到哪类对象上 | {{EKPO-PSTYP}} / {{EKPO-KNTTP}} |
+| 基于收货的发票校验 | 发票要按每一次收货逐笔对应（见 [[concept-three-way-match]]） | {{EKPO-WEBRE}} |
 | 工厂 | 送到哪个工厂 | {{EKPO-WERKS}} |
 | 来源采购申请 | 这一行是从哪个申请转来的 | {{EKPO-BANFN}} |
 | 下达标识 | 审批状态 | {{EKKO-FRGKE}} |
 
-每个行项目都送到某个工厂，而工厂属于某个公司代码——这个公司代码就是收发票的那家公司 [src:1]。行项目还可以带 {{账户分配}}，把费用记到成本中心等对象上 [src:1]。
+{?净价由价格条件（毛价、折扣、运费等）算出。?}
+
+每个行项目都送到某个工厂，而工厂属于某个公司代码——这个公司代码（一般情况下）就是收发票的那家公司 [src:1]。行项目还可以带 {{账户分配}}，把费用记到成本中心等对象上 [src:1]。
 
 ## 事务码
 
@@ -74,8 +80,8 @@ sources:
 
 - [[table-EKKO]]：抬头，每张订单一条。EKKO 也存合同、计划协议等其他采购凭证，采购订单的 {{EKKO-BSTYP}} 是 F。
 - [[table-EKPO]]：行项目，每行一条。
-- EKET：{{计划行}}（按送货日期拆开的明细）；EKKN：账户分配。
-- [[table-EKBE]]：订单历史，收货和发票各记一行。
+- EKET：{{计划行}}（按送货日期拆开的明细；{?采购订单的计划行也存在这张表，虽然它的系统描述是 “Scheduling Agreement Schedule Lines”?}）；EKKN：账户分配。
+- [[table-EKBE]]：订单历史，每次收货、每张发票各记一行（还有其他类型的记录）。
 
 ## BAPI
 

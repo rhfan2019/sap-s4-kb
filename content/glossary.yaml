@@ -63,4 +63,5 @@
 - { term: "交货完成标识", aliases: ["Delivery Completed Indicator", "Delivery Completed"], def: "采购订单行上的一个标记，表示这一行不再等后续送货了。" }
 - { term: "库存类型", aliases: ["Stock Type"], def: "库存的“使用状态”：可以随时使用的、正在质检的、被冻结不让用的。收货时可以选择把货收进哪一种。" }
 - { term: "计划行", aliases: ["Schedule Line"], def: "订单的一行下面再按送货日期拆开的明细，例如 100 个分两次送，就有两条计划行，各写日期和数量。" }
-- { term: "冲销凭证", aliases: ["Reversal Document", "Cancellation Document"], def: "为了撤销一张已过账的凭证而新生成的、方向相反的凭证。原凭证不会被删除。", link: obj-goods-receipt }
+- { term: "冲销凭证", aliases: ["Reversal Document", "Cancellation Document"], def: "为了撤销一张已过账的凭证而新生成的、方向相反的凭证。原凭证不会被删除。", link: basics-documents }
+- { term: "贷项凭证", aliases: ["Credit Memo", "贷项通知单"], def: "方向和发票相反的单据：表示供应商少收钱或要退钱给公司。冲销一张发票时，系统也会生成这样一张单据。", link: obj-supplier-invoice }

@@ -17,6 +17,7 @@ sources:
   - { title: "SAP Learning – Parking of Documents（Invoice Verification in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/parking-of-documents" }
   - { title: "SAP Learning – Handling Credit Memos and Reversals（Invoice Verification in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/handling-credit-memos-and-reversals-1" }
   - { title: "SAP PRESS Blog – How to Create an Invoice Receipt in SAP S/4HANA", url: "https://blog.sap-press.com/how-to-create-an-invoice-receipt-in-sap-s4hana" }
+  - { title: "SAP Learning – Discovering Financial Basics（Handling Accounting in SAP Business One 课程）", url: "https://learning.sap.com/courses/handling-accounting-in-sap-business-one/discovering-financial-basics-1" }
 ---
 ## 是什么
 
@@ -45,10 +46,10 @@ sources:
 | {{借方}} | {{GR/IR}} | 1000 |
 | {{贷方}} | {{供应商}}（{{应付账款}}） | 1000 |
 
-为什么是这个方向：收货时 GR/IR 记在贷方，现在发票来了，借记 GR/IR 把它冲平；同时公司欠供应商 1000 元，{{负债}} 增加，所以贷记供应商 [src:5]。收货那一步的分录和两步合起来的效果见 [[concept-grir]]。
+为什么是这个方向：收货时 GR/IR 记在贷方，现在发票来了，借记 GR/IR 把它抵平；同时公司欠供应商 1000 元，{{负债}} 增加，所以贷记供应商 [src:5]。收货那一步的分录和两步合起来的效果见 [[concept-grir]]。
 
-5. **付款**：发票过账后，这笔欠款等着付款。付款不属于发票校验 [src:1]。{?付款通常由财务定期运行付款程序处理（尚无页面）。?}
-6. **冲销**：发票登错了，用 MR8M 冲销。冲销时系统根据原发票自动生成一张贷项凭证；只冲一部分则要手工开贷项凭证 [src:4]。冲销凭证本身不能再冲销 [src:4]。
+5. **付款**：发票过账后，这笔欠款等着付款。付款不属于发票校验 [src:1]。付款时欠款（负债）减少记借方、银行存款（资产）减少记贷方 [src:6]，分录见 [[basics-double-entry]]。
+6. **冲销**：发票登错了，用 MR8M 冲销。冲销时系统根据原发票自动生成一张 {{贷项凭证}}（Credit Memo：方向和发票相反的单据，表示供应商少收或退钱）；只冲一部分则要手工开贷项凭证 [src:4]。冲销凭证本身不能再冲销 [src:4]。
 
 发票过账后，[[table-EKBE]] 里这一订单行会多一条发票记录（VGABE = 2）。
 
@@ -60,9 +61,9 @@ sources:
 | 开票方 | 哪个供应商开的 | {{RBKP-LIFNR}} |
 | 参考号 | 发票上的号码等参考信息 | {{RBKP-XBLNR}} |
 | 凭证日期 / 过账日期 | 发票上的日期 / 记账日期 | {{RBKP-BLDAT}} / {{RBKP-BUDAT}} |
-| 发票总额 | 例：1000 元 | {{RBKP-RMWWR}} |
+| 发票总额 | 含税总额；本例不算税，所以是 1000 元 | {{RBKP-RMWWR}} |
 | 状态 | 暂存、已过账等 | {{RBKP-RBSTAT}} |
-| 付款冻结 | 不为空表示有付款冻结 | {{RBKP-ZLSPR}} |
+| 付款冻结码 | {?发票抬头上手工选的付款冻结码；因差异被系统自动冻结时不一定写在这里，详见价格差异冻结（尚无页面）?} | {{RBKP-ZLSPR}} |
 | 对应的订单行 | 这部分金额对应哪张订单的哪一行 | {{RSEG-EBELN}} + {{RSEG-EBELP}} |
 | 行数量、行金额 | 例：100 个、1000 元 | {{RSEG-MENGE}}、{{RSEG-WRBTR}} |
 

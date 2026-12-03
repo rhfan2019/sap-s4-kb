@@ -31,7 +31,7 @@ fields:
   - { name: XRECH, desc: "发票/贷项标识（系统描述 Indicator: post invoice）" }
   - { name: STBLG, desc: "冲销凭证号：这张发票被冲销时，冲销它的那张凭证的号" }
   - { name: RBSTAT, desc: "发票凭证状态：A = 已暂存，5 = 已过账，还有其他取值" }
-  - { name: ZLSPR, desc: "付款冻结代码" }
+  - { name: ZLSPR, desc: "发票抬头上的付款冻结代码" }
 ---
 ## 用途
 
@@ -65,4 +65,4 @@ RBKP 在系统中的描述是 “Document Header: Invoice Receipt”。在 [[tco
 
 - 只看 RBKP 里有记录，不代表发票已经过账，要看 {{RBKP-RBSTAT}}。
 - 冲销发票时，系统会根据原发票自动生成一张贷项凭证 [src:3]；{?原发票的 {{RBKP-STBLG}} 记下这张冲销凭证的号。?}冲销用事务码 MR8M（系统描述 “Cancel Invoice Document”）。
-- {{RBKP-ZLSPR}} 不为空表示这张发票有付款冻结；为什么被冻结、怎么解除，是“价格差异冻结”的话题（尚无页面），解除可以用 [[tcode-MRBR]]。
+- {?{{RBKP-ZLSPR}} 记的是发票抬头上的付款冻结代码；因数量/价格差异被系统冻结的发票，冻结原因记在行项目上，真正阻止付款的冻结在财务的供应商行上。所以不能只靠 ZLSPR 判断发票是否被冻结。被冻结的发票可用 [[tcode-MRBR]] 解除。?}具体的冻结规则是“价格差异冻结”的话题（尚无页面）。

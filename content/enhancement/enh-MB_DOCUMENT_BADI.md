@@ -2,7 +2,7 @@
 id: enh-MB_DOCUMENT_BADI
 type: enhancement
 title: "MB_DOCUMENT_BADI 物料凭证创建时的 BAdI (BAdIs During Creation of a Material Document)"
-summary: MB_DOCUMENT_BADI 是 SAP 标准提供的 BAdI，在物料凭证（例如收货）生成并保存的过程中被调用，让客户拿到凭证数据做后续处理；它的参数只能读，不能用来改凭证。
+summary: MB_DOCUMENT_BADI 是 SAP 标准提供的 BAdI，在物料凭证（例如收货）生成的过程中被调用，让客户拿到凭证数据做后续处理；它的参数只能读，不能用来改凭证。
 aliases: [MB_DOCUMENT_BADI, IF_EX_MB_DOCUMENT_BADI, 物料凭证 BAdI, 收货 BAdI]
 prereqs: [obj-goods-receipt]
 related: [tcode-MIGO, table-MATDOC, bapi-BAPI_GOODSMVT_CREATE]
@@ -24,9 +24,9 @@ MB_DOCUMENT_BADI 是一个 {{BAdI}}，在系统中的描述是 “BAdIs During C
 
 ## 典型用途
 
-- **把收货信息传给别的系统或写进自建的表**：例如收货过账后通知外部仓库系统。拿到的凭证数据在 XMKPF（抬头）和 XMSEG（行项目）里。
+- **把收货信息传给别的系统或写进自建的表**：例如收货过账后通知外部仓库系统。拿到的凭证数据在 XMKPF（抬头）和 XMSEG（行项目）里。{?做法是在 MB_DOCUMENT_BEFORE_UPDATE 里用 CALL FUNCTION … IN UPDATE TASK（或 IN BACKGROUND TASK）登记处理逻辑，这样凭证真正提交后才执行，不要在方法里直接写表或调外部系统。?}
 - **不能用来改凭证**：系统中这两个方法的参数都是 importing（只读），没有可以改回去的参数。想在收货时改数据或加检查，要找别的增强点。
-- {?MB_DOCUMENT_UPDATE 运行在更新任务里，里面不能 COMMIT WORK，也不适合弹窗或发 MESSAGE；出错会导致更新中断。?}
+- {?两个方法里都不能 COMMIT WORK / ROLLBACK WORK，也不要发 E/A 消息或弹窗：BEFORE_UPDATE 时凭证还没提交，UPDATE 运行在更新任务里，出错会导致更新中断。?}
 
 ## 小心
 

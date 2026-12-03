@@ -38,7 +38,7 @@ fields:
 
 RSEG 在系统中的描述是 “Document Item: Incoming Invoice”。一张 {{供应商发票}} 的抬头在 [[table-RBKP]]，每一行在 RSEG，用 {{RSEG-BELNR}} + {{RSEG-GJAHR}} + {{RSEG-BUZEI}} 区分。打个比方：RSEG 像发票上逐行列出的商品明细，只是每一行还多写了一句“这是哪张订单的哪一行”。
 
-在 [[tcode-MIRO]] 里输入采购订单号后，系统会把订单行带出来作为发票行的建议 [src:2]；每一张最终保存的发票行，通常就对应 RSEG 里的一行，靠 {{RSEG-EBELN}} + {{RSEG-EBELP}} 指回订单行。
+在 [[tcode-MIRO]] 里输入采购订单号后，系统会把订单行带出来作为发票行的建议 [src:2]；{?直接记总账科目的发票行不在 RSEG。?}对着订单行开票的那些行，存在 RSEG 里，靠 {{RSEG-EBELN}} + {{RSEG-EBELP}} 指回订单行。
 
 用本知识库的例子：发票对 100 个物料开票 1000 元，RSEG 里一行 {{RSEG-MENGE}} = 100、{{RSEG-WRBTR}} = 1000，EBELN / EBELP 指向那张订单的那一行。
 

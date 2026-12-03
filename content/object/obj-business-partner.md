@@ -70,7 +70,7 @@ BP 号和供应商号可以设成相同（“Same Numbers”）[src:1]，但不�
 ## BAPI
 
 - BAPI_BUPA_CREATE_FROM_DATA（系统描述 “SAP BP, BAPI: Create Business Partner”）可在程序里创建业务伙伴。它的签名里只有类别、分组、一般数据、地址等参数，没有角色、公司代码、采购组织相关的参数。
-- 给业务伙伴加角色可用 BAPI_BUPA_ROLE_ADD_2（系统描述 “SAP BP, BAPI: Add BP Role”）；同组里的 BAPI_BUPA_ROLE_ADD 在系统描述中已标为 Obsolete（过时）。
+- 给业务伙伴加角色可用 BAPI_BUPA_ROLE_ADD_2（系统描述 “SAP BP, BAPI: Add BP Role”）；另有 BAPI_BUPA_ROLE_ADD，它的系统描述中已标为 Obsolete（过时）。
 
 ## 增强
 

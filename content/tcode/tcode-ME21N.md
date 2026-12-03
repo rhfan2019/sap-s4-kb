@@ -39,5 +39,5 @@ ME21N 对应业务动作“下 {{采购订单}}”。常见的情形是采购员
 ## 技术提示
 
 - ME21N 保存的订单，抬头存于 [[table-EKKO]]，行项目存于 [[table-EKPO]]。
-- 系统里还有不带 N 的 ME21（描述同为 “Create Purchase Order”）。{?ME21 是更早的界面，新的界面用 ME21N。?}
+- 系统里还有不带 N 的 ME21（描述同为 “Create Purchase Order”）。{?ME21 是旧界面，在 S/4HANA 中已不推荐或不再支持，用 ME21N。?}
 - 程序里创建采购订单用 [[bapi-BAPI_PO_CREATE1]]；想在 ME21N 里加自己的检查或默认值，看 [[enh-ME_PROCESS_PO_CUST]]。
