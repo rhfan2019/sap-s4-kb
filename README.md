@@ -15,6 +15,7 @@
 
 ## 怎么看
 
+- **在线**：https://rhfan2019.github.io/sap-s4-kb/
 - **直接打开**：`site/index.html` 用浏览器打开即可，纯静态页面，不需要服务器。
 - **本地服务**：`cd site && python3 -m http.server 8765`，然后访问 http://localhost:8765 。
 
