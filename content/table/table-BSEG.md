@@ -5,7 +5,7 @@ title: "BSEG 会计凭证行项目 (Accounting Document Segment)"
 summary: BSEG 存会计凭证的每一行：记到哪个科目、借方还是贷方、多少钱；供应商那一行还带着付款条件、付款冻结和清账信息。
 aliases: [BSEG, 会计凭证行项目, Accounting Document Segment]
 prereqs: [obj-accounting-document, basics-double-entry]
-related: [table-BKPF, table-ACDOCA, concept-price-variance-block, obj-payment-run]
+related: [proc-p2p-tables, table-BKPF, table-ACDOCA, concept-price-variance-block, obj-payment-run]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

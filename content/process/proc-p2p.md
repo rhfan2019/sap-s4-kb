@@ -5,7 +5,7 @@ title: 采购到付款 (Procure-to-Pay)
 summary: 采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。
 aliases: [Procure-to-Pay, Procure to Pay, P2P, 采购到付款, 采购流程, 采购付款流程]
 prereqs: [basics-documents, basics-org-structure, basics-double-entry]
-related: [obj-purchase-requisition, obj-purchase-order, obj-goods-receipt, obj-supplier-invoice, obj-payment-run, obj-business-partner, obj-material, obj-info-record, obj-accounting-document, concept-grir, concept-three-way-match, concept-price-variance-block, concept-po-history]
+related: [proc-p2p-tables, obj-purchase-requisition, obj-purchase-order, obj-goods-receipt, obj-supplier-invoice, obj-payment-run, obj-business-partner, obj-material, obj-info-record, obj-accounting-document, concept-grir, concept-three-way-match, concept-price-variance-block, concept-po-history]
 diagram: p2p-flow
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
@@ -113,7 +113,7 @@ SAP 的采购课程把一般的采购流程讲成这样一串：先用采购申�
 
 ## 技术细节
 
-每一步最常用的事务码和存数据的表（点进去看各自的页面）：
+每一步最常用的事务码和存数据的表（点进去看各自的页面）。这些表之间靠哪些字段连起来，见 [[proc-p2p-tables]]。
 
 | 步骤 | 事务码 | 主要的表 |
 |---|---|---|

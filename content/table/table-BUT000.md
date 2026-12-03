@@ -5,7 +5,7 @@ title: "BUT000 业务伙伴一般数据 (BP: General data I)"
 summary: BUT000 是业务伙伴的“身份证主表”：每个业务伙伴一行，记着编号、是个人还是组织、名称、分组等不分公司、不分采购组织的通用资料。
 aliases: [BUT000, 业务伙伴一般数据, BP General Data]
 prereqs: [obj-business-partner]
-related: [table-LFA1, tcode-BP]
+related: [proc-p2p-tables, table-LFA1, tcode-BP]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "采购到付款涉及的表和它们的关联",
+    "locale": "zh-CN",
+    "output": "dia-p2p-tables.html",
+    "quality_profile": "standard",
+    "subtitle": "实线 = 系统外键（检查表）；虚线 = 逻辑关联（靠字段值对上，系统不检查）。每张表只画主键和关联字段，省略集团字段 MANDT/CLIENT/RCLNT。"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 90,
+    "gapY": 34
+  },
+  "entities": [
+    {
+      "id": "MARA",
+      "label": "MARA",
+      "sublabel": "物料",
+      "tag": "主数据",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "MATNR",
+          "type": "CHAR(40)",
+          "key": "pk"
+        }
+      ]
+    },
+    {
+      "id": "LFA1",
+      "label": "LFA1",
+      "sublabel": "供应商",
+      "tag": "主数据",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "LIFNR",
+          "type": "CHAR(10)",
+          "key": "pk"
+        }
+      ]
+    },
+    {
+      "id": "BUT000",
+      "label": "BUT000",
+      "sublabel": "业务伙伴",
+      "tag": "主数据",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "PARTNER",
+          "type": "CHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "PARTNER_GUID",
+          "type": "RAW(16)"
+        }
+      ]
+    },
+    {
+      "id": "EINA",
+      "label": "EINA",
+      "sublabel": "采购信息记录：一般数据",
+      "tag": "主数据",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "INFNR",
+          "type": "CHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "MATNR",
+          "type": "CHAR(40)",
+          "key": "fk",
+          "references": "MARA.MATNR"
+        },
+        {
+          "name": "LIFNR",
+          "type": "CHAR(10)",
+          "key": "fk",
+          "references": "LFA1.LIFNR"
+        }
+      ]
+    },
+    {
+      "id": "EINE",
+      "label": "EINE",
+      "sublabel": "采购信息记录：采购组织数据",
+      "tag": "主数据",
+      "row": 4,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "INFNR",
+          "type": "CHAR(10)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "EINA.INFNR"
+        },
+        {
+          "name": "EKORG",
+          "type": "CHAR(4)",
+          "key": "pk"
+        },
+        {
+          "name": "ESOKZ",
+          "type": "CHAR(1)",
+          "key": "pk"
+        },
+        {
+          "name": "WERKS",
+          "type": "CHAR(4)",
+          "key": "pk"
+        }
+      ]
+    },
+    {
+      "id": "EBAN",
+      "label": "EBAN",
+      "sublabel": "采购申请",
+      "tag": "采购",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "BANFN",
+          "type": "CHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "BNFPO",
+          "type": "NUMC(5)",
+          "key": "pk"
+        },
+        {
+          "name": "MATNR",
+          "type": "CHAR(40)",
+          "key": "fk",
+          "references": "MARA.MATNR"
+        }
+      ]
+    },
+    {
+      "id": "EKKO",
+      "label": "EKKO",
+      "sublabel": "采购订单抬头",
+      "tag": "采购",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "EBELN",
+          "type": "CHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "LIFNR",
+          "type": "CHAR(10)",
+          "key": "fk",
+          "references": "LFA1.LIFNR"
+        }
+      ]
+    },
+    {
+      "id": "EKPO",
+      "label": "EKPO",
+      "sublabel": "采购订单行项目",
+      "tag": "采购",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "EBELN",
+          "type": "CHAR(10)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "EKKO.EBELN"
+        },
+        {
+          "name": "EBELP",
+          "type": "NUMC(5)",
+          "key": "pk"
+        },
+        {
+          "name": "MATNR",
+          "type": "CHAR(40)",
+          "key": "fk",
+          "references": "MARA.MATNR"
+        },
+        {
+          "name": "INFNR",
+          "type": "CHAR(10)",
+          "key": "fk",
+          "references": "EINA.INFNR"
+        },
+        {
+          "name": "BANFN",
+          "type": "CHAR(10)",
+          "key": "fk",
+          "references": "EBAN.BANFN"
+        },
+        {
+          "name": "BNFPO",
+          "type": "NUMC(5)",
+          "key": "fk",
+          "references": "EBAN.BNFPO"
+        }
+      ]
+    },
+    {
+      "id": "EKBE",
+      "label": "EKBE",
+      "sublabel": "采购订单历史",
+      "tag": "采购",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "EBELN",
+          "type": "CHAR(10)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "EKPO.EBELN"
+        },
+        {
+          "name": "EBELP",
+          "type": "NUMC(5)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "EKPO.EBELP"
+        },
+        {
+          "name": "ZEKKN",
+          "type": "NUMC(2)",
+          "key": "pk"
+        },
+        {
+          "name": "VGABE",
+          "type": "CHAR(1)",
+          "key": "pk"
+        },
+        {
+          "name": "GJAHR",
+          "type": "NUMC(4)",
+          "key": "pk"
+        },
+        {
+          "name": "BELNR",
+          "type": "CHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "BUZEI",
+          "type": "NUMC(4)",
+          "key": "pk"
+        }
+      ]
+    },
+    {
+      "id": "MATDOC",
+      "label": "MATDOC",
+      "sublabel": "物料凭证（收货）",
+      "tag": "收货与发票",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "KEY1",
+          "type": "RAW(4)",
+          "key": "pk"
+        },
+        {
+          "name": "KEY2",
+          "type": "RAW(4)",
+          "key": "pk"
+        },
+        {
+          "name": "KEY3",
+          "type": "RAW(5)",
+          "key": "pk"
+        },
+        {
+          "name": "KEY4",
+          "type": "RAW(1)",
+          "key": "pk"
+        },
+        {
+          "name": "KEY5",
+          "type": "RAW(1)",
+          "key": "pk"
+        },
+        {
+          "name": "KEY6",
+          "type": "RAW(1)",
+          "key": "pk"
+        },
+        {
+          "name": "MBLNR",
+          "type": "CHAR(10)"
+        },
+        {
+          "name": "MJAHR",
+          "type": "NUMC(4)"
+        },
+        {
+          "name": "ZEILE",
+          "type": "NUMC(4)"
+        },
+        {
+          "name": "EBELN",
+          "type": "CHAR(10)"
+        },
+        {
+          "name": "EBELP",
+          "type": "NUMC(5)"
+        }
+      ]
+    },
+    {
+      "id": "RBKP",
+      "label": "RBKP",
+      "sublabel": "供应商发票抬头",
+      "tag": "收货与发票",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "BELNR",
+          "type": "CHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "GJAHR",
+          "type": "NUMC(4)",
+          "key": "pk"
+        },
+        {
+          "name": "LIFNR",
+          "type": "CHAR(10)",
+          "key": "fk",
+          "references": "LFA1.LIFNR"
+        }
+      ]
+    },
+    {
+      "id": "RSEG",
+      "label": "RSEG",
+      "sublabel": "供应商发票行项目",
+      "tag": "收货与发票",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "BELNR",
+          "type": "CHAR(10)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "RBKP.BELNR"
+        },
+        {
+          "name": "GJAHR",
+          "type": "NUMC(4)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "RBKP.GJAHR"
+        },
+        {
+          "name": "BUZEI",
+          "type": "NUMC(6)",
+          "key": "pk"
+        },
+        {
+          "name": "EBELN",
+          "type": "CHAR(10)",
+          "key": "fk",
+          "references": "EKPO.EBELN"
+        },
+        {
+          "name": "EBELP",
+          "type": "NUMC(5)",
+          "key": "fk",
+          "references": "EKPO.EBELP"
+        }
+      ]
+    },
+    {
+      "id": "BKPF",
+      "label": "BKPF",
+      "sublabel": "会计凭证抬头",
+      "tag": "财务",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "BUKRS",
+          "type": "CHAR(4)",
+          "key": "pk"
+        },
+        {
+          "name": "BELNR",
+          "type": "CHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "GJAHR",
+          "type": "NUMC(4)",
+          "key": "pk"
+        },
+        {
+          "name": "AWTYP",
+          "type": "CHAR(5)"
+        },
+        {
+          "name": "AWKEY",
+          "type": "CHAR(20)"
+        }
+      ]
+    },
+    {
+      "id": "BSEG",
+      "label": "BSEG",
+      "sublabel": "会计凭证行项目",
+      "tag": "财务",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "BUKRS",
+          "type": "CHAR(4)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "BKPF.BUKRS"
+        },
+        {
+          "name": "BELNR",
+          "type": "CHAR(10)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "BKPF.BELNR"
+        },
+        {
+          "name": "GJAHR",
+          "type": "NUMC(4)",
+          "key": [
+            "pk",
+            "fk"
+          ],
+          "references": "BKPF.GJAHR"
+        },
+        {
+          "name": "BUZEI",
+          "type": "NUMC(3)",
+          "key": "pk"
+        }
+      ]
+    },
+    {
+      "id": "ACDOCA",
+      "label": "ACDOCA",
+      "sublabel": "通用日记账行项目",
+      "tag": "财务",
+      "row": 2,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "RLDNR",
+          "type": "CHAR(2)",
+          "key": "pk"
+        },
+        {
+          "name": "RBUKRS",
+          "type": "CHAR(4)",
+          "key": "pk"
+        },
+        {
+          "name": "GJAHR",
+          "type": "NUMC(4)",
+          "key": "pk"
+        },
+        {
+          "name": "BELNR",
+          "type": "CHAR(10)",
+          "key": "pk"
+        },
+        {
+          "name": "DOCLN",
+          "type": "CHAR(6)",
+          "key": "pk"
+        },
+        {
+          "name": "AWTYP",
+          "type": "CHAR(5)"
+        },
+        {
+          "name": "AWREF",
+          "type": "CHAR(10)"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "ekpo_ekko",
+      "from": "EKPO",
+      "to": "EKKO",
+      "label": "EBELN",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "ekbe_ekpo",
+      "from": "EKBE",
+      "to": "EKPO",
+      "label": "EBELN+EBELP",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "ekpo_eban",
+      "from": "EKPO",
+      "to": "EBAN",
+      "label": "BANFN+BNFPO",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "ekpo_mara",
+      "from": "EKPO",
+      "to": "MARA",
+      "label": "MATNR",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "ekpo_eina",
+      "from": "EKPO",
+      "to": "EINA",
+      "label": "INFNR",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "ekko_lfa1",
+      "from": "EKKO",
+      "to": "LFA1",
+      "label": "LIFNR",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "eban_mara",
+      "from": "EBAN",
+      "to": "MARA",
+      "label": "MATNR",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "eina_mara",
+      "from": "EINA",
+      "to": "MARA",
+      "label": "MATNR",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false
+    },
+    {
+      "id": "eina_lfa1",
+      "from": "EINA",
+      "to": "LFA1",
+      "label": "LIFNR",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "eine_eina",
+      "from": "EINE",
+      "to": "EINA",
+      "label": "INFNR",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rseg_rbkp",
+      "from": "RSEG",
+      "to": "RBKP",
+      "label": "BELNR+GJAHR",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rseg_ekpo",
+      "from": "RSEG",
+      "to": "EKPO",
+      "label": "EBELN+EBELP",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "rbkp_lfa1",
+      "from": "RBKP",
+      "to": "LFA1",
+      "label": "LIFNR",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "bseg_bkpf",
+      "from": "BSEG",
+      "to": "BKPF",
+      "label": "BUKRS+BELNR+GJAHR",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "matdoc_ekpo",
+      "from": "MATDOC",
+      "to": "EKPO",
+      "label": "EBELN+EBELP",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "ekbe_matdoc",
+      "from": "EKBE",
+      "to": "MATDOC",
+      "label": "VGABE=1：BELNR…",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "ekbe_rbkp",
+      "from": "EKBE",
+      "to": "RBKP",
+      "label": "VGABE=2：BELNR+GJAHR",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "bkpf_matdoc",
+      "from": "BKPF",
+      "to": "MATDOC",
+      "label": "AWKEY",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "many",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "bkpf_rbkp",
+      "from": "BKPF",
+      "to": "RBKP",
+      "label": "AWTYP+AWKEY",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "acdoca_bkpf",
+      "from": "ACDOCA",
+      "to": "BKPF",
+      "label": "RBUKRS+GJAHR+BELNR",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "lfa1_but000",
+      "from": "LFA1",
+      "to": "BUT000",
+      "label": "CVI_VEND_LINK",
+      "fromCardinality": "one",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "toOptional": true,
+      "identifying": false,
+      "variant": "dashed"
+    }
+  ]
+}

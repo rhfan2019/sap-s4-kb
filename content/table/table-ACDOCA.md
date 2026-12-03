@@ -5,7 +5,7 @@ title: "ACDOCA 通用日记账行项目 (Universal Journal Entry Line Items)"
 summary: ACDOCA 是 S/4HANA 的“通用日记账”行项目表：财务会计和管理会计的记账行都放在这一张表里，一行同时带着科目、金额、成本中心、利润中心等信息。传统 ECC 里没有这张表。
 aliases: [ACDOCA, 通用日记账行项目, Universal Journal Entry Line Items]
 prereqs: [obj-accounting-document, basics-double-entry]
-related: [table-BKPF, table-BSEG]
+related: [proc-p2p-tables, table-BKPF, table-BSEG]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

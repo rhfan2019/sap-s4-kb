@@ -5,7 +5,7 @@ title: EKKO 采购凭证抬头 (Purchasing Document Header)
 summary: EKKO 存采购订单（以及合同、计划协议、询价单等采购凭证）的抬头：每张单据一条记录，写着向哪个供应商买、哪个公司代码和采购组织、什么币种和付款条件。
 aliases: [EKKO, 采购订单抬头, 采购凭证抬头, Purchasing Document Header]
 prereqs: [obj-purchase-order]
-related: [table-EKPO, tcode-ME21N, bapi-BAPI_PO_CREATE1, table-EKBE]
+related: [proc-p2p-tables, table-EKPO, tcode-ME21N, bapi-BAPI_PO_CREATE1, table-EKBE]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

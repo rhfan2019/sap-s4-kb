@@ -5,7 +5,7 @@ title: "EINA 采购信息记录一般数据 (Purchasing Info Record: General Dat
 summary: EINA 是采购信息记录的“上半张”：每条信息记录一行，写明是哪个供应商、哪个物料（或物料组），以及供应商自己的物料号等不分采购组织的资料。价格等采购条件在下半张 EINE 里。
 aliases: [EINA, 信息记录一般数据, Info Record General Data]
 prereqs: [obj-info-record]
-related: [table-EINE, tcode-ME11]
+related: [proc-p2p-tables, table-EINE, tcode-ME11]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

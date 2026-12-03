@@ -5,7 +5,7 @@ title: "RBKP 发票凭证抬头 (Document Header: Invoice Receipt)"
 summary: RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。
 aliases: [RBKP, 发票抬头, 发票凭证抬头, Invoice Document Header]
 prereqs: [obj-supplier-invoice]
-related: [table-RSEG, tcode-MIRO, bapi-BAPI_INCOMINGINVOICE_CREATE1, table-EKBE, concept-price-variance-block, table-BKPF]
+related: [proc-p2p-tables, table-RSEG, tcode-MIRO, bapi-BAPI_INCOMINGINVOICE_CREATE1, table-EKBE, concept-price-variance-block, table-BKPF]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

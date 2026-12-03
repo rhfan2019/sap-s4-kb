@@ -5,7 +5,7 @@ title: "RSEG 发票凭证行项目 (Document Item: Incoming Invoice)"
 summary: RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。
 aliases: [RSEG, 发票行项目, 发票凭证行项目, Invoice Document Item]
 prereqs: [obj-supplier-invoice, table-RBKP]
-related: [table-EKPO, table-EKBE, tcode-MIRO, bapi-BAPI_INCOMINGINVOICE_CREATE1, concept-price-variance-block]
+related: [proc-p2p-tables, table-EKPO, table-EKBE, tcode-MIRO, bapi-BAPI_INCOMINGINVOICE_CREATE1, concept-price-variance-block]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

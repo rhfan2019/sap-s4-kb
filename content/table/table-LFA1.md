@@ -5,7 +5,7 @@ title: LFA1 供应商主数据一般部分 (Supplier Master (General Section))
 summary: LFA1 是传统的供应商主表：每个供应商号一行，存名称、地址、冻结标识等通用资料。S/4HANA 里人们在业务伙伴上维护供应商，系统再自动把数据同步进 LFA1，采购订单、发票等单据上引用的供应商号仍是 LFA1 里的号。
 aliases: [LFA1, 供应商主数据, Vendor Master, Supplier Master]
 prereqs: [obj-business-partner]
-related: [table-BUT000, tcode-BP]
+related: [proc-p2p-tables, table-BUT000, tcode-BP]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

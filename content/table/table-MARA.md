@@ -5,7 +5,7 @@ title: MARA 物料一般数据 (General Material Data)
 summary: MARA 是物料主数据的“总表”：每个物料号一行，存物料类型、物料组、基本计量单位等对整个集团都一样的资料；按工厂、库存地点、计价区域不同的资料放在别的表里。
 aliases: [MARA, 物料一般数据, General Material Data, 物料主表]
 prereqs: [obj-material]
-related: [tcode-MM01, bapi-BAPI_MATERIAL_SAVEDATA]
+related: [proc-p2p-tables, tcode-MM01, bapi-BAPI_MATERIAL_SAVEDATA]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

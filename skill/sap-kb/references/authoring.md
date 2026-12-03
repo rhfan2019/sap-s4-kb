@@ -100,9 +100,14 @@ L0（basics）页可简化：类比 → 解释 → “一句话记住” → 指
 
 一个流程涉及的表画成一张 archify ERD（`content/diagrams/<id>.erd.json`），放在单独的流程层页面（样板 `content/process/proc-p2p-tables.md`）。规则：
 - 实体 id 用表名（如 `EKPO`），这样构建会自动给它加“打开 EKPO 表页”按钮。
-- 每张表只画主键和关联用的字段，字段名和类型必须与 `table-fields/<表>.json` 一致（构建检查）。`MANDT` 省略，并在页面里说明。
-- 连线 `label` 写关联字段（如 `EBELN+EBELP`），比例用 `fromCardinality`/`toCardinality`。
-- 每条连线的依据写进页面的“关系清单”表格：系统外键（`table-fields` 里该字段的检查表就是对方表，且比例由双方主键推出）= 系统已核对；逻辑关联（如 EKBE→MATDOC 按 VGABE、BKPF 按 AWKEY）要出处，否则 `{?…?}`。逻辑关联的连线用 `"variant": "dashed"`。
+- 每张表只画主键和关联用的字段，字段名和类型必须与 `table-fields/<表>.json` 一致（构建检查）。最好用脚本从 JSON 生成 `attributes`（类型写成 `CHAR(10)` 这种格式，`key` 按 JSON 的主键标 `pk`），不要手抄。集团字段（`MANDT`，ACDOCA 是 `RCLNT`，BUT000 是 `CLIENT`）省略，并在页面里说明。
+- `fk` 只标**系统登记了检查表**的字段，`references` 写对方表的字段；逻辑关联的字段不标 `fk`。
+- 按业务先后分列，每列一个 `tag`（如 主数据 / 采购 / 收货与发票 / 财务），同一个 `tag` 的表放在同一列（archify 要求一个领域占一个实心矩形）。
+- 连线方向：`from` 是子表（多的一方），`to` 是父表。`label` 只写关联字段（如 `EBELN+EBELP`），太长会压到表上、验证不过；带条件或经过中间表的写短名（如 `VGABE=1：BELNR…`、`CVI_VEND_LINK`），完整对应关系写在“关系清单”里。比例用 `fromCardinality`/`toCardinality`，可以没有的一方加 `fromOptional`/`toOptional`。
+- **实线**（系统已核对）两种：子表字段的检查表就是对方表；或者子表主键 = 父表主键 + 行号（如 BSEG 之于 BKPF、RSEG 之于 RBKP，系统没登记检查表，但主键结构已核对），后者 `identifying: true`。**虚线**（`"variant": "dashed"`）：其余的逻辑关联（按 VGABE、AWKEY、经过中间表、或检查表在系统里显示为 `*`）。虚线的依据要出处，否则 `{?…?}`。
+- 每条连线的依据写进页面的“关系清单”表格（列：连线 / 关联字段 / 比例 / 依据），实线写“系统已核对：…检查表是…”或“…主键 = …”。
+- 表超过 8 张左右时，线不可能完全不交叉：`meta.quality_profile` 写 `"standard"`（构建会按这个值调用 archify，默认 `showcase`）。
+- 页面正文：`<!-- diagram -->` 在最前；然后 `## 一句话 + 类比`、`## 怎么读这张图`（列、PK/FK、比例符号、实线/虚线）、`## 关系清单`、`## 几条常用的查询路线`、`## 技术细节`（每列的表和表页链接）。新页面要加进相关流程页和每张表页的 `related`。
 
 ### table 页（L3）
 

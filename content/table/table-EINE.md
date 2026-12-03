@@ -5,7 +5,7 @@ title: "EINE 采购信息记录采购组织数据 (Purchasing Info Record: Purch
 summary: EINE 是采购信息记录的“下半张”：同一条信息记录在每个采购组织（以及需要时每个工厂、每种信息类别）下各一行，存净价、计划交货天数、过量/不足交货容差、上一张采购订单号等采购条件。
 aliases: [EINE, 信息记录采购组织数据, Info Record Purchasing Organization Data]
 prereqs: [obj-info-record, table-EINA]
-related: [tcode-ME11]
+related: [proc-p2p-tables, tcode-ME11]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

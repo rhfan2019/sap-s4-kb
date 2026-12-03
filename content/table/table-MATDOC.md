@@ -5,7 +5,7 @@ title: MATDOC 物料凭证 (Material Documents)
 summary: MATDOC 是 S/4HANA 里存物料凭证的表：收货、发货、转移等每一次货物移动的每一行都在这里，写着哪个物料、多少数量、什么移动类型、对应哪张采购订单。
 aliases: [MATDOC, 物料凭证表, Material Documents]
 prereqs: [obj-goods-receipt]
-related: [table-EKBE, table-EKPO, tcode-MIGO, bapi-BAPI_GOODSMVT_CREATE]
+related: [proc-p2p-tables, table-EKBE, table-EKPO, tcode-MIGO, bapi-BAPI_GOODSMVT_CREATE]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

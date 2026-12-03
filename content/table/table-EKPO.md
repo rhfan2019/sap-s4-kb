@@ -5,7 +5,7 @@ title: EKPO 采购凭证行项目 (Purchasing Document Item)
 summary: EKPO 存采购订单（以及其他采购凭证）的行项目：每一行写着买什么物料、多少、什么价、送到哪个工厂，以及这一行要不要收货、要不要开票、是否已经交货完成。
 aliases: [EKPO, 采购订单行项目, 采购凭证行项目, Purchasing Document Item]
 prereqs: [obj-purchase-order, table-EKKO]
-related: [table-EKBE, table-EBAN, tcode-ME21N, bapi-BAPI_PO_CREATE1]
+related: [proc-p2p-tables, table-EKBE, table-EBAN, tcode-ME21N, bapi-BAPI_PO_CREATE1]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"

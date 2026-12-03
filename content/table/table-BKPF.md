@@ -5,7 +5,7 @@ title: "BKPF 会计凭证抬头 (Accounting Document Header)"
 summary: BKPF 存会计凭证的抬头：每张会计凭证一条记录，写着哪个公司代码、哪一年、凭证号、凭证类型、过账日期，以及这张凭证是从哪个业务（例如供应商发票）来的。
 aliases: [BKPF, 会计凭证抬头, Accounting Document Header]
 prereqs: [obj-accounting-document]
-related: [table-BSEG, table-ACDOCA, table-RBKP]
+related: [proc-p2p-tables, table-BSEG, table-ACDOCA, table-RBKP]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
