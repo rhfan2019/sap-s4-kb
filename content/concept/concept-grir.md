@@ -10,7 +10,7 @@ diagram: grir-flow
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [EKBE, "域 VGABE 固定值", MB5S, F.13]
+  items: [EKBE, "EKBE-VGABE 域值 1/2", MB5S, F.13, MATDOC, RBKP, RSEG]
 sources:
   - { title: "SAP Help – GR/IR Clearing Account（R/3 4.6C 术语解释）", url: "https://help.sap.com/saphelp_46c/helpdata/en/96/8b328343ce11d189ee0000e81ddfac/content.htm" }
   - { title: "SAP KBA 2674902 – Posting logic for goods receipt before invoice receipt", url: "https://userapps.support.sap.com/sap/support/knowledge/en/2674902" }

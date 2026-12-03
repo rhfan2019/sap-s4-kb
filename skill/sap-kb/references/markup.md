@@ -45,15 +45,15 @@ content/
 | `related` | 否 | 相关页 id 列表。id 不存在 → 构建错误 |
 | `bor` | 否（object 页填） | BOR 对象类型，如 `BUS2012`（只在 object 页显示） |
 | `diagram` | 否 | `content/diagrams/` 中的 diagramId（不含 `.<type>.json`） |
-| `verified` | 否 | 对象：`{ release: "S/4HANA 2020 (S4CORE 105)", date: "YYYY-MM-DD", items: [EKBE, BAPI_PO_CREATE1, "域 VGABE 固定值"] }`。`release` 显示为“… 已核对”徽标，`date` 为悬停提示 |
+| `verified` | 否 | 对象：`{ release: "S/4HANA 2020 (S4CORE 105)", date: "YYYY-MM-DD", items: [EKBE, EKPO-WEBRE, "EKBE-VGABE 域值 1/2", MIRO] }`。`items` 是字符串列表，统一格式见 `verification.md` §3.1。`release` 显示为“… 已核对”徽标，`date` 为悬停提示 |
 | `unverified` | 否 | 字符串列表：未能在系统核对、但正文不得不提的技术对象名 → 显示“未核对：…”徽标 |
-| `sources` | 否 | `[{ title, url }]` 列表，正文用 `[src:n]` 引用（n 从 1 起） |
+| `sources` | 否 | `[{ title, url }]` 列表，正文用 `[src:n]` 引用（n 从 1 起）。`url` 必须百分号编码（不含空格、中文），只用无需登录即可打开的地址（见 `verification.md` §4） |
 | `fields` | table 页必填 | `[{ name, desc, key?: true, check?: 表名 }]`。渲染为“关键字段”表；`check` 若有对应 `table-<check>` 页会自动链接（没有也不报错）。同时是 `{{表-字段}}` 悬停解释的来源 |
 
 格式提示：
 - 字符串含 `:`、`#`、`[`、`{`、引号等时加双引号，如 `release: "S/4HANA 2020 (S4CORE 105)"`。
 - `sources` 每项写成一行内联对象：`- { title: "SAP Help – …", url: "https://help.sap.com/…" }`。
-- `verified.items` 里非纯名称的条目加引号：`"EKBE 字段"`、`"域 VGABE 固定值"`。
+- `verified.items` 里含空格或 `/` 的条目加引号：`"EKBE-VGABE 域值 1/2"`、`"EKBE fields"`。
 - `fields.desc` 写给零基础读者（见 `authoring.md`），不是照抄英文短描述。
 
 ## 4. 正文标记

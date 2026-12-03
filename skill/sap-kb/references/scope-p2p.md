@@ -41,13 +41,24 @@
 | 建议 id | 主题 | 状态 |
 |---|---|---|
 | `concept-grir` | GR/IR | **已有（样板）** |
-| `concept-three-way-match` | 三单匹配（订单 / 收货 / 发票） | 待建 |
+| `concept-three-way-match` | 三单匹配（订单 / 收货 / 发票） | 已有 |
 | `concept-price-variance-block` | 价格差异与发票冻结 | 待建 |
 | `concept-po-history` | 采购订单历史 | 待建（表层面见已有 `table-EKBE`） |
 
+### 概念页分工（避免重复）
+
+| 页面 | 负责讲 | 不讲（改为链接） |
+|---|---|---|
+| `concept-three-way-match` | 订单 / 收货 / 发票三方比什么；差异的种类（数量、价格等）；容差的作用与超出容差时的行为（提示、仍可过账、触发冻结这一结果） | 冻结原因的细分、发票上的付款冻结如何存放、如何解除（MRBR）→ 链接 `concept-price-variance-block` |
+| `concept-price-variance-block` | 发票被冻结的原因（价格、数量、日期等差异原因）；发票上的付款冻结；解除冻结（手工 / 自动，事务码 MRBR） | 三方比对和容差的基本机制 → 链接 `concept-three-way-match` |
+| `concept-grir` | 收货与发票的记账、GR/IR 余额与清账 | 比对与冻结 → 链接上面两页 |
+| `concept-po-history` | 订单历史在业务上怎么看（已收、已开票、未清） | EKBE 字段细节 → 链接 `table-EKBE` |
+
+两页互相链接（正文 `[[…]]` + `related`），一方已讲清的内容另一方只用一句话加链接，不再展开。已建的 `concept-three-way-match`（验证运行生成）若含超出分工的冻结/解除细节，建 `concept-price-variance-block` 时把细节写在后者，前者保持原样（不重写，除非用户要求）。
+
 ## L3 技术参考（按引用生成，不预先穷举）
 
-只为上面页面正文**实际链接**的对象建页。已有：`table-EKBE`。常见候选（仅供命名参考，用到再建、建前核对）：
+只为上面页面正文**实际链接**的对象建页。已有：`table-EKBE`、`tcode-MIRO`、`tcode-MRBR`。写页前以 `ls content/*/` 为准。常见候选（仅供命名参考，用到再建、建前核对）：
 
 - 表：`table-EKKO`、`table-EKPO`、`table-EBAN`、`table-EINA`、`table-EINE`、`table-MARA`、`table-BUT000`、`table-LFA1`、`table-MATDOC`、`table-RBKP`、`table-RSEG`、`table-BKPF`、`table-ACDOCA`、`table-REGUH`
 - 事务码：`tcode-ME51N`、`tcode-ME21N`、`tcode-MIGO`、`tcode-MIRO`、`tcode-MRBR`、`tcode-F110`、`tcode-BP`、`tcode-MM01`、`tcode-ME11`、`tcode-MB5S`、`tcode-F.13`
