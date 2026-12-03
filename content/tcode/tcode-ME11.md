@@ -16,7 +16,7 @@ sources:
 ---
 ## 用途
 
-ME11 在系统中的描述是 “Create Purchasing Info Record”（创建采购信息记录），是创建信息记录的事务码 [src:1]。
+ME11 在系统中的描述是 `Create Purchasing Info Record`（创建采购信息记录），是创建信息记录的事务码 [src:1]。
 
 创建时要说明这条记录是哪个供应商和哪个物料（没有物料主数据时可以是物料组）之间的关系 [src:1]，属于哪个采购组织、是否只针对某个工厂 [src:1]，以及信息类别（标准、外协、寄售、管道）[src:2]。之后填写的内容包括价格和条件、供应商的物料号、计划交货天数、过量/不足交货容差等 [src:1]。
 
@@ -26,8 +26,8 @@ ME11 处理的对象是 [[obj-info-record]]，维护的是 {{主数据}}，不�
 
 ## 相关事务码
 
-- ME12（Change Purchasing Info Record）：修改信息记录 [src:1]。
-- ME13（Display Purchasing Info Record）：显示信息记录 [src:1]。
+- ME12（`Change Purchasing Info Record`）：修改信息记录 [src:1]。
+- ME13（`Display Purchasing Info Record`）：显示信息记录 [src:1]。
 
 ## 技术提示
 

@@ -16,7 +16,7 @@ sources:
 ---
 ## 用途
 
-BP 在系统中的描述是 “Maintain Business Partner”（维护业务伙伴）。
+BP 在系统中的描述是 `Maintain Business Partner`（维护业务伙伴）。
 
 在 SAP GUI 里维护业务伙伴、也就是维护供应商，用的就是事务码 BP [src:1]。
 
@@ -32,7 +32,7 @@ BP 处理的对象是 [[obj-business-partner]]。它不产生凭证，只维护 
 
 ## 相关事务码
 
-- 以前（ECC）维护供应商用的老事务码，在 S/4HANA 里会被自动转到 BP [src:2]。{?XK01（系统中仍存在，描述 “Create Vendor (Centrally)”）就是这类老事务码之一，调用它会被转到 BP。?}
+- 以前（ECC）维护供应商用的老事务码，在 S/4HANA 里会被自动转到 BP [src:2]。{?XK01（系统中仍存在，描述 `Create Vendor (Centrally)`）就是这类老事务码之一，调用它会被转到 BP。?}
 
 ## 技术提示
 

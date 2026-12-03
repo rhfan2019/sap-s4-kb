@@ -16,7 +16,7 @@ sources:
 ---
 ## 用途
 
-ME51N 在系统中的描述是 “Create Purchase Requisition”（创建采购申请）。
+ME51N 在系统中的描述是 `Create Purchase Requisition`（创建采购申请）。
 
 “手工创建”就是 SAP 所说的**直接**创建：有需求的部门自己建申请，自己决定要什么物料或服务、多少、哪天要 [src:1]。在 ME51N 里，每一行写一样东西（物料号或文字描述、数量、交货日期、工厂）；如果这一行的费用要直接记到某个对象上（例如某个成本中心），还要选账户分配类别并填写有效的 {{账户分配}} 对象 [src:1]。
 
@@ -26,10 +26,10 @@ ME51N 处理的对象是 [[obj-purchase-requisition]]。采购申请是公司内
 
 ## 相关事务码
 
-- ME52N（Change Purchase Requisition）：修改采购申请。
-- ME53N（Display Purchase Requisition）：显示采购申请。
-- ME54N（Release Purchase Requisition）：逐张审批（下达）采购申请；ME55 用于成批审批 [src:2]。
-- ME5A（Purchase Requisitions: List Display）：按条件列出一批采购申请。
+- ME52N（`Change Purchase Requisition`）：修改采购申请。
+- ME53N（`Display Purchase Requisition`）：显示采购申请。
+- ME54N（`Release Purchase Requisition`）：逐张审批（下达）采购申请；ME55（`Collective Release of Purchase Reqs.`）用于成批审批 [src:2]。
+- ME5A（`Purchase Requisitions: List Display`）：按条件列出一批采购申请。
 - 系统里还有不带 N 的老事务码（如 ME51）；{?带 N 的是现在常用的单屏界面，老事务码保留但已不推荐使用。?}
 
 ## 技术提示

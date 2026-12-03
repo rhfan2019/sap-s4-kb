@@ -10,7 +10,7 @@ related: [table-BUT000, table-LFA1, tcode-BP, obj-material, obj-info-record]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [BUS1006, "BOR LFA1", BP, XK01, BUT000, "BUT000-PARTNER", "BUT000-TYPE 域值 1/2/3", "BUT000-BU_GROUP", "BUT000-NAME_ORG1", BUT100, CVI_VEND_LINK, LFA1, "LFA1-LIFNR", "LFA1-KTOKK", "LFA1-SPERR", "LFA1-SPERM", "LFA1-LOEVM", LFB1, LFM1, BAPI_BUPA_CREATE_FROM_DATA]
+  items: [BUS1006, "BOR LFA1", BP, XK01, BUT000, "BUT000-PARTNER", "BUT000-TYPE 域值 1/2/3", "BUT000-BU_GROUP", "BUT000-NAME_ORG1", BUT100, CVI_VEND_LINK, LFA1, "LFA1-LIFNR", "LFA1-KTOKK", "LFA1-SPERR", "LFA1-SPERM", "LFA1-LOEVM", LFB1, LFM1, BAPI_BUPA_CREATE_FROM_DATA, "BAPI_BUPA_CREATE_FROM_DATA 参数 PARTNERCATEGORY/PARTNERGROUP/CENTRALDATA/ADDRESSDATA", BAPI_BUPA_ROLE_ADD_2, BAPI_BUPA_ROLE_ADD]
 sources:
   - { title: "SAP Learning – Creating Business Partners（Purchasing in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/creating-business-partners" }
   - { title: "SAP Learning – Working with Business Partners（Functions and Innovations in SAP S/4HANA Sales 课程）", url: "https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-business-partners_a6b68cce-1d88-41a5-b2c4-513775c98be6" }
@@ -19,14 +19,14 @@ sources:
 
 先想想学校的**一卡通**：同一个人只办一张卡、一个号，卡上记着姓名、学院这些通用信息；他去食堂吃饭时是“消费者”身份，去图书馆借书时是“读者”身份——身份可以叠加，但人还是那一个。
 
-SAP S/4HANA 里的 {{业务伙伴}}（Business Partner，BP）就是这张“一卡通”：公司要打交道的个人或组织，都先登记成一个业务伙伴，这是集中维护的{{主数据}} [src:1]。要从它那里买东西，就给这个业务伙伴加上**供应商**的 {{业务伙伴角色}}，系统会在后台建立对应的 {{供应商}} 记录 [src:1]。同一个伙伴还可以再加客户角色，资料不用重复录 [src:2]。
+SAP S/4HANA 里的 {{业务伙伴}}（Business Partner，BP）就是这张“一卡通”：公司要打交道的个人或组织，都先登记成一个业务伙伴，这是集中维护的{{主数据}} [src:1]。要从它那里买东西，就给这个业务伙伴加上**供应商**的 {{业务伙伴角色}}，系统会在后台建立对应的 {{供应商}} 记录 [src:1]。同一个伙伴可以同时有客户和供应商等多个角色 [src:2]，名称、地址只录一次。
 
 | 一卡通 | SAP |
 |---|---|
 | 一张卡、一个卡号 | 一个业务伙伴、一个 BP 号 |
 | 姓名、学院 | 一般数据（名称、地址等） |
 | “消费者”“读者”身份 | 业务伙伴角色（如供应商角色） |
-| 在食堂、图书馆各自的设置 | 公司代码层、采购组织层的供应商资料 |
+| 在食堂、图书馆各自的设置 | {{公司代码}}层、{{采购组织}}层的供应商资料 |
 
 （ECC 中供应商用 XK01 等事务码单独维护；S/4HANA 中老事务码会被自动转到 BP [src:2]。）
 
@@ -35,7 +35,9 @@ SAP S/4HANA 里的 {{业务伙伴}}（Business Partner，BP）就是这张“一
 业务伙伴是主数据，没有“下单—收货—付款”那样的单据状态流转，它的一生大致是：
 
 1. **创建**：在 [[tcode-BP]] 里选类别（个人、组织或组），类别建好后不能再改 [src:1]；选分组，分组决定编号从哪个号段取 [src:1]。
-2. **加供应商角色、补资料**：一般数据放在集团层；公司代码层放统驭科目、付款方式等财务资料；采购组织层放订单币种、国际贸易术语等采购资料 [src:1]。
+2. **加供应商角色、补资料**：一般数据放在集团层 [src:1]。标准系统中预置的供应商相关角色有 [src:1]：
+   - FLVN00（财务供应商）：公司代码层资料，如统驭科目（把应付给这个供应商的钱汇总到哪个总账科目）、付款方式；
+   - FLVN01（供应商）：采购组织层资料，如订单币种、国际贸易术语。
 3. **同步**：保存时，{{CVI}}（客户/供应商集成）自动更新传统的供应商表 [src:2]。
 4. **使用**：采购订单、发票等单据引用供应商号（后续批次的页面再讲）。
 5. **冻结、删除标记**：不再合作时可以冻结或打删除标记，数据仍保留（见 [[table-LFA1]] 的 SPERR、SPERM、LOEVM 字段）。
@@ -67,7 +69,8 @@ BP 号和供应商号可以设成相同（“Same Numbers”）[src:1]，但不�
 
 ## BAPI
 
-- BAPI_BUPA_CREATE_FROM_DATA（系统描述 “SAP BP, BAPI: Create Business Partner”）可在程序里创建业务伙伴。{?它只建业务伙伴本身，供应商角色和公司代码、采购组织层的资料要另外处理。?}
+- BAPI_BUPA_CREATE_FROM_DATA（系统描述 “SAP BP, BAPI: Create Business Partner”）可在程序里创建业务伙伴。它的签名里只有类别、分组、一般数据、地址等参数，没有角色、公司代码、采购组织相关的参数。
+- 给业务伙伴加角色可用 BAPI_BUPA_ROLE_ADD_2（系统描述 “SAP BP, BAPI: Add BP Role”）；同组里的 BAPI_BUPA_ROLE_ADD 在系统描述中已标为 Obsolete（过时）。
 
 ## 增强
 

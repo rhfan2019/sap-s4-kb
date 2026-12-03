@@ -9,7 +9,7 @@ related: [table-LFA1, tcode-BP]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [BUT000, "BUT000 fields", "BUT000-TYPE 域值 1/2/3", "BUT000-PARTNER 数据元素 BU_PARTNER", "BUT000-PARTNER_GUID 数据元素 BU_PARTNER_GUID", BUT100, CVI_VEND_LINK, "CVI_VEND_LINK-PARTNER_GUID", "CVI_VEND_LINK-VENDOR 数据元素 LIFNR", LFA1, BP]
+  items: [BUT000, "BUT000 fields", "BUT000-TYPE 域值 1/2/3", "BUT000-PARTNER 数据元素 BU_PARTNER", "BUT000-PARTNER_GUID 数据元素 BU_PARTNER_GUID", BUT100, CVI_VEND_LINK, "CVI_VEND_LINK-PARTNER_GUID", "CVI_VEND_LINK-VENDOR 数据元素 LIFNR", LFA1, "LFA1-LIFNR", "BUT100-PARTNER", "BUT100-RLTYP", "BUT100-DFVAL", BP]
 sources:
   - { title: "SAP Learning – Creating Business Partners（Purchasing in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/creating-business-partners" }
 fields:
@@ -24,7 +24,7 @@ fields:
   - { name: NAME_FIRST, desc: "名（类别是个人时填）" }
   - { name: CRUSR, desc: "创建人（用户名）" }
   - { name: CRDAT, desc: "创建日期" }
-  - { name: PARTNER_GUID, desc: "业务伙伴的全局唯一 ID（一串 16 字节的内部编码）。程序里很多关联表用它而不是 PARTNER 来连接" }
+  - { name: PARTNER_GUID, desc: "业务伙伴的全局唯一 ID（一串 16 字节的内部编码）。有些关联表（如 CVI_VEND_LINK）用它而不是 PARTNER 来连接" }
 ---
 ## 用途
 
@@ -39,7 +39,7 @@ SAP 把业务伙伴的资料分成几层：名称、地址、银行等一般数�
 
 ## 与其他表的关系
 
-- **BUT100**（系统描述 “BP: Roles”）：一个伙伴有哪些 {{业务伙伴角色}}，每个角色一行，按 PARTNER 挂在 BUT000 下面。
+- **BUT100**（系统描述 “BP: Roles”）：一个伙伴有哪些 {{业务伙伴角色}}，主键是 PARTNER + RLTYP（角色）+ DFVAL，同一个伙伴的每个角色各一行，按 PARTNER 挂在 BUT000 下面。
 - **LFA1**：传统的供应商主数据表，见 [[table-LFA1]]。BUT000 和 LFA1 是两张表、两个编号：两者靠表 CVI_VEND_LINK（系统描述 “Assignment Between Vendor and Business Partner”）对上——它的主键是 PARTNER_GUID，另一列 VENDOR 存供应商号。所以从伙伴找供应商的路线是：BUT000-PARTNER_GUID → CVI_VEND_LINK-PARTNER_GUID → CVI_VEND_LINK-VENDOR → LFA1-LIFNR。
 
 ## 小心

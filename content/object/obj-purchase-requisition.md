@@ -10,7 +10,7 @@ related: [table-EBAN, tcode-ME51N, bapi-BAPI_PR_CREATE, enh-ME_PROCESS_REQ_CUST,
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [BUS2105, ME51N, ME52N, ME53N, ME54N, ME55, ME5A, EBAN, "EBAN-BANFN", "EBAN-BNFPO", "EBAN-MATNR", "EBAN-MENGE", "EBAN-LFDAT", "EBAN-WERKS", "EBAN-EKGRP", "EBAN-AFNAM", "EBAN-FLIEF", "EBAN-FRGKZ", "EBAN-STATU 域值 N/B/A/K/L", "EBAN-BSMNG", EBKN, BAPI_PR_CREATE, BAPI_TRANSACTION_COMMIT, ME_PROCESS_REQ_CUST]
+  items: [BUS2105, ME51N, ME52N, ME53N, ME54N, ME55, ME5A, EBAN, "EBAN-BANFN", "EBAN-BNFPO", "EBAN-MATNR", "EBAN-MENGE", "EBAN-LFDAT", "EBAN-WERKS", "EBAN-EKGRP", "EBAN-AFNAM", "EBAN-FLIEF", "EBAN-LIFNR 数据元素 WLIEF", "EBAN-FRGKZ", "EBAN-STATU 域值 N/B/A/K/L", "EBAN-BSMNG", EBKN, BAPI_PR_CREATE, BAPI_TRANSACTION_COMMIT, ME_PROCESS_REQ_CUST]
 sources:
   - { title: "SAP Help – Purchase Requisition（R/3 4.6C）", url: "https://help.sap.com/saphelp_46C/helpdata/EN/75/ee0b6255c811d189900000e8322d00/content.htm" }
   - { title: "SAP Learning – Creating a Purchase Requisition（Business Processes in SAP S/4HANA Sourcing & Procurement 课程）", url: "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/creating-a-purchase-requisition" }
@@ -34,8 +34,8 @@ sources:
 1. **创建**：有两种来源 [src:2]。
    - **直接**：需求部门在 [[tcode-ME51N]] 手工填写。
    - **间接**：由其他功能自动生成，例如 {{物料需求计划}}（MRP）、维护订单、生产订单。
-2. **审批（下达）**：如果配置了审批策略，申请要先批准才能继续处理；被拦住的行不能转成后续单据 [src:3]。审批可以按行，也可以整张一起批 [src:3]。逐张审批用 ME54N，成批审批用 ME55 [src:3]。
-3. **转成后续单据**：采购部把申请转成询价单、采购订单或长期协议 [src:2]。一个申请行可以分几次转，{{EBAN-BSMNG}} 记已经转了多少。
+2. **审批（下达）**：如果配置了审批策略，申请要先批准才能继续处理；被拦住的行不能转成后续单据 [src:3]。按配置，要么逐行审批，要么整张一起审批 [src:3]。逐张审批用 ME54N，成批审批用 ME55 [src:3]。
+3. **转成后续单据**：采购部把申请转成询价单、采购订单或框架协议（outline agreement，如合同、计划协议）[src:2]。一个申请行可以分几次转，{{EBAN-BSMNG}} 记已经转了多少。
 4. **审批撤销**：只有在还没转成后续单据时，才能撤销审批 [src:3]。
 
 行的处理状态记在 {{EBAN-STATU}}：N 表示还没处理，B 表示已建采购订单，A 表示已建询价单等（取值见 [[table-EBAN]]）。
@@ -54,10 +54,10 @@ sources:
 | 采购组 | 由哪位采购员负责 | {{EBAN-EKGRP}} |
 | 需求者 | 谁提的需求 | {{EBAN-AFNAM}} |
 | 固定供应商 | 指定必须向谁买 | {{EBAN-FLIEF}} |
-| 下达标识 | 审批状态，取值由配置决定 [src:3] | {{EBAN-FRGKZ}} |
-| 账户分配 | 费用记到哪里（如成本中心），须填有效对象 [src:2] | 表 EBKN |
+| 下达标识 | 审批状态；审批规则在配置中定义 [src:3] | {{EBAN-FRGKZ}} |
+| {{账户分配}} | 费用记到哪里（如成本中心），须填有效对象 [src:2] | 表 EBKN |
 
-如果申请没有指定供应源，转成采购订单时系统会建议 [[obj-info-record]] 里的价格 [src:2]。
+**供应源**指“从哪个供应商、按哪条信息记录或哪份框架协议来买”。申请行上有两个供应商字段：EBAN-LIFNR 是期望供应商（只是建议），{{EBAN-FLIEF}} 是固定供应商（指定必须向谁买），见 [[table-EBAN]]。{?供应源可以在创建申请时就填，也可以之后由采购员分配。?}如果申请没有指定供应源，转成采购订单时系统会建议 [[obj-info-record]] 里的价格 [src:2]。
 
 ## 事务码
 

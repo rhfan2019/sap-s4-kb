@@ -17,7 +17,7 @@ fields:
   - { name: MANDT, desc: "集团号", key: true }
   - { name: INFNR, desc: "信息记录号，指回 EINA 的那一行", key: true, check: EINA }
   - { name: EKORG, desc: "采购组织：这些采购条件属于哪个采购组织", key: true }
-  - { name: ESOKZ, desc: "信息类别：0 = 标准，3 = 外协加工，2 = 寄售，P = 管道，1 = Chargeable（见下文）", key: true }
+  - { name: ESOKZ, desc: "信息类别：0 = 标准，2 = 寄售，3 = 外协加工，P = 管道（另有 1，见下文）", key: true }
   - { name: WERKS, desc: "工厂：这一行条件只对哪个工厂有效（可以为空，见下文）", key: true }
   - { name: EKGRP, desc: "采购组：负责这条信息记录的采购员（组）" }
   - { name: WAERS, desc: "币种" }
@@ -41,8 +41,8 @@ EINE 存的是 {{采购信息记录}} 在某个 {{采购组织}} 下的**采购�
 {{EINE-ESOKZ}}（信息类别）的取值写在 SAP 标准域 ESOKZ 里（已在系统核对）。入门只需要认识四种 [src:1]：
 
 - **0 = 标准（Normal）**：普通采购订单用的价格。
-- **3 = 外协加工（Lohnbearbeitung，Subcontracting）**：我们提供零件、供应商加工，记的是加工费。
-- **2 = 寄售（Konsignation，Consignment）**：供应商把货放在我们这里、用了才算钱，记的是领用时的价格。
+- **3 = 外协加工（Subcontracting）**：我们提供零件、供应商加工，记的是加工费。
+- **2 = 寄售（Consignment）**：供应商把货放在我们这里、用了才算钱，记的是领用时的价格。
 - **P = 管道（Pipeline）**：通过管道等方式持续供应的东西（如水、电、油），按用量计价。
 
 域里还有 1（系统文本为 “Chargeable”），入门阶段遇到再查。
