@@ -8,7 +8,7 @@ related: [basics-org-structure, basics-tcode-table, basics-documents]
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [T000, SCC4, EKKO, EKKO-MANDT, "EKKO-MANDT 数据元素 MANDT"]
+  items: [T000, SCC4, EKKO, "EKKO-MANDT 数据元素 MANDT"]
 sources:
   - { title: "SAP Help – Client（Financial Accounting 通用主题，R/3 4.6C）", url: "https://help.sap.com/saphelp_46c/helpdata/en/e5/077a224acd11d182b90000e829fbfe/content.htm" }
   - { title: "SAP Learning – Client Concept（Technical Implementation and Operation II of SAP S/4HANA and SAP Business Suite 课程）", url: "https://learning.sap.com/courses/technical-implementation-and-operation-ii-of-sap-s-4hana-and-sap-business-suite/client-concept-1" }
@@ -33,9 +33,9 @@ SAP S/4HANA 是一套企业管理软件（通常叫 ERP）。它的特点是**�
 
 **集团是系统里最高的一层。** SAP 把集团定义为一个在业务、组织和技术上都自成一体的单位，它有自己的主数据和自己的一套表数据 [src:1]。在集团这一层做的设置，对它下面所有的公司代码等组织单元都有效 [src:1]。集团用一个三位数字的代码来标识 [src:4]，例如 100、200。
 
-**登录时要选集团。** 用户登录时要输入集团号，之后的处理、查询和权限都以这个集团为准 [src:1]。不同集团的数据在数据库里是分开的；程序读数据时，系统会自动只取当前集团的那一份 [src:2]。
+**登录时要选集团。** 用户登录时要输入集团号，之后的处理、查询和权限都以这个集团为准 [src:1]。不同集团的数据其实放在同一批表里，靠每行上的集团号（MANDT 列，见下文）区分；程序读数据时，系统会自动只取当前集团的那一份 [src:2]。
 
-**一个公司为什么要好几个集团？** 常见的做法是在同一套系统里分出用途不同的集团，例如做配置开发的集团、做测试的集团、真正跑业务的生产集团 [src:2]。（你的公司实际怎么分，问系统管理员就知道。）
+**一个公司为什么要好几个集团？** 开发、测试、生产通常是不同的系统，每套系统里再按用途分集团（例如开发系统里有做配置开发的集团、做试验的沙箱集团）；真正跑业务的生产集团通常单独放在生产系统里 [src:2]。（你的公司实际怎么分，问系统管理员就知道。）
 
 **哪些东西不分集团？** 程序本身（以及其他开发对象）是整套系统共用的，不按集团分；按集团分开的是业务数据、用户和大部分配置 [src:2]。这就是上面类比里“界面一样、数据不同”的原因。
 

@@ -23,21 +23,21 @@
 - { term: "三单匹配", aliases: ["Three-Way Match", "3-way match", "三方匹配"], def: "付钱给供应商之前，把采购订单（订了什么价）、收货（到了多少）、发票（要收多少钱）三样东西放在一起核对，对得上才放心付款。", link: concept-three-way-match }
 - { term: "容差", aliases: ["Tolerance", "容差范围", "Tolerance Limit"], def: "允许的“误差范围”：差异在这个范围内，系统就当作对上了；超出范围，系统就会提醒或拦住。" }
 - { term: "冻结付款", aliases: ["Payment Block", "付款冻结", "Blocked for Payment"], def: "给一笔应付款打上“先别付”的标记。发票照样记账，但自动付款时会跳过它，直到有人解除冻结。" }
-- { term: "集团", aliases: ["Client", "Mandant", "客户端"], def: "一套 SAP 系统里彼此隔开的“独立账套”，用三位数字编号（如 100）。登录时要选集团，你只能看到这个集团里的业务数据。", link: basics-sap-client }
+- { term: "集团", aliases: ["Client", "Mandant", "客户端"], def: "一套 SAP 系统里彼此隔开的一份完整业务环境（数据、用户、配置各自独立），用三位数字编号（如 100）；登录时要选集团，只能看到这个集团里的业务数据。", link: basics-sap-client }
 - { term: "组织结构", aliases: ["Organizational Structure", "Enterprise Structure", "组织单元", "Organizational Unit"], def: "在 SAP 里把一家企业“画”出来的方式：哪几家法人公司、哪些工厂和仓库、谁负责采购。几乎每张单据都要写明它属于哪个组织单元。", link: basics-org-structure }
-- { term: "公司代码", aliases: ["Company Code", "BUKRS"], def: "一家独立记账的法人公司在 SAP 里的代号（4 位）。资产负债表、利润表都是按公司代码出的。", link: basics-org-structure }
+- { term: "公司代码", aliases: ["Company Code", "BUKRS"], def: "SAP 里独立记账的最小单位（4 位代码），通常对应一家独立记账的法人公司。法定的资产负债表、利润表最基本按公司代码出。", link: basics-org-structure }
 - { term: "工厂", aliases: ["Plant", "WERKS"], def: "生产、存放或采购物料的地点（4 位代码），例如一座工厂或一个配送中心。每个工厂只属于一个公司代码。", link: basics-org-structure }
 - { term: "库存地点", aliases: ["Storage Location", "LGORT", "仓储地点"], def: "工厂里面再细分的“仓库”（4 位代码），货物具体放在哪里、各有多少，按库存地点记。", link: basics-org-structure }
 - { term: "采购组织", aliases: ["Purchasing Organization", "EKORG", "Purch. Org."], def: "负责对外采购、和供应商谈价格条件的组织单元。采购订单抬头上会写明是哪个采购组织下的单。", link: basics-org-structure }
 - { term: "采购组", aliases: ["Purchasing Group", "EKGRP", "采购员组"], def: "一个采购员或一组采购员的代号：对内负责某类物料的采购，对外是供应商的联系人。", link: basics-org-structure }
-- { term: "数据库表", aliases: ["Database Table", "表", "透明表", "Transparent Table"], def: "SAP 把数据存在数据库的一张张“表格”里，每行一条记录、每列一个字段，例如采购订单抬头存在表 EKKO。", link: basics-tcode-table }
+- { term: "数据库表", aliases: ["Database Table", "表"], def: "SAP 把数据存在数据库的一张张“表格”里，每行一条记录、每列一个字段，例如采购订单抬头存在表 EKKO。", link: basics-tcode-table }
 - { term: "字段", aliases: ["Field", "列"], def: "数据库表里的一列，例如“采购订单号”“公司代码”。SAP 的字段名通常是几个大写字母的缩写，如 BUKRS（公司代码）。" }
 - { term: "主键", aliases: ["Primary Key", "Key Field", "关键字段"], def: "能唯一确定表中一行的那几个字段的组合，就像“学号”能唯一确定一个学生。" }
-- { term: "ABAP 字典", aliases: ["ABAP Dictionary", "数据字典", "DDIC", "SE11"], def: "SAP 系统里登记所有表、字段及其类型的“目录”。想知道一张表有哪些字段，就去 ABAP 字典（事务码 SE11）里查。", link: basics-tcode-table }
-- { term: "ABAP 程序", aliases: ["ABAP Program", "程序", "Program"], def: "用 SAP 自己的编程语言 ABAP 写的程序。每个界面背后都是一个 ABAP 程序在读写数据库表。" }
-- { term: "复式记账", aliases: ["Double-Entry Bookkeeping", "Double Entry", "借贷记账法"], def: "每一笔钱的变动都同时记两次：一个科目记借方、另一个科目记贷方，两边金额相等。", link: basics-double-entry }
+- { term: "ABAP 字典", aliases: ["ABAP Dictionary", "数据字典", "DDIC"], def: "SAP 系统里登记所有表、字段及其类型的“目录”。想知道一张表有哪些字段，就去 ABAP 字典（事务码 SE11）里查。", link: basics-tcode-table }
+- { term: "ABAP 程序", aliases: ["ABAP Program", "程序", "Program"], def: "用 SAP 自己的编程语言 ABAP 写的程序。SAP 界面背后通常是一个 ABAP 程序在读写数据库表。" }
+- { term: "复式记账", aliases: ["Double-Entry Bookkeeping", "Double Entry", "借贷记账法"], def: "每一笔钱的变动都至少记两次：至少一个科目记借方、一个科目记贷方，可以有多行，但借方合计必须等于贷方合计。", link: basics-double-entry }
 - { term: "分录", aliases: ["会计分录", "Journal Entry", "记账分录"], def: "一笔业务的记账结果：写明借记哪个科目多少钱、贷记哪个科目多少钱。SAP 里一张会计凭证就是一条分录。", link: basics-double-entry }
-- { term: "余额", aliases: ["Balance"], def: "一个科目的借方合计减去贷方合计后剩下的数。" }
+- { term: "余额", aliases: ["Balance"], def: "一个科目的借方合计与贷方合计的差额。借方多叫借方余额，贷方多叫贷方余额。" }
 - { term: "资产", aliases: ["Asset", "Assets"], def: "公司拥有、将来能带来好处的东西，例如银行存款、库存的货物。" }
 - { term: "负债", aliases: ["Liability", "Liabilities"], def: "公司欠别人、将来要还的钱或义务，例如欠供应商的货款。" }
 - { term: "费用", aliases: ["Expense", "Expenses"], def: "公司为做生意花掉、不会再回来的钱，例如房租、办公用品。" }
