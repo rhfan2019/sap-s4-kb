@@ -42,7 +42,7 @@
 1. `ddicElement`，`path: "<表>"`；有分页就按 §1.2 翻页，**找到需要的字段即停**。记下该字段的 `ddicDataElement`。
 2. 需要描述或取值时：`getObjectSource /sap/bc/adt/ddic/dataelements/<数据元素>` → 得到域名 → `getObjectSource /sap/bc/adt/ddic/domains/<域>` → 固定值。
 
-大结果很占上下文：**只核对页面实际写到的字段**，不要为“顺便看看”翻完整张大表。table 页的 `fields` 一般 8–15 个，翻到全部找齐即停。
+大结果很占上下文：**只核对页面实际写到的字段**，不要为“顺便看看”翻完整张大表。table 页的 `fields` 一般 8–20 个，翻到全部找齐即停。
 
 ### 1.4 其他注意
 
@@ -87,8 +87,9 @@
 | 没有对应字段的域固定值 | `域 名 域值 v1/v2` | `"域 SHKZG 域值 S/H"` |
 | 字段的域只有值表（取值由配置决定，只核对值表名） | `表-字段 值表 名` | `"EKBE-BEWTP 值表 T163B"` |
 | 数据元素（字段→数据元素的对应） | `表-字段 数据元素 名` | `"EKBE-BELNR 数据元素 MBLNR"` |
-| BAPI 参数（写出页面用到的参数） | `BAPI 参数 P1/P2` | `"BAPI_PO_CREATE1 参数 POHEADER/POITEM"` |
-| BAdI 方法 | `BAdI 方法 名` | `"MB_DOCUMENT_BADI 方法 MB_DOCUMENT_BEFORE_UPDATE"` |
+| 结构的字段 | `结构-字段` | `BAPIMATHEAD-MATERIAL` |
+| 功能模块/BAPI 参数（写出页面用到的参数） | `名称 参数 P1/P2` | `"BAPI_PR_CREATE 参数 PRHEADER"`、`"BAPI_PO_CREATE1 参数 POHEADER/POITEM"` |
+| BAdI 接口方法 | `接口 方法 名` | `"IF_EX_ME_PROCESS_REQ_CUST 方法 CHECK"` |
 
 样板：`content/concept/concept-grir.md` 的 `verified.items`。
 
@@ -98,6 +99,7 @@
 - 核对不通过（不存在、只在 ECC 存在、名称不确定）→ **不写**；正文非提不可（如解释 ECC 差异中的 `MKPF`）时，名称列入 `unverified`，或句子放进 `{?…?}`。
 - 正文里出现的每个技术对象名，都必须出现在本页的 `verified.items` 或 `unverified` 中。
 - 字段的业务含义（`fields.desc`）不能靠系统核对：系统只证明“字段存在、是主键、用哪个数据元素/域”，人话解释来自数据元素描述、域固定值和出处。数据元素描述只有德文时也可作为字段含义的依据，在页面中译成中文。
+- **BOR 方法 ↔ BAPI 的对应**（如“BUS2012.CreateFromData1 = BAPI_PO_CREATE1”）用允许的工具核对不了：只在有出处时写（加 `[src:n]`），否则 `{?…?}`；永远不进 `verified.items`。
 - **事务码对应的程序**用允许的工具核对不了：不写程序名；需要时写“可用 SE93 查看该事务码对应的程序”。
 - 字段存在 ≠ 业务映射已核对：例如 RBKP-ZLSPR 存在可以核对，但“MIRO 抬头上选的付款冻结码存在这里”是业务说法，需要出处或 `{?…?}`。
 

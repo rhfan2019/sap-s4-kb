@@ -51,7 +51,7 @@ content/
 | `fields` | table 页必填 | `[{ name, desc, key?: true, check?: 表名 }]`。渲染为“关键字段”表；`check` 若有对应 `table-<check>` 页会自动链接（没有也不报错）。同时是 `{{表-字段}}` 悬停解释的来源 |
 
 格式提示：
-- 字符串含 `:`、`#`、`[`、`{`、引号等时加双引号，如 `release: "S/4HANA 2020 (S4CORE 105)"`。
+- 字符串含 `: `（冒号加空格，如标题 `"采购信息记录 (Purchasing Info Record: …)"`）、` #`，或以 `[`、`{`、`*`、`&`、`!`、`%`、`@`、`` ` ``、`|`、`>`、`-`、`?`、引号等特殊字符开头时，**必须**加双引号；拿不准就加。例：`release: "S/4HANA 2020 (S4CORE 105)"`。
 - `sources` 每项写成一行内联对象：`- { title: "SAP Help – …", url: "https://help.sap.com/…" }`。
 - `verified.items` 里含空格或 `/` 的条目加引号：`"EKBE-VGABE 域值 1/2"`、`"EKBE fields"`。
 - `fields.desc` 写给零基础读者（见 `authoring.md`），不是照抄英文短描述。
