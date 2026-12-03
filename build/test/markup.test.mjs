@@ -85,3 +85,10 @@ test('code is not parsed', () => {
   assert.match(r.html, /<code>\[\[obj-nope\]\]<\/code>/);
   assert.deepEqual(r.links, []);
 });
+
+test('reviewed block spanning paragraphs -> error', () => {
+  const r = run('<!-- reviewed:r1 -->甲\n\n乙<!-- /reviewed -->');
+  assert.equal(r.errors.length, 1);
+  assert.equal(r.errors[0].line, 11);
+  assert.match(r.errors[0].message, /r1.*段/);
+});

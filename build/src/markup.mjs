@@ -98,6 +98,10 @@ export function renderBody(page, ctx) {
   const lines = page.body.split('\n').map((text, idx) => {
     const line = page.bodyStartLine + idx;
     const fm = /^\s{0,3}(`{3,}|~{3,})/.exec(text);
+    if (reviewedOpen && !reviewedOpen.broken && text.trim() === '') {
+      reviewedOpen.broken = true;
+      errors.push({ file: page.file, line, message: `reviewed 块 "${reviewedOpen.rid}" 不得跨段落（中间出现空行）` });
+    }
     if (fence) { if (fm && fm[1][0] === fence[0] && fm[1].length >= fence.length) fence = null; return text; }
     if (fm) { fence = fm[1]; return text; }
     return splitInlineCode(text).map(seg =>
