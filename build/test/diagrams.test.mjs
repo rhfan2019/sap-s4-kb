@@ -197,12 +197,52 @@ test('no linked nodes → no "图中对象" list', () => {
   assert.ok(!r.embeds.get('d-p2p').includes('图中对象'));
 });
 
-test('diagram node href to a page that does not exist → warning naming the JSON file and href', () => {
-  const env = setup({ 'd-p2p.workflow.json': JSON.stringify({ nodes: [
-    { label: 'ok', href: 'proc-p2p.html' }, { label: 'ghost', href: 'obj-ghost.html?x=1' }] }) });
-  const r = renderDiagrams([page('proc-p2p', 'd-p2p', env.contentDir)], { ...env, runner: fakeRunner() });
-  assert.equal(r.warnings.length, 1);
-  assert.ok(r.warnings[0].startsWith(path.join('diagrams', 'd-p2p.workflow.json')), r.warnings[0]);
-  assert.match(r.warnings[0], /obj-ghost\.html/);
-  assert.ok(!r.embeds.get('d-p2p').includes('obj-ghost'), 'dead link is not listed');
+test('dead node href → BuildError (content-relative JSON path + line), even on cache hit and cacheOnly', () => {
+  const json = '{\n  "nodes": [\n    { "label": "ok", "href": "proc-p2p.html" },\n    { "label": "ghost", "href": "obj-ghost.html?x=1" }\n  ]\n}\n';
+  const env = setup({ 'd-p2p.workflow.json': json });
+  const pages = [page('proc-p2p', 'd-p2p', env.contentDir)];
+  const check = r => {
+    assert.equal(r.errors.length, 1, JSON.stringify(r.errors));
+    assert.equal(r.errors[0].file, path.join('diagrams', 'd-p2p.workflow.json'));
+    assert.equal(r.errors[0].line, 4);
+    assert.match(r.errors[0].message, /obj-ghost\.html/);
+  };
+  const runner = fakeRunner();
+  check(renderDiagrams(pages, { ...env, runner }));                       // miss
+  check(renderDiagrams(pages, { ...env, runner }));                       // hit
+  const never = () => { throw new Error('no'); };
+  check(renderDiagrams(pages, { ...env, runner: never, cacheOnly: true })); // cache only
+  const fresh = setup({ 'd-p2p.workflow.json': json });
+  check(renderDiagrams(pages.map(p => ({ ...p, file: path.join(fresh.contentDir, 'process/proc-p2p.md') })),
+    { ...fresh, runner: never })); // runner failure still validates links
+});
+
+test('valid run returns errors: []', () => {
+  const env = setup();
+  assert.deepEqual(renderDiagrams([page('proc-p2p', 'd-p2p', env.contentDir)], { ...env, runner: fakeRunner() }).errors, []);
+});
+
+test('cache key includes the archify version', () => {
+  const env = setup();
+  const runner = fakeRunner();
+  const pages = [page('proc-p2p', 'd-p2p', env.contentDir)];
+  renderDiagrams(pages, { ...env, runner, archifyVersion: '3.3.0' });
+  renderDiagrams(pages, { ...env, runner, archifyVersion: '3.3.0' });
+  assert.equal(runner.calls.length, 1);
+  renderDiagrams(pages, { ...env, runner, archifyVersion: '3.3.4' });
+  assert.equal(runner.calls.length, 2);
+});
+
+test('copied diagram gets a top-navigation click script for drilldown links (after <base>)', () => {
+  const env = setup();
+  renderDiagrams([page('proc-p2p', 'd-p2p', env.contentDir)], { ...env, runner: fakeRunner() });
+  const out = fs.readFileSync(path.join(env.outDir, 'dia-d-p2p.html'), 'utf8');
+  const i = out.indexOf('<base target="_top">');
+  const j = out.indexOf('<script data-kb="top-nav">');
+  assert.ok(i >= 0 && j > i && j < out.indexOf('</head>'), 'script right after <base> in <head>');
+  const script = out.slice(j, out.indexOf('</script>', j));
+  assert.match(script, /archify-drilldown-link/);
+  assert.match(script, /window\.top/);
+  assert.match(script, /addEventListener\('click'/);
+  assert.match(script, /true\)/, 'capture phase');
 });

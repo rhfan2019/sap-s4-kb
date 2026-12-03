@@ -276,3 +276,20 @@ test('archify failure keeps the build going with a placeholder', () => {
   assert.ok(r.warnings.some(w => w.includes('d-p2p') && w.includes('Chrome not found')));
   assert.ok(fs.existsSync(path.join(out, 'obj-po.html')));
 });
+
+test('dead diagram node href fails the build and writes nothing', () => {
+  const dir = path.join(tmp(), 'content');
+  fs.cpSync(basic, dir, { recursive: true });
+  const f = path.join(dir, 'diagrams/d-p2p.workflow.json');
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('"obj-po.html"', '"obj-ghost.html"'));
+  const out = path.join(tmp(), 'site');
+  for (const diagrams of [true, false]) {
+    const r = fakeBuild({ contentDir: dir, outDir: out, diagrams });
+    assert.ok(r.errors.some(e => /d-p2p\.workflow\.json$/.test(e.file) && /obj-ghost\.html/.test(e.message)), JSON.stringify(r.errors));
+    assert.ok(!fs.existsSync(out));
+    assert.deepEqual(fs.readdirSync(path.dirname(out)).filter(n => n.includes('.tmp-')), [], 'temp dir cleaned');
+  }
+  const p = runCli('check', '--content', dir);
+  assert.equal(p.status, 1);
+  assert.match(p.stdout + p.stderr, /d-p2p\.workflow\.json:\d+ .*obj-ghost\.html/);
+});

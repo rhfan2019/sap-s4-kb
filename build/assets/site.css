@@ -199,7 +199,7 @@ sup a { font-size: 0.75em; padding: 0 0.1em; }
 .prereqs h2 { margin-top: 0.8rem; }
 .diagram { margin: 0; }
 .diagram-frame {
-  display: block; width: 100%; height: 70vh; min-height: 420px; border: none;
+  display: block; width: 100%; height: 80vh; min-height: 520px; border: none;
   border-radius: var(--radius); box-shadow: var(--shadow); background: var(--panel);
 }
 .diagram figcaption { margin-top: 0.4rem; text-align: right; font-size: 0.85rem; }

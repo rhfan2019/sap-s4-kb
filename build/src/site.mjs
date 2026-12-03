@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { loadContent } from './load.mjs';
 import { renderBody } from './markup.mjs';
 import { checkReviewed } from './reviewed.mjs';
-import { renderDiagrams, DEFAULT_CACHE_DIR } from './diagrams.mjs';
+import { renderDiagrams, checkDiagramLinks, DEFAULT_CACHE_DIR } from './diagrams.mjs';
 import {
   esc, chip, header, footer, badges, pageSections, indexGroups, fillTemplate, TYPE_LABELS,
   fieldsSection, borLabel,
@@ -27,6 +27,7 @@ export function checkSite({ contentDir }) {
     rendered.set(page.id, r);
   }
   errors.push(...checkReviewed(pages, path.join(contentDir, 'reviewed.json')));
+  errors.push(...checkDiagramLinks(pages, { contentDir }));
   return { pages, rendered, errors, warnings: [] };
 }
 
@@ -91,9 +92,13 @@ export function buildSite({ contentDir, outDir, diagrams = true, cacheDir = DEFA
   const tmpDir = path.join(path.dirname(outDir), `.${path.basename(outDir)}.tmp-${process.pid}-${Date.now()}`);
   fs.mkdirSync(tmpDir);
   try {
-    const { embeds, warnings: diagramWarnings } =
-      renderDiagrams(pages, { contentDir, outDir: tmpDir, cacheDir, runner, cacheOnly: !diagrams });
-    warnings.push(...diagramWarnings);
+    const d = renderDiagrams(pages, { contentDir, outDir: tmpDir, cacheDir, runner, cacheOnly: !diagrams });
+    if (d.errors.length) { // normally caught by checkSite already; kept so renderDiagrams errors can never be ignored
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+      return { pages: pages.length, errors: d.errors, warnings };
+    }
+    const embeds = d.embeds;
+    warnings.push(...d.warnings);
     writeSite(tmpDir, { pages, rendered, embeds });
     swapDir(tmpDir, outDir);
   } catch (e) {
