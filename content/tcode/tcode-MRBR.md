@@ -15,7 +15,7 @@ sources:
 ---
 ## 用途
 
-MRBR 在系统中的描述是 “Release Blocked Invoices”（解除冻结的发票）。在 [[tcode-MIRO]] 里过账时，如果发票和订单、收货差得太多，发票会被 {{冻结付款}}；MRBR 就是解冻的地方 [src:1]。
+MRBR 在系统中的描述是 “Release Blocked Invoices”（解除冻结的发票），用来给被冻结付款的发票放行。
 
 它有两种用法 [src:1]：
 
@@ -24,7 +24,10 @@ MRBR 在系统中的描述是 “Release Blocked Invoices”（解除冻结的�
 
 解除整张发票时，系统去掉的是财务凭证里供应商那一行上的付款冻结 [src:1]。S/4HANA 还提供同名的 Fiori 应用（Release Blocked Invoices）做同样的事 [src:1]。
 
+## 对应的业务动作
+
+在 [[tcode-MIRO]] 里过账时，如果发票和订单、收货差得太多，发票会被 {{冻结付款}}；MRBR 就是解冻的地方 [src:1]。背景知识见 [[concept-three-way-match]]。
+
 ## 相关事务码
 
 - [[tcode-MIRO]]：登记发票，冻结在这里产生。
-- 背景知识见 [[concept-three-way-match]]。

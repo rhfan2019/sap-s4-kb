@@ -85,6 +85,7 @@
 | table 页 `fields` 里的全部字段 | `表 fields` | `"EKBE fields"` |
 | 字段的域固定值（写出页面用到的值） | `表-字段 域值 v1/v2` | `"EKBE-VGABE 域值 1/2"` |
 | 没有对应字段的域固定值 | `域 名 域值 v1/v2` | `"域 SHKZG 域值 S/H"` |
+| 字段的域只有值表（取值由配置决定，只核对值表名） | `表-字段 值表 名` | `"EKBE-BEWTP 值表 T163B"` |
 | 数据元素（字段→数据元素的对应） | `表-字段 数据元素 名` | `"EKBE-BELNR 数据元素 MBLNR"` |
 | BAPI 参数（写出页面用到的参数） | `BAPI 参数 P1/P2` | `"BAPI_PO_CREATE1 参数 POHEADER/POITEM"` |
 | BAdI 方法 | `BAdI 方法 名` | `"MB_DOCUMENT_BADI 方法 MB_DOCUMENT_BEFORE_UPDATE"` |
@@ -93,7 +94,7 @@
 
 ### 3.2 规则
 
-- **本页 `verified.items` 的每一项都必须在本次运行中核对过**，或是本页已有、由以前的运行在**同一 release** 上核对并记录在本页的项。不能因为别的页面核对过就写进本页 —— 要么本次重新核对，要么不写。release 变了（CVERS 不同），新增或修改页面时重新核对本页全部项。
+- **本页 `verified.items` 的每一项都必须在本次运行中核对过**，或是本页已有、由以前的运行在**同一 release** 上核对并记录在本页的项。不能因为别的页面核对过就写进本页 —— 要么本次重新核对，要么不写。release 变了（CVERS 不同）时：只有本次修改涉及本页**技术内容**（正文中的技术对象、字段、取值、参数，或 `fields`/`verified`）时，才重新核对本页全部项并更新 `verified.release`/`date`；只改 `related`/`prereqs`/`aliases` 或纯文字措辞时不需要重新核对。
 - 核对不通过（不存在、只在 ECC 存在、名称不确定）→ **不写**；正文非提不可（如解释 ECC 差异中的 `MKPF`）时，名称列入 `unverified`，或句子放进 `{?…?}`。
 - 正文里出现的每个技术对象名，都必须出现在本页的 `verified.items` 或 `unverified` 中。
 - 字段的业务含义（`fields.desc`）不能靠系统核对：系统只证明“字段存在、是主键、用哪个数据元素/域”，人话解释来自数据元素描述、域固定值和出处。

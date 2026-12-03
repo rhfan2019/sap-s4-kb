@@ -12,7 +12,7 @@ sources:
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [EKBE, "EKBE 字段", "域 VGABE 固定值", "域 SHKZG 固定值", "域 BEWTP（值表 T163B）", EKKO, EKPO, MATDOC, RBKP, RSEG]
+  items: [EKBE, "EKBE fields", "EKBE-VGABE 域值 1/2/3/4/9", "EKBE-SHKZG 域值 S/H", "EKBE-BEWTP 值表 T163B", "EKBE-GJAHR 数据元素 MJAHR", "EKBE-BELNR 数据元素 MBLNR", "EKBE-BUZEI 数据元素 MBLPO", EKKO, EKPO, MATDOC, RBKP, RSEG]
 fields:
   - { name: EBELN, desc: "采购订单号（采购凭证号）", key: true, check: EKKO }
   - { name: EBELP, desc: "采购订单行号", key: true, check: EKPO }

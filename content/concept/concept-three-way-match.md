@@ -10,7 +10,7 @@ diagram: three-way-match
 verified:
   release: "S/4HANA 2020 (S4CORE 105)"
   date: "2026-12-02"
-  items: [MIRO, MRBR, EKBE, "域 VGABE 固定值", EKPO, "EKPO 字段 WEBRE（数据元素 WEBRE：GR-Based Invoice Verification）", RBKP, "RBKP 字段 ZLSPR（数据元素 DZLSPR）", RSEG]
+  items: [MIRO, MRBR, EKBE, "EKBE-VGABE 域值 1/2", EKPO, EKPO-WEBRE, "EKPO-WEBRE 数据元素 WEBRE", RBKP, RBKP-ZLSPR, "RBKP-ZLSPR 数据元素 DZLSPR", RSEG]
 sources:
   - { title: "SAP Learning – Understanding Purchasing (MM Integration)（S/4HANA Financial Accounting 课程）", url: "https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/understanding-purchasing-mm-integration" }
   - { title: "SAP Learning – Entering Invoices with Variances（Invoice Verification in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/entering-invoices-with-variances-1" }

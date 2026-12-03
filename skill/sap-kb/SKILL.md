@@ -27,7 +27,7 @@ description: "生成和补充 SAP S/4HANA 业务知识库（SAP 业务知识库 
 4. **业务说法必须有出处**：记账分录、流程规则等用 `[src:n]` 链接出处（SAP Help Portal 优先，其次 SAP Learning / SAP Community；KBA/Note 只在无需登录即可公开阅读时才算出处；URL 须百分号编码，见 `verification.md` §4）；找不到出处的说法用 `{?…?}` 标“待核实”。外部资料只摘要转述，不大段复制。
 5. **保密**：客户名、客户系统号、Z/Y 对象、客户特有规则、FS 原文一律不进 `content/`。FS 阅读路径只在对话中给出。
 6. **增量**：已有页面不重写（除非用户明确要求更新该页）；可以在已有页面里**新增**链接或段落，但**绝不改动** `<!-- reviewed:… -->…<!-- /reviewed -->` 块内的任何字符。
-7. **不动构建器**：只写 `content/` 下的文件；不改 `build/`、不手改 `site/`、不手改 `content/reviewed.json`（只通过 `lock` 写）。
+7. **不动构建器**：只写 `content/` 下的文件；不改 `build/`、不手改 `site/`、不手改 `content/reviewed.json`（只通过 `lock` 写）。唯一允许的手工修改是**删除**某个 rid 的条目（解锁），且只能在用户于对话中对**该 rid** 明确同意之后。
 8. **语言**：正文中文；SAP 术语保留英文原名（Goods Receipt、`EKBE`）。
 
 ## 工作流
@@ -105,7 +105,7 @@ node build/src/cli.mjs build
 
 ## 纠正与锁定
 
-1. 用户在对话中指出某页某处不对 → 修改该处（可以改正文，但若错处在已锁定的 reviewed 块内，先告诉用户：要改就得先由用户同意删除 `reviewed.json` 中该条再改，否则构建会失败）。
+1. 用户在对话中指出某页某处不对 → 修改该处（可以改正文，但若错处在已锁定的 reviewed 块内，先告诉用户：要改就得先由用户在对话中明确同意解锁该 rid，再从 `reviewed.json` 删除该条目后改，否则构建会失败；不得自行解锁）。
 2. 用户确认修改后的说法正确 → 把这条说法包进 reviewed 块（rid 见 `markup.md`），构建通过后执行 `node build/src/cli.mjs lock <rid>`，再构建一次确认退出码 0。
 3. 只有用户在对话中明确确认过的说法才能 lock；不要自己决定锁定。
 
