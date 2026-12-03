@@ -275,3 +275,5 @@ details.all-fields > summary { cursor: pointer; font-weight: 600; padding: 0.3re
 .all-field-table td:nth-child(2) { white-space: normal; }
 .all-field-table tr.is-picked { background: var(--amber-soft); }
 .chip-pick { color: var(--amber, #b45309); background: var(--amber-soft); margin-left: 0.35rem; text-decoration: none; }
+
+.all-fields .muted { color: var(--muted, #6b7280); font-size: 0.9em; }

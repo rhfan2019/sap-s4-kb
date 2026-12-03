@@ -3368,6 +3368,15 @@
    "text": "加班类别"
   },
   {
+   "name": "WORK_ITEM_ID",
+   "key": false,
+   "rollname": "/CPD/PFP_WORKITEM_ID",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "工作项目标识"
+  },
+  {
    "name": "ARBID",
    "key": false,
    "rollname": "CR_OBJID",

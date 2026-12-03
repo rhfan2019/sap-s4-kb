@@ -173,7 +173,7 @@ test('fallback "图中对象" list under the figure, from JSON node href + label
     { id: 'b', label: 'EKBE <历史>', href: 'table-ekbe.html#f' },
     { id: 'c', label: '无链接' },
     { id: 'd', label: '重复', href: 'obj-po.html' },
-    { id: 'e', label: '多目标', drilldowns: [{ href: 'proc-p2p.html', label: 'P2P' }] },
+    { id: 'e', label: '多目标', drilldowns: [{ href: 'proc-p2p.html', label: 'P2P' }, { href: 'table-ekbe.html', label: 'EKBE 表' }, { href: 'obj-po.html', label: '重复' }] },
     { id: 'f', label: '坏', href: 'javascript:alert(1)' },
   ] });
   const env = setup({ 'd-p2p.workflow.json': json });
@@ -186,7 +186,7 @@ test('fallback "图中对象" list under the figure, from JSON node href + label
   assert.match(list, /class="diagram-links"/);
   assert.match(list, /图中对象/);
   assert.deepEqual([...list.matchAll(/<a href="([^"]+)">([^<]*)<\/a>/g)].map(m => [m[1], m[2]]), [
-    ['obj-po.html', '采购订单'], ['table-ekbe.html#f', 'EKBE &lt;历史&gt;'], ['proc-p2p.html', '多目标'],
+    ['obj-po.html', '采购订单'], ['table-ekbe.html#f', 'EKBE &lt;历史&gt;'], ['proc-p2p.html', '多目标'], ['table-ekbe.html', 'EKBE 表'],
   ]);
   assert.ok(!embed.includes('javascript:'));
 });
@@ -330,4 +330,21 @@ test('archify quality follows meta.quality_profile (standard for dense ERDs), de
   assert.equal(archifyQuality('{"meta":{}}'), 'showcase');
   assert.equal(archifyQuality('not json'), 'showcase');
   assert.equal(archifyQuality('{"meta":{"quality_profile":"weird"}}'), 'showcase');
+});
+
+test('ERD attribute type must match the system field; references must name an attribute drawn in the diagram', () => {
+  const env = setup({ 'p2p-tables.erd.json': JSON.stringify({ entities: [
+    { id: 'EKKO', attributes: [{ name: 'EBELN', type: 'CHAR(10)' }, { name: 'LIFNR', type: 'CHAR(12)' }] },
+    { id: 'EKPO', attributes: [{ name: 'EBELN', type: 'CHAR(10)', key: 'fk', references: 'EKKO.EBELN' }, { name: 'MATNR', type: 'CHAR(40)', key: 'fk', references: 'MARA.MATNR' }] },
+  ] }, null, 1) });
+  const runner = ({ outHtml }) => fs.writeFileSync(outHtml, '<html><head></head><body></body></html>');
+  const f = (name, type, length) => ({ name, type, length, decimals: 0 });
+  const pages = [page('proc-p2p-tables', 'p2p-tables', env.contentDir),
+    { id: 'table-EKKO', title: 'EKKO', file: 'x', allFields: { table: 'EKKO', fields: [f('EBELN', 'CHAR', 10), f('LIFNR', 'CHAR', 10)] } },
+    { id: 'table-EKPO', title: 'EKPO', file: 'y', allFields: { table: 'EKPO', fields: [f('EBELN', 'CHAR', 10), f('MATNR', 'CHAR', 40)] } }];
+  const r = renderDiagrams(pages, { ...env, runner });
+  const msgs = r.errors.map(e => e.message);
+  assert.equal(msgs.length, 2, msgs.join('\n'));
+  assert.ok(msgs.some(m => /EKKO 的字段 LIFNR 类型 CHAR\(12\) 与系统 CHAR\(10\) 不一致/.test(m)));
+  assert.ok(msgs.some(m => /EKPO-MATNR 的 references MARA\.MATNR 不是图中的字段/.test(m)));
 });

@@ -91,6 +91,6 @@ export function loadContent(contentDir) {
       glossary.push({ term: e.term, aliases: e.aliases ?? [], def: e.def, link: e.link });
     }
   }
-  if (!errors.length) errors.push(...attachTableFields(contentDir, pages));
+  errors.push(...attachTableFields(contentDir, pages));
   return { pages, glossary, errors };
 }

@@ -360,3 +360,10 @@ test('diagram section is titled 表关系图 for an ERD embed, 流程图 otherwi
   assert.match(pageSections(page, opts('<figure class="diagram" data-diagram-type="erd"></figure>')).diagram, /表关系图/);
   assert.match(pageSections(page, opts('<figure class="diagram" data-diagram-type="workflow"></figure>')).diagram, /流程图/);
 });
+
+test('全部字段: a "*" check table (defined in the include structure) is shown as such, not left blank', async () => {
+  const { allFieldsSection } = await import('../src/html.mjs');
+  const page = { id: 'table-MATDOC', type: 'table', fields: [], allFields: { table: 'MATDOC', release: 'r', date: 'd', source: 's',
+    fields: [{ name: 'EBELN', key: false, rollname: 'BSTNR', checktable: '*', type: 'CHAR', length: 10, decimals: 0, text: 't' }] } };
+  assert.match(allFieldsSection(page, new Map()), /在结构中定义/);
+});

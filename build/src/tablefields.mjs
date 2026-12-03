@@ -54,8 +54,8 @@ export function attachTableFields(contentDir, pages) {
   for (const page of tablePages.values()) {
     if (!page.allFields) continue;
     const names = new Set(page.allFields.fields.map(f => f.name.toLowerCase()));
-    for (const f of page.fields)
-      if (!names.has(f.name.toLowerCase()))
+    for (const f of Array.isArray(page.fields) ? page.fields : [])
+      if (typeof f?.name === 'string' && !names.has(f.name.toLowerCase()))
         errors.push({ file: page.file, line: 1, message: `重点字段 ${f.name} 不在系统字段清单 table-fields/${page.allFields.table}.json 中` });
   }
   return errors;

@@ -68,12 +68,15 @@ function main(argv) {
   }
   if (o.cmd === 'import-fields') {
     if (!o.raw || !o.release || !o.rest.length) { console.error(`import-fields 需要 --raw、--release 和表名\n${USAGE}`); return 2; }
-    const date = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; // local date
     let bad = 0;
     for (const r of importFields({ rawDir: o.raw, contentDir: o.content, tables: o.rest.map(t => t.toUpperCase()), release: o.release, date })) {
       if (r.problems.length) { bad++; for (const p of r.problems) console.error(`${r.table}: ${p}`); continue; }
       console.log(`${r.table}: ${r.count} 个字段；无说明 ${r.untexted.length} 个${r.untexted.length ? `（${r.untexted.join(', ')}）` : ''}`);
       if (r.dropped.length) console.log(`  已过滤 ${r.dropped.length} 个客户字段：${r.dropped.map(d => `${d.name}[${d.reason}]`).join(', ')}`);
+      for (const v of r.review)
+        console.log(`  需人工核对：SAP 结构 ${v.group} 紧跟在客户结构 ${v.after} 之后，保留了 ${v.fields.join(', ')}——确认它们属于 SAP 标准结构（verification.md §1a）`);
     }
     return bad ? 1 : 0;
   }

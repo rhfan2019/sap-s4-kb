@@ -104,7 +104,8 @@ const typeText = f => `${f.type} ${f.length}${f.decimals ? `,${f.decimals}` : ''
 
 /** Check-table cell: links to table-<check> when that page exists. */
 function checkCell(check, lower) {
-  if (!check || check === '*') return '';
+  if (!check) return '';
+  if (check === '*') return '<span class="muted" title="系统字典里显示 *：检查表定义在这个字段所在的结构里">（在结构中定义）</span>';
   const target = lower.get(`table-${check}`.toLowerCase());
   return target ? `<a href="${esc(target)}.html">${esc(check)}</a>` : esc(check);
 }

@@ -21,7 +21,7 @@ description: "生成和补充 SAP S/4HANA 业务知识库（SAP 业务知识库 
 ## 硬规则（违反任一条即为失败）
 
 1. **版本口径**：S/4HANA on-premise / private cloud。ECC 只在关键差异处一句话注明；不写 Cloud Public Edition。
-2. **系统只读**：abap-adt 只用 `verification.md` §1 允许的工具（4 个读取工具 + 翻页用的 `readResultPage` + `login`，以及只用于 §1a 四条字典查询（Q1–Q4） DD03L/DD04T 的 `runQuery`），只查 SAP 标准对象、`CVERS` 和标准表的字典元数据。绝不读业务数据表内容、客户配置、客户对象（定义见 `verification.md` §2）；绝不调用任何写入、激活、传输、调试工具，`runQuery` 不做 §1a 以外的任何查询。
+2. **系统只读**：abap-adt 只用 `verification.md` §1 允许的工具（4 个读取工具 + 翻页用的 `readResultPage` + `login`，以及只用于 §1a 的字典查询 DD03L/DD04T 的 `runQuery`），只查 SAP 标准对象、`CVERS` 和标准表的字典元数据。绝不读业务数据表内容、客户配置、客户对象（定义见 `verification.md` §2）；绝不调用任何写入、激活、传输、调试工具，`runQuery` 不做 §1a 以外的任何查询。
 3. **技术事实必须核对**：表、字段、数据元素/域值、BAPI 参数、BAdI、事务码、BOR 对象类型写入前在系统核对，成功的按 `verification.md` §3 的统一格式写入 `verified.items`；查不到的不写，非写不可的列入 `unverified`。正文出现的每个技术对象名都必须在本页 `verified.items` 或 `unverified` 中。**本页 `verified.items` 里的每一项都必须在本次运行中核对过**（或是本页已有的、在同一 release 上由以前的运行核对并记录在本页的项）；不能借用其他页面的核对结果。
    配置决定的取值（付款冻结码、容差码、凭证类型等）不能在系统核对（配置不可读）：有出处时可以写，措辞用“标准系统中通常…/预置…”并加 `[src:n]`；无出处用 `{?…?}`；**永远不进 `verified.items`**。
 4. **业务说法必须有出处**：记账分录、流程规则等用 `[src:n]` 链接出处（SAP Help Portal 优先，其次 SAP Learning / SAP Community；KBA/Note 只在无需登录即可公开阅读时才算出处；URL 须百分号编码，见 `verification.md` §4）；找不到出处的说法用 `{?…?}` 标“待核实”。外部资料只摘要转述，不大段复制。

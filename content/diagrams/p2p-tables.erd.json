@@ -6,7 +6,7 @@
     "locale": "zh-CN",
     "output": "dia-p2p-tables.html",
     "quality_profile": "standard",
-    "subtitle": "实线 = 系统外键（检查表）；虚线 = 逻辑关联（靠字段值对上，系统不检查）。每张表只画主键和关联字段，省略集团字段 MANDT/CLIENT/RCLNT。"
+    "subtitle": "实线 = 系统登记的关联（检查表，或子表主键 = 父表主键 + 行号）；虚线 = 逻辑关联（靠字段值对上，系统不检查）。FK = 系统登记了检查表的字段。每张表只画主键和关联字段，省略集团字段 MANDT/CLIENT/RCLNT。"
   },
   "layout": {
     "mode": "grid",
@@ -207,9 +207,7 @@
         },
         {
           "name": "BANFN",
-          "type": "CHAR(10)",
-          "key": "fk",
-          "references": "EBAN.BANFN"
+          "type": "CHAR(10)"
         },
         {
           "name": "BNFPO",
@@ -234,7 +232,7 @@
             "pk",
             "fk"
           ],
-          "references": "EKPO.EBELN"
+          "references": "EKKO.EBELN"
         },
         {
           "name": "EBELP",
@@ -369,20 +367,12 @@
         {
           "name": "BELNR",
           "type": "CHAR(10)",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "RBKP.BELNR"
+          "key": "pk"
         },
         {
           "name": "GJAHR",
           "type": "NUMC(4)",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "RBKP.GJAHR"
+          "key": "pk"
         },
         {
           "name": "BUZEI",
@@ -393,7 +383,7 @@
           "name": "EBELN",
           "type": "CHAR(10)",
           "key": "fk",
-          "references": "EKPO.EBELN"
+          "references": "EKKO.EBELN"
         },
         {
           "name": "EBELP",
@@ -447,29 +437,17 @@
         {
           "name": "BUKRS",
           "type": "CHAR(4)",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "BKPF.BUKRS"
+          "key": "pk"
         },
         {
           "name": "BELNR",
           "type": "CHAR(10)",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "BKPF.BELNR"
+          "key": "pk"
         },
         {
           "name": "GJAHR",
           "type": "NUMC(4)",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "BKPF.GJAHR"
+          "key": "pk"
         },
         {
           "name": "BUZEI",
@@ -681,7 +659,7 @@
       "from": "EKBE",
       "to": "MATDOC",
       "label": "VGABE=1：BELNR…",
-      "fromCardinality": "many",
+      "fromCardinality": "one",
       "fromOptional": true,
       "toCardinality": "one",
       "toOptional": true,

@@ -83,11 +83,11 @@ content/
 2. 页面文件头写 `diagram: <diagramId>`。
 3. 正文中单独一行写 `<!-- diagram -->`（流程页放在正文最前；其他页放在“技术细节”段之前）（顶格，最多 3 个前导空格；**不能缩进在列表项里**，否则不识别）。每页最多一次；页面必须有 `diagram` 字段；不能在 reviewed 块内 —— 否则构建错误。不写该标记时，流程图区块排在正文之后。
 4. JSON 的写法按 archify 自己的文档：`~/.claude/skills/archify/SKILL.md` 的 Type router，`schemas/<type>.schema.json`，`references/authoring-contract.md`，以及 `examples/`。样板：`content/diagrams/grir-flow.workflow.json`。约定：
-   - `meta.locale: "zh-CN"`、`meta.quality_profile: "showcase"`、`meta.output: "dia-<diagramId>.html"`。
+   - `meta.locale: "zh-CN"`、`meta.quality_profile: "showcase"`（表超过 8 张左右的 ERD 用 `"standard"`，构建按这个值调用 archify）、`meta.output: "dia-<diagramId>.html"`。
    - 节点链接写在 `drilldowns`（见 `authoring.md`“图的节点”），每个 `href` 必须是**同目录**的 `<页面id>.html`（如 `"table-EKBE.html"`），且该页存在；否则构建错误（`http(s)://` 外链除外）。构建会去掉 archify 给单链接节点加的直接跳转，所以单击总是先弹浮窗；浮窗按钮和双击在顶层窗口打开。
-   - ERD：实体 id 是表名且有 `table-<表名>` 页时，构建自动加“打开表页”按钮；实体字段必须在该表的 `table-fields` 里。
+   - ERD：实体 id 是表名且有 `table-<表名>` 页时，构建自动加“打开表页”按钮；实体字段必须在该表的 `table-fields` 里，类型写成 `CHAR(10)` / `CURR(13,2)` 且与系统一致；`references` 必须是图中画出的字段（都由构建检查）。
    - 节点文字用中文 + 英文缩写，sublabel 一句人话。
-5. 写完先单独校验：`node ~/.claude/skills/archify/bin/archify.mjs validate <type> content/diagrams/<id>.<type>.json --quality showcase --json`，通过后再构建。
+5. 写完先单独校验：`node ~/.claude/skills/archify/bin/archify.mjs validate <type> content/diagrams/<id>.<type>.json --quality <与 meta.quality_profile 相同> --json`，通过后再构建。
 6. 构建时调用 archify `finalize`（需要本机 Chrome），结果按 JSON 内容哈希缓存在 `build/.cache/diagrams/`。archify 或 Chrome 失败时**构建仍成功**，该位置显示“图未生成”占位并打印警告 —— 收尾时要把警告告诉用户。`--no-diagrams` 只用缓存、不运行 archify。
 
 ## 6. 已审核块（reviewed）

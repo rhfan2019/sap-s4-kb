@@ -52,7 +52,8 @@ export function parseRaw(rawDir, table) {
   const rows = readLines(path.join(rawDir, `${table}.fields.tsv`)).map((l, i) => {
     const [pos, depth, leng, dec, r = ''] = l.split('\t');
     const [name = '', keyflag = '', rollname = '', checktable = '', datatype = '', precfield = ''] = r.split(';');
-    if (!name || Number.isNaN(Number(pos))) problems.push(`${table}.fields.tsv 第 ${i + 1} 行格式不对`);
+    if (!name || [pos, depth, leng, dec].some(v => v === undefined || v.trim() === '' || Number.isNaN(Number(v))))
+      problems.push(`${table}.fields.tsv 第 ${i + 1} 行格式不对`);
     return { pos: Number(pos), depth: Number(depth), leng: Number(leng), dec: Number(dec), name: name.trim(),
       keyflag: keyflag.trim(), rollname: rollname.trim(), checktable: checktable.trim(), datatype: datatype.trim(),
       precfield: precfield.trim() };
@@ -63,18 +64,29 @@ export function parseRaw(rawDir, table) {
 
   const fields = [];
   const dropped = [];
+  // review: SAP groups that start right after a customer group. DD03L flattens nested includes (DEPTH 0), so a
+  // customer append that itself includes an SAP structure looks the same; a person checks these fields.
+  const review = [];
   let group = null;
+  let reviewing = null;
   for (const r of rows) {
-    if (r.name.startsWith('.')) { group = r.precfield || null; continue; }
+    if (r.name.startsWith('.')) {
+      if (!r.precfield) continue; // a marker without a structure name keeps the current group
+      reviewing = customerGroup(group) && !customerGroup(r.precfield) ? { group: r.precfield, after: group, fields: [] } : null;
+      if (reviewing) review.push(reviewing);
+      group = r.precfield;
+      continue;
+    }
     const f = { name: r.name, key: r.keyflag === 'X', rollname: r.rollname || undefined,
       checktable: r.checktable || undefined, type: r.datatype, length: r.leng, decimals: r.dec };
     const reason = customerField(f) ?? customerGroup(group);
     if (reason) { dropped.push({ name: r.name, reason }); continue; }
+    reviewing?.fields.push(r.name);
     const t = zh.get(r.rollname.toUpperCase()) || en.get(r.rollname.toUpperCase());
     if (t) f.text = t;
     fields.push(f);
   }
-  return { fields, dropped, problems };
+  return { fields, dropped, problems, review: review.filter(x => x.fields.length) };
 }
 
 /** Write content/table-fields/<TABLE>.json for each table. Returns per-table summaries. */

@@ -130,3 +130,29 @@ test('import-fields: raw DD03L/DD04T dump → table-fields JSON without customer
   const again = loadContent(contentDir); // the generated file passes the loader's own validation shape
   assert.ok(again.errors.every(e => !/EKBE\.json/.test(e.file)) || again.errors.some(e => /table-EKBE/.test(e.message)));
 });
+
+test('import-fields: SAP group right after a customer group is listed for review; empty marker keeps the group; bad numbers are problems', async () => {
+  const { parseRaw } = await import('../src/importfields.mjs');
+  const r = parseRaw(path.join(here, 'fixtures/rawfields'), 'EKBE');
+  assert.deepEqual(r.review, [{ group: '/CWM/APPEND', after: 'ZAEKBE', fields: ['/CWM/BAMNG'] }]);
+  const raw = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-raw-'));
+  fs.writeFileSync(path.join(raw, 'T.fields.tsv'), [
+    '1\t0\t3\t0\tMANDT;X;MANDT;T000;CLNT;',
+    '2\t0\t0\t0\t.APPEND;;;;;ZAT',
+    '3\t0\t4\t0\tPLAIN;;BUKRS;;CHAR;',
+    '4\t0\t0\t0\t.INCLUDE;;;;;',
+    '5\t0\t4\t0\tPLAIN2;;BUKRS;;CHAR;',
+    '6\t0\tx\t0\tBAD;;BUKRS;;CHAR;',
+  ].join('\n'));
+  const t = parseRaw(raw, 'T');
+  assert.deepEqual(t.dropped.map(d => d.name), ['PLAIN', 'PLAIN2', 'BAD'], 'empty PRECFIELD stays in the customer group');
+  assert.ok(t.problems.some(p => /第 6 行/.test(p)), 'non-numeric LENG is a problem');
+});
+
+test('table-fields errors are reported alongside other errors; malformed fields do not crash', () => {
+  const bad = `---\nid: table-EKBE\ntype: table\ntitle: T\nsummary: S\nfields: oops\n---\n正文\n`;
+  const r = loadContent(tmpContent({ 'table/table-EKBE.md': bad, 'concept/concept-x.md': page('concept-y'),
+    'table-fields/MARA.json': sysFields('MARA', ['MATNR']) }));
+  assert.ok(hasErr(r, /concept-x\.md$/, /id/), 'other error still reported');
+  assert.ok(hasErr(r, /MARA\.json$/, /table-MARA/), 'table-fields error reported in the same pass');
+});

@@ -147,15 +147,17 @@ export function diagramLinks(json) {
   return nodeLinks(json).filter(l => SAFE_HREF.test(l.href) && !seen.has(l.href) && seen.add(l.href));
 }
 
-/** One link per node (its href, or its first drilldown), labelled with the node label. */
+/** Every node link: its href, or each drilldown (the first labelled with the node label, the rest with their own). */
 function nodeLinks(json) {
   const out = [];
   const walk = v => {
     if (Array.isArray(v)) return v.forEach(walk);
     if (!v || typeof v !== 'object') return;
-    const first = Array.isArray(v.drilldowns) ? v.drilldowns[0] : null;
-    if (first && typeof first.href === 'string') out.push({ href: first.href, label: String(v.label ?? first.label ?? first.href) });
-    else if (!Array.isArray(v.drilldowns) && typeof v.href === 'string') out.push({ href: v.href, label: String(v.label ?? v.href) });
+    if (Array.isArray(v.drilldowns))
+      v.drilldowns.forEach((d, i) => {
+        if (typeof d?.href === 'string') out.push({ href: d.href, label: String((i === 0 ? v.label : d.label) ?? d.label ?? d.href) });
+      });
+    else if (typeof v.href === 'string') out.push({ href: v.href, label: String(v.label ?? v.href) });
     for (const k of Object.keys(v)) if (k !== 'meta' && k !== 'drilldowns') walk(v[k]);
   };
   walk(json);
@@ -208,22 +210,36 @@ function badLinkErrors(relJson, text, bad) {
   });
 }
 
-/** ERD attributes must exist in the entity's system field list (table-fields/<id>.json), when that list exists. */
+/**
+ * ERD checks against the system field lists (table-fields/<id>.json, when the entity's table page has one):
+ * every attribute exists there with the same type (written TYPE(len) / TYPE(len,dec)); every `references`
+ * names an attribute drawn in this diagram.
+ */
 function erdFieldErrors(d, json, pages, text) {
   if (d.type !== 'erd' || !Array.isArray(json?.entities)) return [];
   const byLower = new Map(pages.filter(p => p.allFields).map(p => [p.id.toLowerCase(), p.allFields]));
   const lines = text.split(/\r?\n/);
   const out = [];
+  const push = (needle, message) => {
+    const i = lines.findIndex(x => x.includes(JSON.stringify(needle)));
+    out.push(i >= 0 ? { file: d.file, line: i + 1, message } : { file: d.file, message });
+  };
+  const attrsOf = e => (Array.isArray(e?.attributes) ? e.attributes : []).filter(a => a?.name);
+  const drawn = new Set(json.entities.flatMap(e => attrsOf(e).map(a => `${e.id}.${a.name}`.toLowerCase())));
   for (const e of json.entities) {
+    for (const a of attrsOf(e))
+      if (typeof a.references === 'string' && !drawn.has(a.references.toLowerCase()))
+        push(a.references, `ERD 字段 ${e.id}-${a.name} 的 references ${a.references} 不是图中的字段`);
     const all = typeof e?.id === 'string' && byLower.get(`table-${e.id}`.toLowerCase());
     if (!all) continue;
-    const names = new Set(all.fields.map(f => f.name.toLowerCase()));
-    for (const a of Array.isArray(e.attributes) ? e.attributes : [])
-      if (a?.name && !names.has(String(a.name).toLowerCase())) {
-        const i = lines.findIndex(x => x.includes(JSON.stringify(a.name)));
-        const message = `ERD 实体 ${e.id} 的字段 ${a.name} 不在系统字段清单 table-fields/${all.table}.json 中`;
-        out.push(i >= 0 ? { file: d.file, line: i + 1, message } : { file: d.file, message });
-      }
+    const sys = new Map(all.fields.map(f => [f.name.toLowerCase(), f]));
+    for (const a of attrsOf(e)) {
+      const f = sys.get(String(a.name).toLowerCase());
+      if (!f) { push(a.name, `ERD 实体 ${e.id} 的字段 ${a.name} 不在系统字段清单 table-fields/${all.table}.json 中`); continue; }
+      const want = `${f.type}(${f.length}${f.decimals ? `,${f.decimals}` : ''})`;
+      if (a.type !== undefined && f.type !== undefined && a.type !== want)
+        push(a.name, `ERD 实体 ${e.id} 的字段 ${a.name} 类型 ${a.type} 与系统 ${want} 不一致（table-fields/${all.table}.json）`);
+    }
   }
   return out;
 }

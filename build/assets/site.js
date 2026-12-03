@@ -203,7 +203,8 @@
       only.addEventListener('change', apply);
     });
     function openTarget() {
-      var id = decodeURIComponent(location.hash.slice(1));
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) { /* malformed %-escape: use the raw hash */ }
       var t = id && document.getElementById(id);
       var box = t && t.closest && t.closest('details.all-fields');
       if (box && !box.open) { box.open = true; t.scrollIntoView(); }
