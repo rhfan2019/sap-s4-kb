@@ -262,7 +262,7 @@ test('cli lock: writes reviewed.json, unknown rid exits 1', () => {
 test('pages with a diagram embed the archify iframe; dia-<id>.html is copied with <base target="_top">', () => {
   const { out, r } = buildOnce();
   const p2p = read(out, 'proc-p2p.html');
-  assert.match(p2p, /<figure class="diagram"><div class="diagram-stage"><iframe class="diagram-frame" src="dia-d-p2p\.html" title="采购到付款 \(Procure to Pay\) 流程图"/);
+  assert.match(p2p, /<figure class="diagram" data-diagram-type="workflow"><div class="diagram-stage"><iframe class="diagram-frame" src="dia-d-p2p\.html" title="采购到付款 \(Procure to Pay\) 流程图"/);
   assert.match(p2p, /<a href="dia-d-p2p\.html">全屏打开<\/a>/);
   assert.match(p2p, /<nav class="diagram-links" aria-label="图中对象">.*<a href="obj-po\.html">采购订单<\/a><a href="table-ekbe\.html">EKBE<\/a>/);
   assert.match(read(out, 'dia-d-p2p.html'), /<head><base target="_top">/);
@@ -349,6 +349,14 @@ test('diagram marker errors fail the build with file:line', () => {
 test('embedded diagram has a scroll overlay button inside figure.diagram', () => {
   const { out } = buildOnce();
   const html = read(out, 'proc-p2p.html');
-  assert.match(html, /<figure class="diagram"><div class="diagram-stage"><iframe class="diagram-frame"[^>]*><\/iframe><button type="button" class="diagram-overlay" hidden><span class="diagram-overlay-hint">点击以操作图<\/span><\/button><\/div><figcaption>/);
+  assert.match(html, /<figure class="diagram" data-diagram-type="[a-z]*"><div class="diagram-stage"><iframe class="diagram-frame"[^>]*><\/iframe><button type="button" class="diagram-overlay" hidden><span class="diagram-overlay-hint">点击以操作图<\/span><\/button><\/div><figcaption>/);
   assert.match(read(out, 'assets/site.js'), /diagram-overlay/);
+});
+
+test('diagram section is titled 表关系图 for an ERD embed, 流程图 otherwise', async () => {
+  const { pageSections } = await import('../src/html.mjs');
+  const page = { prereqs: [], diagram: 'x', sources: [], related: [], verified: {}, unverified: [], fields: [] };
+  const opts = html => ({ pagesById: new Map(), backlinks: [], diagramHtml: html });
+  assert.match(pageSections(page, opts('<figure class="diagram" data-diagram-type="erd"></figure>')).diagram, /表关系图/);
+  assert.match(pageSections(page, opts('<figure class="diagram" data-diagram-type="workflow"></figure>')).diagram, /流程图/);
 });

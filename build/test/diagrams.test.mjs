@@ -49,7 +49,7 @@ test('renders via runner, copies with <base target="_top">, returns iframe embed
   assert.equal((out.match(/<base /g) || []).length, 1);
 
   const embed = r.embeds.get('d-p2p');
-  assert.match(embed, /^<figure class="diagram">/);
+  assert.match(embed, /^<figure class="diagram" data-diagram-type="workflow">/);
   assert.match(embed, /<iframe class="diagram-frame" src="dia-d-p2p\.html" title="标题 proc-p2p 流程图" loading="lazy"><\/iframe>/);
   assert.match(embed, /<figcaption><a href="dia-d-p2p\.html">全屏打开<\/a><\/figcaption><\/figure>$/);
 });
@@ -321,4 +321,13 @@ test('ERD attributes must exist in the table-fields list of their table page', (
   assert.equal(r.errors.length, 1);
   assert.match(r.errors[0].message, /EKKO 的字段 GHOST 不在系统字段清单/);
   assert.ok(r.errors[0].line > 0);
+});
+
+test('archify quality follows meta.quality_profile (standard for dense ERDs), default showcase', async () => {
+  const { archifyQuality } = await import('../src/diagrams.mjs');
+  assert.equal(archifyQuality('{"meta":{"quality_profile":"standard"}}'), 'standard');
+  assert.equal(archifyQuality('{"meta":{"quality_profile":"showcase"}}'), 'showcase');
+  assert.equal(archifyQuality('{"meta":{}}'), 'showcase');
+  assert.equal(archifyQuality('not json'), 'showcase');
+  assert.equal(archifyQuality('{"meta":{"quality_profile":"weird"}}'), 'showcase');
 });

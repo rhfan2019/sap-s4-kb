@@ -69,7 +69,8 @@ export function pageSections(page, { pagesById, backlinks, diagramHtml }) {
   const refs = ids => ids.map(id => pagesById.get(id)).filter(Boolean);
   const s = {};
   s.prereqs = page.prereqs.length ? section('prereqs', '读这页之前要懂', linkList(refs(page.prereqs))) : '';
-  s.diagram = page.diagram ? section('diagram', '流程图', diagramHtml || DIAGRAM_MISSING) : '';
+  const diagramTitle = /data-diagram-type="erd"/.test(diagramHtml ?? '') ? '表关系图' : '流程图';
+  s.diagram = page.diagram ? section('diagram', diagramTitle, diagramHtml || DIAGRAM_MISSING) : '';
   s.sources = page.sources.length
     ? section('sources', '出处', `<ol class="source-list">${page.sources.map((src, i) => {
       const t = esc(src.title);

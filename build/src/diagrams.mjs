@@ -32,13 +32,23 @@ export function archifyFailure(stdout = '', stderr = '') {
   return line ? `archify：${line}` : 'archify 失败（无输出）';
 }
 
+/**
+ * archify --quality for a diagram: its own meta.quality_profile when that is "standard" (archify's advice for dense
+ * ERDs, which cannot avoid every line crossing), otherwise "showcase".
+ */
+export function archifyQuality(jsonText) {
+  try { return JSON.parse(jsonText)?.meta?.quality_profile === 'standard' ? 'standard' : 'showcase'; }
+  catch { return 'showcase'; }
+}
+
 /** Default runner: archify finalize (validation + real-browser check; needs Chrome). Throws on failure. */
 export function archifyRunner({ type, jsonPath, outHtml }) {
   jsonPath = path.resolve(jsonPath); // cwd below is the cache entry, so relative paths would break
   outHtml = path.resolve(outHtml);
   if (!fs.existsSync(ARCHIFY_BIN)) throw new Error(`未找到 archify：${ARCHIFY_BIN}`);
+  const quality = archifyQuality(fs.readFileSync(jsonPath, 'utf8'));
   const p = spawnSync(process.execPath,
-    [ARCHIFY_BIN, 'finalize', type, jsonPath, outHtml, '--quality', 'showcase', '--json'],
+    [ARCHIFY_BIN, 'finalize', type, jsonPath, outHtml, '--quality', quality, '--json'],
     { cwd: path.dirname(outHtml), encoding: 'utf8', timeout: 300_000, maxBuffer: 64 * 1024 * 1024 });
   if (p.error) throw new Error(`archify 无法运行：${p.error.message}`);
   if (p.status !== 0) throw new Error(archifyFailure(p.stdout, p.stderr));
@@ -177,10 +187,10 @@ function hrefProblem(href, pageIds) {
 }
 
 /** Figure + accessible fallback: a "图中对象" list of plain top-level links to every linked node. */
-function embedHtml(id, title, links) {
+function embedHtml(id, title, links, type) {
   // The overlay (unhidden by site.js) keeps wheel/touch scrolling on the page until the reader clicks into the diagram.
-  const figure = `<figure class="diagram"><div class="diagram-stage">`
-    + `<iframe class="diagram-frame" src="dia-${id}.html" title="${esc(title)} 流程图" loading="lazy"></iframe>`
+  const figure = `<figure class="diagram" data-diagram-type="${esc(type ?? '')}"><div class="diagram-stage">`
+    + `<iframe class="diagram-frame" src="dia-${id}.html" title="${esc(title)} ${type === 'erd' ? '表关系图' : '流程图'}" loading="lazy"></iframe>`
     + `<button type="button" class="diagram-overlay" hidden><span class="diagram-overlay-hint">点击以操作图</span></button></div>`
     + `<figcaption><a href="dia-${id}.html">全屏打开</a></figcaption></figure>`;
   if (!links.length) return figure;
@@ -304,7 +314,7 @@ export function renderDiagrams(pages, {
     }
 
     fs.writeFileSync(path.join(outDir, `dia-${id}.html`), prepareDiagramHtml(fs.readFileSync(cached, 'utf8'), { entityLinks: d.entityLinks }));
-    embeds.set(id, embedHtml(id, refs[0].title, d.links));
+    embeds.set(id, embedHtml(id, refs[0].title, d.links, d.type));
   }
   return { embeds, warnings, errors };
 }
