@@ -1,0 +1,1778 @@
+{
+ "table": "LFA1",
+ "release": "S/4HANA 2020 (S4CORE 105)",
+ "date": "2026-12-03",
+ "source": "DD03L/DD04T",
+ "fields": [
+  {
+   "name": "MANDT",
+   "key": true,
+   "rollname": "MANDT",
+   "checktable": "T000",
+   "type": "CLNT",
+   "length": 3,
+   "decimals": 0,
+   "text": "集团"
+  },
+  {
+   "name": "LIFNR",
+   "key": true,
+   "rollname": "LIFNR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "供应商或债权人的帐号"
+  },
+  {
+   "name": "LAND1",
+   "key": false,
+   "rollname": "LAND1_GP",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "国家/地区代码"
+  },
+  {
+   "name": "NAME1",
+   "key": false,
+   "rollname": "NAME1_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "名称 1"
+  },
+  {
+   "name": "NAME2",
+   "key": false,
+   "rollname": "NAME2_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "名称 2"
+  },
+  {
+   "name": "NAME3",
+   "key": false,
+   "rollname": "NAME3_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "名称 3"
+  },
+  {
+   "name": "NAME4",
+   "key": false,
+   "rollname": "NAME4_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "名称 4"
+  },
+  {
+   "name": "ORT01",
+   "key": false,
+   "rollname": "ORT01_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "城市"
+  },
+  {
+   "name": "ORT02",
+   "key": false,
+   "rollname": "ORT02_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "地区"
+  },
+  {
+   "name": "PFACH",
+   "key": false,
+   "rollname": "PFACH",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "邮政信箱"
+  },
+  {
+   "name": "PSTL2",
+   "key": false,
+   "rollname": "PSTL2",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "邮箱邮政编码"
+  },
+  {
+   "name": "PSTLZ",
+   "key": false,
+   "rollname": "PSTLZ",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "邮政编码"
+  },
+  {
+   "name": "REGIO",
+   "key": false,
+   "rollname": "REGIO",
+   "checktable": "T005S",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "地区（省/自治区/直辖市、市、县）"
+  },
+  {
+   "name": "SORTL",
+   "key": false,
+   "rollname": "SORTL",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "排序字段"
+  },
+  {
+   "name": "STRAS",
+   "key": false,
+   "rollname": "STRAS_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "街道和房屋号"
+  },
+  {
+   "name": "ADRNR",
+   "key": false,
+   "rollname": "ADRNR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "地址"
+  },
+  {
+   "name": "MCOD1",
+   "key": false,
+   "rollname": "MCDK1",
+   "type": "CHAR",
+   "length": 25,
+   "decimals": 0,
+   "text": "匹配码搜索的搜索条件"
+  },
+  {
+   "name": "MCOD2",
+   "key": false,
+   "rollname": "MCDK2",
+   "type": "CHAR",
+   "length": 25,
+   "decimals": 0,
+   "text": "匹配码搜索的搜索条件"
+  },
+  {
+   "name": "MCOD3",
+   "key": false,
+   "rollname": "MCDK3",
+   "type": "CHAR",
+   "length": 25,
+   "decimals": 0,
+   "text": "匹配码搜索的搜索条件"
+  },
+  {
+   "name": "ANRED",
+   "key": false,
+   "rollname": "ANRED",
+   "type": "CHAR",
+   "length": 15,
+   "decimals": 0,
+   "text": "标题"
+  },
+  {
+   "name": "BAHNS",
+   "key": false,
+   "rollname": "BAHNS",
+   "type": "CHAR",
+   "length": 25,
+   "decimals": 0,
+   "text": "列车站"
+  },
+  {
+   "name": "BBBNR",
+   "key": false,
+   "rollname": "BBBNR",
+   "type": "NUMC",
+   "length": 7,
+   "decimals": 0,
+   "text": "国际区位号（第 1 部分）"
+  },
+  {
+   "name": "BBSNR",
+   "key": false,
+   "rollname": "BBSNR",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "国际区位号（部分 2）"
+  },
+  {
+   "name": "BEGRU",
+   "key": false,
+   "rollname": "BRGRU",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "权限组"
+  },
+  {
+   "name": "BRSCH",
+   "key": false,
+   "rollname": "BRSCH",
+   "checktable": "T016",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "行业代码"
+  },
+  {
+   "name": "BUBKZ",
+   "key": false,
+   "rollname": "BUBKZ",
+   "type": "NUMC",
+   "length": 1,
+   "decimals": 0,
+   "text": "国际区位码的校验位"
+  },
+  {
+   "name": "DATLT",
+   "key": false,
+   "rollname": "DATLT",
+   "type": "CHAR",
+   "length": 14,
+   "decimals": 0,
+   "text": "数据通讯线路号码"
+  },
+  {
+   "name": "DTAMS",
+   "key": false,
+   "rollname": "DTAMS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "数据媒介交换的报表键值"
+  },
+  {
+   "name": "DTAWS",
+   "key": false,
+   "rollname": "DTAWS",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "数据媒介交换指令码"
+  },
+  {
+   "name": "ERDAT",
+   "key": false,
+   "rollname": "ERDAT_RF",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "记录创建日期"
+  },
+  {
+   "name": "ERNAM",
+   "key": false,
+   "rollname": "ERNAM_RF",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "创建对象的人员名称"
+  },
+  {
+   "name": "ESRNR",
+   "key": false,
+   "rollname": "ESRNR",
+   "type": "CHAR",
+   "length": 11,
+   "decimals": 0,
+   "text": "ISR 订户编号"
+  },
+  {
+   "name": "KONZS",
+   "key": false,
+   "rollname": "KONZS",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "组代码"
+  },
+  {
+   "name": "KTOKK",
+   "key": false,
+   "rollname": "KTOKK",
+   "checktable": "T077K",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "供应商帐户组"
+  },
+  {
+   "name": "KUNNR",
+   "key": false,
+   "rollname": "KUNNR",
+   "checktable": "KNA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "客户编号"
+  },
+  {
+   "name": "LNRZA",
+   "key": false,
+   "rollname": "LNRZA",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "备选收款方的账号"
+  },
+  {
+   "name": "LOEVM",
+   "key": false,
+   "rollname": "LOEVM_X",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "主记录的集中删除标志"
+  },
+  {
+   "name": "SPERR",
+   "key": false,
+   "rollname": "SPERB_X",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "中心记帐冻结"
+  },
+  {
+   "name": "SPERM",
+   "key": false,
+   "rollname": "SPERM_X",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "集中设置的采购冻结"
+  },
+  {
+   "name": "SPRAS",
+   "key": false,
+   "rollname": "SPRAS",
+   "checktable": "T002",
+   "type": "LANG",
+   "length": 1,
+   "decimals": 0,
+   "text": "语言代码"
+  },
+  {
+   "name": "STCD1",
+   "key": false,
+   "rollname": "STCD1",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "税号 1"
+  },
+  {
+   "name": "STCD2",
+   "key": false,
+   "rollname": "STCD2",
+   "type": "CHAR",
+   "length": 11,
+   "decimals": 0,
+   "text": "税号 2"
+  },
+  {
+   "name": "STKZA",
+   "key": false,
+   "rollname": "STKZA",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识: 业务合作伙伴属于平衡税?"
+  },
+  {
+   "name": "STKZU",
+   "key": false,
+   "rollname": "STKZU",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "增值税义务"
+  },
+  {
+   "name": "TELBX",
+   "key": false,
+   "rollname": "TELBX",
+   "type": "CHAR",
+   "length": 15,
+   "decimals": 0,
+   "text": "电子信箱号"
+  },
+  {
+   "name": "TELF1",
+   "key": false,
+   "rollname": "TELF1",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "第一个电话号"
+  },
+  {
+   "name": "TELF2",
+   "key": false,
+   "rollname": "TELF2",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "第二个电话号"
+  },
+  {
+   "name": "TELFX",
+   "key": false,
+   "rollname": "TELFX",
+   "type": "CHAR",
+   "length": 31,
+   "decimals": 0,
+   "text": "传真号"
+  },
+  {
+   "name": "TELTX",
+   "key": false,
+   "rollname": "TELTX",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "电传号"
+  },
+  {
+   "name": "TELX1",
+   "key": false,
+   "rollname": "TELX1",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "电传号码"
+  },
+  {
+   "name": "XCPDK",
+   "key": false,
+   "rollname": "XCPDK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符:科目是一次性科目吗?"
+  },
+  {
+   "name": "XZEMP",
+   "key": false,
+   "rollname": "XZEMP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符: 允许在凭证上输入代理收款者 ?"
+  },
+  {
+   "name": "VBUND",
+   "key": false,
+   "rollname": "RASSC",
+   "checktable": "T880",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "贸易合作伙伴的公司标识"
+  },
+  {
+   "name": "FISKN",
+   "key": false,
+   "rollname": "FISKN_K",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "带有财务地址的主记录科目编号"
+  },
+  {
+   "name": "STCEG",
+   "key": false,
+   "rollname": "STCEG",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "增值税注册号"
+  },
+  {
+   "name": "STKZN",
+   "key": false,
+   "rollname": "STKZN",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "自然人"
+  },
+  {
+   "name": "SPERQ",
+   "key": false,
+   "rollname": "QSPERRFKT",
+   "checktable": "TQ04A",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "将被冻结的功能"
+  },
+  {
+   "name": "GBORT",
+   "key": false,
+   "rollname": "GBORT_Q",
+   "type": "CHAR",
+   "length": 25,
+   "decimals": 0,
+   "text": "缴纳预扣税人的出生地"
+  },
+  {
+   "name": "GBDAT",
+   "key": false,
+   "rollname": "GBDAT_Q",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "代扣税纳税人的出生日期"
+  },
+  {
+   "name": "SEXKZ",
+   "key": false,
+   "rollname": "SEXKZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "属于预扣税的人员性别的代码"
+  },
+  {
+   "name": "KRAUS",
+   "key": false,
+   "rollname": "KRAUS_CM",
+   "type": "CHAR",
+   "length": 11,
+   "decimals": 0,
+   "text": "信用信息号"
+  },
+  {
+   "name": "REVDB",
+   "key": false,
+   "rollname": "REVDB_CM",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "最后检查 (外部)"
+  },
+  {
+   "name": "QSSYS",
+   "key": false,
+   "rollname": "QSSYS_IST",
+   "checktable": "TQ02B",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "供应商的 QM 系统"
+  },
+  {
+   "name": "KTOCK",
+   "key": false,
+   "rollname": "KTOCK",
+   "checktable": "T077K",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "一次性科目（供应商）的参考科目组"
+  },
+  {
+   "name": "PFORT",
+   "key": false,
+   "rollname": "PFORT_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "邮政信箱城市"
+  },
+  {
+   "name": "WERKS",
+   "key": false,
+   "rollname": "WERKS_EXT",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "工厂(自有或外部)"
+  },
+  {
+   "name": "LTSNA",
+   "key": false,
+   "rollname": "LTSNA",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识符: 相关供应商子范围"
+  },
+  {
+   "name": "WERKR",
+   "key": false,
+   "rollname": "WERKR",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识符: 相关的工厂水平"
+  },
+  {
+   "name": "PLKAL",
+   "key": false,
+   "rollname": "FABKL",
+   "checktable": "TFACD",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "工厂日历码"
+  },
+  {
+   "name": "DUEFL",
+   "key": false,
+   "rollname": "DUEFL_BKPF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "数据传输到后续版本的状态"
+  },
+  {
+   "name": "TXJCD",
+   "key": false,
+   "rollname": "TXJCD",
+   "checktable": "TTXJ",
+   "type": "CHAR",
+   "length": 15,
+   "decimals": 0,
+   "text": "税务管辖权"
+  },
+  {
+   "name": "SPERZ",
+   "key": false,
+   "rollname": "SPERZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "付款冻结"
+  },
+  {
+   "name": "SCACD",
+   "key": false,
+   "rollname": "SCACD",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "标准承运方存取代码"
+  },
+  {
+   "name": "SFRGR",
+   "key": false,
+   "rollname": "SFRGR",
+   "checktable": "TSFG",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "货运代理运输组"
+  },
+  {
+   "name": "LZONE",
+   "key": false,
+   "rollname": "LZONE",
+   "checktable": "TZONE",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "发送货物的目的地运输区域"
+  },
+  {
+   "name": "XLFZA",
+   "key": false,
+   "rollname": "XLFZA",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：备选受款人帐号"
+  },
+  {
+   "name": "DLGRP",
+   "key": false,
+   "rollname": "DLGRP",
+   "checktable": "TVFCD",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "服务代理过程组"
+  },
+  {
+   "name": "FITYP",
+   "key": false,
+   "rollname": "J_1AFITP_D",
+   "checktable": "J_1AFITP",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "税类型"
+  },
+  {
+   "name": "STCDT",
+   "key": false,
+   "rollname": "J_1ATOID",
+   "checktable": "J_1ATODC",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "税号类型"
+  },
+  {
+   "name": "REGSS",
+   "key": false,
+   "rollname": "J_1AREGSS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "已注册的社会保险"
+  },
+  {
+   "name": "ACTSS",
+   "key": false,
+   "rollname": "J_1AACTSS",
+   "checktable": "J_1AACT",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "社会保险的作业代码"
+  },
+  {
+   "name": "STCD3",
+   "key": false,
+   "rollname": "STCD3",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "税号3"
+  },
+  {
+   "name": "STCD4",
+   "key": false,
+   "rollname": "STCD4",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "税号4"
+  },
+  {
+   "name": "STCD5",
+   "key": false,
+   "rollname": "STCD5",
+   "type": "CHAR",
+   "length": 60,
+   "decimals": 0,
+   "text": "税号 5"
+  },
+  {
+   "name": "IPISP",
+   "key": false,
+   "rollname": "J_1BINDEQU",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "税收拆分"
+  },
+  {
+   "name": "TAXBS",
+   "key": false,
+   "rollname": "TAXBS",
+   "type": "NUMC",
+   "length": 1,
+   "decimals": 0,
+   "text": "百分比计税收基础"
+  },
+  {
+   "name": "PROFS",
+   "key": false,
+   "rollname": "PROFS",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "职业"
+  },
+  {
+   "name": "STGDL",
+   "key": false,
+   "rollname": "STGDL",
+   "checktable": "VTSGD",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "装运：统计子，运输服务中介"
+  },
+  {
+   "name": "EMNFR",
+   "key": false,
+   "rollname": "EMNFR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "外部制造商代码名称或编号"
+  },
+  {
+   "name": "LFURL",
+   "key": false,
+   "rollname": "URL",
+   "type": "CHAR",
+   "length": 132,
+   "decimals": 0,
+   "text": "单一资源定位器"
+  },
+  {
+   "name": "J_1KFREPRE",
+   "key": false,
+   "rollname": "REPRES",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "代表名称"
+  },
+  {
+   "name": "J_1KFTBUS",
+   "key": false,
+   "rollname": "GESTYP",
+   "checktable": "BUSTYPE",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "业务类型"
+  },
+  {
+   "name": "J_1KFTIND",
+   "key": false,
+   "rollname": "INDTYP",
+   "checktable": "INDUSTYPE",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "工业类型"
+  },
+  {
+   "name": "CONFS",
+   "key": false,
+   "rollname": "CONFS_X",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "更改权限的状态(中央)"
+  },
+  {
+   "name": "UPDAT",
+   "key": false,
+   "rollname": "UPDAT_RF",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "更改被确认的日期"
+  },
+  {
+   "name": "UPTIM",
+   "key": false,
+   "rollname": "UPTIM_RF",
+   "type": "TIMS",
+   "length": 6,
+   "decimals": 0,
+   "text": "最后更改确认的时间"
+  },
+  {
+   "name": "NODEL",
+   "key": false,
+   "rollname": "NODEL_X",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "主记录的中心删除冻结"
+  },
+  {
+   "name": "QSSYSDAT",
+   "key": false,
+   "rollname": "QQSSYSDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "证明的有效期"
+  },
+  {
+   "name": "PODKZB",
+   "key": false,
+   "rollname": "PODKZB",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "供应商标识符与交货证明相关"
+  },
+  {
+   "name": "FISKU",
+   "key": false,
+   "rollname": "FISKU",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "税务局负责的主记录的帐户编号"
+  },
+  {
+   "name": "STENR",
+   "key": false,
+   "rollname": "STENR",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "责任税务部门的税收编号"
+  },
+  {
+   "name": "CARRIER_CONF",
+   "key": false,
+   "rollname": "/SPE/CARRIER_CNF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "预期承运人确认"
+  },
+  {
+   "name": "MIN_COMP",
+   "key": false,
+   "rollname": "J_1BMICRO_COMP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Micro company indicator"
+  },
+  {
+   "name": "TERM_LI",
+   "key": false,
+   "rollname": "J_1BTERMS_LIAB",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Terms of Liability"
+  },
+  {
+   "name": "CRC_NUM",
+   "key": false,
+   "rollname": "J_1BCRC_NUM",
+   "type": "CHAR",
+   "length": 25,
+   "decimals": 0,
+   "text": "CRC number"
+  },
+  {
+   "name": "CVP_XBLCK",
+   "key": false,
+   "rollname": "CVP_XBLCK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务目的完成标志"
+  },
+  {
+   "name": "WEORA",
+   "key": false,
+   "rollname": "WEORA",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "原始接受"
+  },
+  {
+   "name": "RG",
+   "key": false,
+   "rollname": "J_1BRG",
+   "type": "CHAR",
+   "length": 11,
+   "decimals": 0,
+   "text": "RG Number"
+  },
+  {
+   "name": "EXP",
+   "key": false,
+   "rollname": "J_1BEXP",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "Issued by"
+  },
+  {
+   "name": "UF",
+   "key": false,
+   "rollname": "J_1BUF",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "State"
+  },
+  {
+   "name": "RGDATE",
+   "key": false,
+   "rollname": "J_1BRGDATE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "RG Issuing Date"
+  },
+  {
+   "name": "RIC",
+   "key": false,
+   "rollname": "J_1BRIC",
+   "type": "NUMC",
+   "length": 11,
+   "decimals": 0,
+   "text": "RIC Number"
+  },
+  {
+   "name": "RNE",
+   "key": false,
+   "rollname": "J_1BRNE",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "Foreign National Registration"
+  },
+  {
+   "name": "RNEDATE",
+   "key": false,
+   "rollname": "J_1BRNEDATE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "RNE Issuing Date"
+  },
+  {
+   "name": "CNAE",
+   "key": false,
+   "rollname": "J_1BCNAE",
+   "checktable": "J_1BTCNAE",
+   "type": "CHAR",
+   "length": 7,
+   "decimals": 0,
+   "text": "CNAE"
+  },
+  {
+   "name": "LEGALNAT",
+   "key": false,
+   "rollname": "J_1BLEGALNAT",
+   "checktable": "J_1BTLEGALNAT",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "Legal Nature"
+  },
+  {
+   "name": "CRTN",
+   "key": false,
+   "rollname": "J_1BCRTN",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "CRT Number"
+  },
+  {
+   "name": "ICMSTAXPAY",
+   "key": false,
+   "rollname": "J_1BICMSTAXPAY",
+   "checktable": "J_1BTICMSTAXPAY",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "ICMS Taxpayer"
+  },
+  {
+   "name": "INDTYP",
+   "key": false,
+   "rollname": "J_1BINDTYP",
+   "checktable": "J_1BTINDTYP",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "Industry Main Type"
+  },
+  {
+   "name": "TDT",
+   "key": false,
+   "rollname": "J_1BTDT",
+   "checktable": "J_1BTTDT",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "Tax Declaration Type"
+  },
+  {
+   "name": "COMSIZE",
+   "key": false,
+   "rollname": "J_1BCOMSIZE",
+   "checktable": "J_1BTCOMSIZE",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "Company Size"
+  },
+  {
+   "name": "DECREGPC",
+   "key": false,
+   "rollname": "J_1BDECREGPC",
+   "checktable": "J_1BTDECREGPC",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "Declaration Regimen for PIS/COFINS"
+  },
+  {
+   "name": "ALLOWANCE_TYPE",
+   "key": false,
+   "rollname": "TWVAT_ALLOWANCE_TYPE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "TW: Allowance Type in Business Partner Extension"
+  },
+  {
+   "name": "LFA1_EEW_SUPP",
+   "key": false,
+   "rollname": "LFA1_EEW_SUPP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "供应商的数据元素可扩展性"
+  },
+  {
+   "name": "J_SC_CAPITAL",
+   "key": false,
+   "rollname": "/SAPNEA/J_SC_CAPITAL",
+   "type": "CURR",
+   "length": 15,
+   "decimals": 2,
+   "text": "Capital Amount"
+  },
+  {
+   "name": "J_SC_CURRENCY",
+   "key": false,
+   "rollname": "/SAPNEA/J_SC_CURRENCY",
+   "checktable": "TCURC",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "Currency"
+  },
+  {
+   "name": "ALC",
+   "key": false,
+   "rollname": "FMFG_ALC",
+   "checktable": "FMFGT_ALC",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "Agency Location Code"
+  },
+  {
+   "name": "PMT_OFFICE",
+   "key": false,
+   "rollname": "FMFG_PMT_OFF",
+   "checktable": "FMFGT_PO",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "Payment Office"
+  },
+  {
+   "name": "PPA_RELEVANT",
+   "key": false,
+   "rollname": "FMFG_PPA_RELEVANT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Vendor is PPA relevant"
+  },
+  {
+   "name": "PSOFG",
+   "key": false,
+   "rollname": "PSOFG",
+   "checktable": "PSO19",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "处理器组"
+  },
+  {
+   "name": "PSOIS",
+   "key": false,
+   "rollname": "PSOIS",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "子分类帐预处理程序"
+  },
+  {
+   "name": "PSON1",
+   "key": false,
+   "rollname": "NAME1_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "名称 1"
+  },
+  {
+   "name": "PSON2",
+   "key": false,
+   "rollname": "NAME2_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "名称 2"
+  },
+  {
+   "name": "PSON3",
+   "key": false,
+   "rollname": "NAME3_GP",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "名称 3"
+  },
+  {
+   "name": "PSOVN",
+   "key": false,
+   "rollname": "PSOVN",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "名"
+  },
+  {
+   "name": "PSOTL",
+   "key": false,
+   "rollname": "PSOTL",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "标题"
+  },
+  {
+   "name": "PSOHS",
+   "key": false,
+   "rollname": "PSOHS",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "住房编号: 不再用于版本 4.6B"
+  },
+  {
+   "name": "PSOST",
+   "key": false,
+   "rollname": "PSOST",
+   "type": "CHAR",
+   "length": 28,
+   "decimals": 0,
+   "text": "街道: 不再用于版本 4.6B"
+  },
+  {
+   "name": "BORGR_DATUN",
+   "key": false,
+   "rollname": "BORGR_DATUN",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "外部凭证标识的期限"
+  },
+  {
+   "name": "BORGR_YEAUN",
+   "key": false,
+   "rollname": "BORGR_YEAUN",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "日期限制的年度重复"
+  },
+  {
+   "name": "AU_CARRYING_ENT",
+   "key": false,
+   "rollname": "FIAPAU_CARRY_ENT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Is payer making payment in course of carrying on enterprise"
+  },
+  {
+   "name": "AU_IND_UNDER_18",
+   "key": false,
+   "rollname": "FIAPAU_IND_UNDER_18",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Is an individual under 18 and payment does not exceed $350"
+  },
+  {
+   "name": "AU_PAYMENT_NOT_EXCEED_75",
+   "key": false,
+   "rollname": "FIAPAU_PMNT_NOT_EXCEED",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "The payment does not exceed $75, excl. GST"
+  },
+  {
+   "name": "AU_WHOLLY_INP_TAXED",
+   "key": false,
+   "rollname": "FIAPAU_INPUT_TAXED",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "The supply that the payment relates to is wholly input taxed"
+  },
+  {
+   "name": "AU_PARTNER_WITHOUT_GAIN",
+   "key": false,
+   "rollname": "FIAPAU_PARTNER_NO_GAIN",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "The supply is made by an individual without gain"
+  },
+  {
+   "name": "AU_NOT_ENTITLED_ABN",
+   "key": false,
+   "rollname": "FIAPAU_ABN_ELIGIBLE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "The supplier is not entitled to an ABN"
+  },
+  {
+   "name": "AU_PAYMENT_EXEMPT",
+   "key": false,
+   "rollname": "FIAPAU_PMNT_EXEMPT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "The whole of the payment is exempt income."
+  },
+  {
+   "name": "AU_PRIVATE_HOBBY",
+   "key": false,
+   "rollname": "FIAPAU_PVT_HOBBY",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "An activity done as a private recreational pursuit"
+  },
+  {
+   "name": "AU_DOMESTIC_NATURE",
+   "key": false,
+   "rollname": "FIAPAU_DOM_NATURE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "wholly of a private or domestic nature"
+  },
+  {
+   "name": "ADDR2_STREET",
+   "key": false,
+   "rollname": "AD_STREET",
+   "type": "CHAR",
+   "length": 60,
+   "decimals": 0,
+   "text": "街道"
+  },
+  {
+   "name": "ADDR2_HOUSE_NUM",
+   "key": false,
+   "rollname": "AD_HSNM1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "门牌号"
+  },
+  {
+   "name": "ADDR2_POST",
+   "key": false,
+   "rollname": "AD_PSTCD1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "城市邮政编码"
+  },
+  {
+   "name": "ADDR2_CITY",
+   "key": false,
+   "rollname": "AD_CITY1",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "城市"
+  },
+  {
+   "name": "ADDR2_COUNTRY",
+   "key": false,
+   "rollname": "LAND1",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "国家/地区代码"
+  },
+  {
+   "name": "CATEG",
+   "key": false,
+   "rollname": "CIS_CATEGORY",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "转包商的业务类型"
+  },
+  {
+   "name": "PARTNER_NAME",
+   "key": false,
+   "rollname": "CIS_PARTNER_NAME",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "合作伙伴的贸易名称"
+  },
+  {
+   "name": "PARTNER_UTR",
+   "key": false,
+   "rollname": "CIS_PARTNER_UTR",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "合作伙伴的唯一税收参考 (UTR)"
+  },
+  {
+   "name": "STATUS",
+   "key": false,
+   "rollname": "CIS_VFNSTATUS",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "验证状态"
+  },
+  {
+   "name": "VFNUM",
+   "key": false,
+   "rollname": "GB_CIS_SC_VFNNUM",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "验证编号"
+  },
+  {
+   "name": "VFNID",
+   "key": false,
+   "rollname": "CIS_VFN_ID",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "已验证转包商的税收状态"
+  },
+  {
+   "name": "CRN",
+   "key": false,
+   "rollname": "GB_CIS_CRN",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "公司注册处登记号"
+  },
+  {
+   "name": "FR_OCCUPATION",
+   "key": false,
+   "rollname": "FIWTFR_OCC",
+   "type": "CHAR",
+   "length": 50,
+   "decimals": 0,
+   "text": "Organisation Occupation"
+  },
+  {
+   "name": "J_1IEXCD",
+   "key": false,
+   "rollname": "J_1IEXCD",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "ECC Number"
+  },
+  {
+   "name": "J_1IEXRN",
+   "key": false,
+   "rollname": "J_1IEXRN",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "Excise Registration Number"
+  },
+  {
+   "name": "J_1IEXRG",
+   "key": false,
+   "rollname": "J_1IEXRG",
+   "type": "CHAR",
+   "length": 60,
+   "decimals": 0,
+   "text": "Excise Range"
+  },
+  {
+   "name": "J_1IEXDI",
+   "key": false,
+   "rollname": "J_1IEXDI",
+   "type": "CHAR",
+   "length": 60,
+   "decimals": 0,
+   "text": "Excise Division"
+  },
+  {
+   "name": "J_1IEXCO",
+   "key": false,
+   "rollname": "J_1IEXCO",
+   "type": "CHAR",
+   "length": 60,
+   "decimals": 0,
+   "text": "Excise Commissionerate"
+  },
+  {
+   "name": "J_1ICSTNO",
+   "key": false,
+   "rollname": "J_1ICSTNO",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "Central Sales Tax Number"
+  },
+  {
+   "name": "J_1ILSTNO",
+   "key": false,
+   "rollname": "J_1ILSTNO",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "Local Sales Tax Number"
+  },
+  {
+   "name": "J_1IPANNO",
+   "key": false,
+   "rollname": "J_1IPANNO",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "Permanent Account Number"
+  },
+  {
+   "name": "J_1IEXCIVE",
+   "key": false,
+   "rollname": "J_1IEXCIVE",
+   "checktable": "J_1ITAXIND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Excise tax indicator for vendor"
+  },
+  {
+   "name": "J_1ISSIST",
+   "key": false,
+   "rollname": "J_1ISSIST",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "SSI Status"
+  },
+  {
+   "name": "J_1IVTYP",
+   "key": false,
+   "rollname": "J_1IVTYP",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "Type of Vendor"
+  },
+  {
+   "name": "J_1IVENCRE",
+   "key": false,
+   "rollname": "J_1IVENCRE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "CENVAT Scheme Participant"
+  },
+  {
+   "name": "AEDAT",
+   "key": false,
+   "rollname": "J_1IAEDAT_OBSOLETE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "(Obsolete) Last Changed On – do not use"
+  },
+  {
+   "name": "USNAM",
+   "key": false,
+   "rollname": "J_1IUSNAM_OBSOLETE",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "(Obsolete) Changed by the user – do not use"
+  },
+  {
+   "name": "J_1ISERN",
+   "key": false,
+   "rollname": "J_1ISERN",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "Service Tax Registration Number"
+  },
+  {
+   "name": "J_1IPANREF",
+   "key": false,
+   "rollname": "J_1IPANREF",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "PAN Reference Number"
+  },
+  {
+   "name": "J_1IPANVALDT",
+   "key": false,
+   "rollname": "J_1IPANVALDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "PAN Valid From Date"
+  },
+  {
+   "name": "J_1I_CUSTOMS",
+   "key": false,
+   "rollname": "J_1I_CUSTOMS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Customs Vendor"
+  },
+  {
+   "name": "J_1IDEDREF",
+   "key": false,
+   "rollname": "J_1IDEDREF",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "Deductee Reference Number"
+  },
+  {
+   "name": "VEN_CLASS",
+   "key": false,
+   "rollname": "J_1IGTAKLD",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Vendor Classification for GST"
+  },
+  {
+   "name": "ENTPUB",
+   "key": false,
+   "rollname": "PFM_12ENTPUB",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Vendor is public entity?"
+  },
+  {
+   "name": "ESCRIT",
+   "key": false,
+   "rollname": "PFM_12ESCRIT",
+   "type": "CHAR",
+   "length": 80,
+   "decimals": 0,
+   "text": "Deed of public use"
+  },
+  {
+   "name": "DVALSS",
+   "key": false,
+   "rollname": "PFM_12DVALSS",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "Social Security certificate validity date"
+  },
+  {
+   "name": "FRMCSS",
+   "key": false,
+   "rollname": "PFM_12FRMCSS",
+   "type": "CHAR",
+   "length": 50,
+   "decimals": 0,
+   "text": "Social Security certificate submission form"
+  },
+  {
+   "name": "CODCAE",
+   "key": false,
+   "rollname": "PFM_12CODCAE",
+   "checktable": "PFM_12TCAE",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "CAE code"
+  },
+  {
+   "name": "AUSDIV",
+   "key": false,
+   "rollname": "PFM_12AUSDIV",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Absence of debt"
+  },
+  {
+   "name": "TRANSPORT_CHAIN",
+   "key": false,
+   "rollname": "WRF_PSCD_TC_ID",
+   "checktable": "WRF_PSCD_TCHAINH",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "运输链"
+  },
+  {
+   "name": "STAGING_TIME",
+   "key": false,
+   "rollname": "WRF_PSCD_MST",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "备货时间天数"
+  },
+  {
+   "name": "SCHEDULING_TYPE",
+   "key": false,
+   "rollname": "WRF_PSCD_SCHED_TYPE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "计划过程"
+  },
+  {
+   "name": "SUBMI_RELEVANT",
+   "key": false,
+   "rollname": "WRF_SUBMI_RELEVANT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "交叉卸货：汇总编号的相关项"
+  }
+ ]
+}

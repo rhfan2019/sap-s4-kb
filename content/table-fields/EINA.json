@@ -1,0 +1,390 @@
+{
+ "table": "EINA",
+ "release": "S/4HANA 2020 (S4CORE 105)",
+ "date": "2026-12-03",
+ "source": "DD03L/DD04T",
+ "fields": [
+  {
+   "name": "MANDT",
+   "key": true,
+   "rollname": "MANDT",
+   "checktable": "T000",
+   "type": "CLNT",
+   "length": 3,
+   "decimals": 0,
+   "text": "集团"
+  },
+  {
+   "name": "INFNR",
+   "key": true,
+   "rollname": "INFNR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "采购信息记录号"
+  },
+  {
+   "name": "MATNR",
+   "key": false,
+   "rollname": "MATNR",
+   "checktable": "MARA",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "物料编号"
+  },
+  {
+   "name": "MATKL",
+   "key": false,
+   "rollname": "MATKL",
+   "checktable": "T023",
+   "type": "CHAR",
+   "length": 9,
+   "decimals": 0,
+   "text": "物料组"
+  },
+  {
+   "name": "LIFNR",
+   "key": false,
+   "rollname": "ELIFN",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "供应商帐户号"
+  },
+  {
+   "name": "LOEKZ",
+   "key": false,
+   "rollname": "ILOEA",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购信息：标记为删除的一般数据"
+  },
+  {
+   "name": "ERDAT",
+   "key": false,
+   "rollname": "ERDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "记录创建日期"
+  },
+  {
+   "name": "ERNAM",
+   "key": false,
+   "rollname": "ERNAM",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "创建对象的人员名称"
+  },
+  {
+   "name": "TXZ01",
+   "key": false,
+   "rollname": "EINATX",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "采购信息记录的短文本"
+  },
+  {
+   "name": "SORTL",
+   "key": false,
+   "rollname": "SORTI",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "无库存信息记录的排序字符串"
+  },
+  {
+   "name": "MEINS",
+   "key": false,
+   "rollname": "BSTME",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "采购订单计量单位"
+  },
+  {
+   "name": "UMREZ",
+   "key": false,
+   "rollname": "UMBSZ",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 0,
+   "text": "有关订货价格单位转换为基本单位的分子"
+  },
+  {
+   "name": "UMREN",
+   "key": false,
+   "rollname": "UMBSN",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 0,
+   "text": "订单单位到基本单位转换的分母"
+  },
+  {
+   "name": "IDNLF",
+   "key": false,
+   "rollname": "IDNLF",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "供应商使用的物料编号"
+  },
+  {
+   "name": "VERKF",
+   "key": false,
+   "rollname": "VERKF",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "发生质疑事件时的责任销售员"
+  },
+  {
+   "name": "TELF1",
+   "key": false,
+   "rollname": "TELF0",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "供应商电话号码"
+  },
+  {
+   "name": "MAHN1",
+   "key": false,
+   "rollname": "MAHN1",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "第一次提醒/催询的天数"
+  },
+  {
+   "name": "MAHN2",
+   "key": false,
+   "rollname": "MAHN2",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "第二次提醒/催询的天数"
+  },
+  {
+   "name": "MAHN3",
+   "key": false,
+   "rollname": "MAHN3",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "第三次提醒/催询的天数"
+  },
+  {
+   "name": "URZNR",
+   "key": false,
+   "rollname": "URZNR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "证书号"
+  },
+  {
+   "name": "URZDT",
+   "key": false,
+   "rollname": "URZDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "初始证明有效至"
+  },
+  {
+   "name": "URZLA",
+   "key": false,
+   "rollname": "ULAND",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "原始认证的发货国"
+  },
+  {
+   "name": "URZTP",
+   "key": false,
+   "rollname": "URZTP",
+   "checktable": "T069",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "批准目录"
+  },
+  {
+   "name": "URZZT",
+   "key": false,
+   "rollname": "URZZT",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "编号"
+  },
+  {
+   "name": "LMEIN",
+   "key": false,
+   "rollname": "MEINS",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "基本计量单位"
+  },
+  {
+   "name": "REGIO",
+   "key": false,
+   "rollname": "REGIO",
+   "checktable": "T005S",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "地区（省/自治区/直辖市、市、县）"
+  },
+  {
+   "name": "VABME",
+   "key": false,
+   "rollname": "VABME",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "已激活变量采购订单单位"
+  },
+  {
+   "name": "LTSNR",
+   "key": false,
+   "rollname": "LTSNR",
+   "checktable": "WYT1",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "供应商子范围"
+  },
+  {
+   "name": "LTSSF",
+   "key": false,
+   "rollname": "LTSSF",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "排序序号"
+  },
+  {
+   "name": "WGLIF",
+   "key": false,
+   "rollname": "WGLIF",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "供应商物料组"
+  },
+  {
+   "name": "RUECK",
+   "key": false,
+   "rollname": "W_RUECKNV",
+   "checktable": "TWRV",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "退货协议"
+  },
+  {
+   "name": "LIFAB",
+   "key": false,
+   "rollname": "LIFAB",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "可用（可供货的）开始日期"
+  },
+  {
+   "name": "LIFBI",
+   "key": false,
+   "rollname": "LIFBI",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "可用(可供货的)截至日期"
+  },
+  {
+   "name": "KOLIF",
+   "key": false,
+   "rollname": "KOLIF",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "先前供应商"
+  },
+  {
+   "name": "ANZPU",
+   "key": false,
+   "rollname": "ANZPU",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "点数"
+  },
+  {
+   "name": "PUNEI",
+   "key": false,
+   "rollname": "PUNEI",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "点单位"
+  },
+  {
+   "name": "RELIF",
+   "key": false,
+   "rollname": "RELIF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "常规供应商"
+  },
+  {
+   "name": "MFRNR",
+   "key": false,
+   "rollname": "MFRNR1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "制造商"
+  },
+  {
+   "name": "DUMMY_EINA_INCL_EEW_PS",
+   "key": false,
+   "rollname": "EINA_INCL_EEW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "信息记录可扩展性的数据元素"
+  },
+  {
+   "name": "LASTCHANGEDATETIME",
+   "key": false,
+   "rollname": "TIMESTAMPL",
+   "type": "DEC",
+   "length": 21,
+   "decimals": 7,
+   "text": "长格式的 UTC 时戳 (YYYYMMDDhhmmssmmmuuun)"
+  },
+  {
+   "name": "ISEOPBLOCKED",
+   "key": false,
+   "rollname": "EOPBLOCKED",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务目的已完成"
+  }
+ ]
+}

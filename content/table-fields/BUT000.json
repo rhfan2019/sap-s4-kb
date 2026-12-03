@@ -1,0 +1,893 @@
+{
+ "table": "BUT000",
+ "release": "S/4HANA 2020 (S4CORE 105)",
+ "date": "2026-12-03",
+ "source": "DD03L/DD04T",
+ "fields": [
+  {
+   "name": "CLIENT",
+   "key": true,
+   "rollname": "MANDT",
+   "checktable": "T000",
+   "type": "CLNT",
+   "length": 3,
+   "decimals": 0,
+   "text": "集团"
+  },
+  {
+   "name": "PARTNER",
+   "key": true,
+   "rollname": "BU_PARTNER",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "业务伙伴编号"
+  },
+  {
+   "name": "TYPE",
+   "key": false,
+   "rollname": "BU_TYPE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务伙伴类别"
+  },
+  {
+   "name": "BPKIND",
+   "key": false,
+   "rollname": "BU_BPKIND",
+   "checktable": "TB004",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "业务伙伴类型"
+  },
+  {
+   "name": "BU_GROUP",
+   "key": false,
+   "rollname": "BU_GROUP",
+   "checktable": "TB001",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "业务伙伴分组"
+  },
+  {
+   "name": "BPEXT",
+   "key": false,
+   "rollname": "BU_BPEXT",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "外部系统中的业务伙伴编号"
+  },
+  {
+   "name": "BU_SORT1",
+   "key": false,
+   "rollname": "BU_SORT1",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "业务伙伴的搜索词 1"
+  },
+  {
+   "name": "BU_SORT2",
+   "key": false,
+   "rollname": "BU_SORT2",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "业务伙伴的搜索词 2"
+  },
+  {
+   "name": "SOURCE",
+   "key": false,
+   "rollname": "BU_SOURCE",
+   "checktable": "TB005",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "数据源类型"
+  },
+  {
+   "name": "TITLE",
+   "key": false,
+   "rollname": "AD_TITLE",
+   "checktable": "TSAD3",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "地址关键字的表格"
+  },
+  {
+   "name": "XDELE",
+   "key": false,
+   "rollname": "BU_XDELE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "集中归档标志"
+  },
+  {
+   "name": "XBLCK",
+   "key": false,
+   "rollname": "BU_XBLCK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务伙伴的集中冻结"
+  },
+  {
+   "name": "AUGRP",
+   "key": false,
+   "rollname": "BU_AUGRP",
+   "checktable": "TB037",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "权限组"
+  },
+  {
+   "name": "TITLE_LET",
+   "key": false,
+   "rollname": "BU_TITLE_LET",
+   "type": "CHAR",
+   "length": 50,
+   "decimals": 0,
+   "text": "问候"
+  },
+  {
+   "name": "BU_LOGSYS",
+   "key": false,
+   "rollname": "LOGSYS",
+   "checktable": "TBDLS",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "逻辑系统"
+  },
+  {
+   "name": "CONTACT",
+   "key": false,
+   "rollname": "BU_CONTACT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务伙伴: 联系人许可"
+  },
+  {
+   "name": "NOT_RELEASED",
+   "key": false,
+   "rollname": "BU_XNOT_RELEASED",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示器：未发布"
+  },
+  {
+   "name": "NOT_LG_COMPETENT",
+   "key": false,
+   "rollname": "BU_NOT_LEG_COMPETENT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：无法律效力"
+  },
+  {
+   "name": "PRINT_MODE",
+   "key": false,
+   "rollname": "BU_PRINT_MODE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "商业伙伴打印格式"
+  },
+  {
+   "name": "BP_EEW_DUMMY",
+   "key": false,
+   "rollname": "DUMMY",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "长度 1 中的虚拟功能"
+  },
+  {
+   "name": "RATE",
+   "key": false,
+   "rollname": "DPR_TV_RATE",
+   "checktable": "DPR_RATES",
+   "type": "CHAR",
+   "length": 15,
+   "decimals": 0,
+   "text": "项目成本核算的成本比率/收入比率"
+  },
+  {
+   "name": "NAME_ORG1",
+   "key": false,
+   "rollname": "BU_NAMEOR1",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "组织名称 1"
+  },
+  {
+   "name": "NAME_ORG2",
+   "key": false,
+   "rollname": "BU_NAMEOR2",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "组织名称 2"
+  },
+  {
+   "name": "NAME_ORG3",
+   "key": false,
+   "rollname": "BU_NAMEOR3",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "组织名称 3"
+  },
+  {
+   "name": "NAME_ORG4",
+   "key": false,
+   "rollname": "BU_NAMEOR4",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "组织名称 4"
+  },
+  {
+   "name": "LEGAL_ENTY",
+   "key": false,
+   "rollname": "BU_LEGENTY",
+   "checktable": "TB019",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "业务伙伴：组织机构的公司形式"
+  },
+  {
+   "name": "IND_SECTOR",
+   "key": false,
+   "rollname": "BU_INDSECT",
+   "checktable": "TB023",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "行业领域"
+  },
+  {
+   "name": "LEGAL_ORG",
+   "key": false,
+   "rollname": "BU_LEGAL_ORG",
+   "checktable": "TB032",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "组织机构的法人"
+  },
+  {
+   "name": "FOUND_DAT",
+   "key": false,
+   "rollname": "BU_FOUND_DAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "组织成立日期"
+  },
+  {
+   "name": "LIQUID_DAT",
+   "key": false,
+   "rollname": "BU_LIQUID_DAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "组织的清算日期"
+  },
+  {
+   "name": "LOCATION_1",
+   "key": false,
+   "rollname": "BBBNR",
+   "type": "NUMC",
+   "length": 7,
+   "decimals": 0,
+   "text": "国际区位号（第 1 部分）"
+  },
+  {
+   "name": "LOCATION_2",
+   "key": false,
+   "rollname": "BBSNR",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "国际区位号（部分 2）"
+  },
+  {
+   "name": "LOCATION_3",
+   "key": false,
+   "rollname": "BUBKZ",
+   "type": "NUMC",
+   "length": 1,
+   "decimals": 0,
+   "text": "国际区位码的校验位"
+  },
+  {
+   "name": "NAME_LAST",
+   "key": false,
+   "rollname": "BU_NAMEP_L",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "业务伙伴（个人）的姓"
+  },
+  {
+   "name": "NAME_FIRST",
+   "key": false,
+   "rollname": "BU_NAMEP_F",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "业务伙伴（人员）的名"
+  },
+  {
+   "name": "NAME_LST2",
+   "key": false,
+   "rollname": "BU_NAMEPL2",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "人员的其它姓"
+  },
+  {
+   "name": "NAME_LAST2",
+   "key": false,
+   "rollname": "BU_BIRTHNM",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "业务伙伴的出生姓名"
+  },
+  {
+   "name": "NAMEMIDDLE",
+   "key": false,
+   "rollname": "BU_NAMEMID",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "一个人的中间名字或第二个名字"
+  },
+  {
+   "name": "TITLE_ACA1",
+   "key": false,
+   "rollname": "AD_TITLE1",
+   "checktable": "TSAD2",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "学术头衔:关键字"
+  },
+  {
+   "name": "TITLE_ACA2",
+   "key": false,
+   "rollname": "AD_TITLE2",
+   "checktable": "TSAD2",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "第二部分学术头衔(代码)"
+  },
+  {
+   "name": "TITLE_ROYL",
+   "key": false,
+   "rollname": "AD_TITLES",
+   "checktable": "TSAD5",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "姓名的附加称呼，例如贵族头衔（代码）"
+  },
+  {
+   "name": "PREFIX1",
+   "key": false,
+   "rollname": "AD_PREFIX",
+   "checktable": "TSAD4",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "名称前缀(关键字)"
+  },
+  {
+   "name": "PREFIX2",
+   "key": false,
+   "rollname": "AD_PREFIX2",
+   "checktable": "TSAD4",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "第二个名字前缀(代码)"
+  },
+  {
+   "name": "NAME1_TEXT",
+   "key": false,
+   "rollname": "BU_NAME1TX",
+   "type": "CHAR",
+   "length": 80,
+   "decimals": 0,
+   "text": "全名"
+  },
+  {
+   "name": "NICKNAME",
+   "key": false,
+   "rollname": "BU_NICKNAM",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "业务伙伴（人员）的昵称"
+  },
+  {
+   "name": "INITIALS",
+   "key": false,
+   "rollname": "AD_INITS",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "\"中间初始\" 或个人初始"
+  },
+  {
+   "name": "NAMEFORMAT",
+   "key": false,
+   "rollname": "AD_FORMAT",
+   "checktable": "T005N",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "名称格式"
+  },
+  {
+   "name": "NAMCOUNTRY",
+   "key": false,
+   "rollname": "AD_NAMCTRY",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "国家名称格式规则"
+  },
+  {
+   "name": "LANGU_CORR",
+   "key": false,
+   "rollname": "BU_LANGU_CORR",
+   "checktable": "T002",
+   "type": "LANG",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务伙伴：信函语言"
+  },
+  {
+   "name": "XSEXM",
+   "key": false,
+   "rollname": "BU_XSEXM",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "选择: 业务伙伴是男性"
+  },
+  {
+   "name": "XSEXF",
+   "key": false,
+   "rollname": "BU_XSEXF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "选择: 业务伙伴是女性"
+  },
+  {
+   "name": "BIRTHPL",
+   "key": false,
+   "rollname": "BU_BIRTHPL",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "业务伙伴出生地"
+  },
+  {
+   "name": "MARST",
+   "key": false,
+   "rollname": "BU_MARST",
+   "checktable": "TB027",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务伙伴的婚姻状况"
+  },
+  {
+   "name": "EMPLO",
+   "key": false,
+   "rollname": "BU_EMPLO",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "自然人的雇主名称"
+  },
+  {
+   "name": "JOBGR",
+   "key": false,
+   "rollname": "BU_JOBGR",
+   "checktable": "TB028",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "职位/组"
+  },
+  {
+   "name": "NATIO",
+   "key": false,
+   "rollname": "BU_NATIO",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "国籍（地区）"
+  },
+  {
+   "name": "CNTAX",
+   "key": false,
+   "rollname": "BU_CNTAX",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "废弃字段"
+  },
+  {
+   "name": "CNDSC",
+   "key": false,
+   "rollname": "BU_CNDSC",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "原产地国：非当地公司"
+  },
+  {
+   "name": "PERSNUMBER",
+   "key": false,
+   "rollname": "AD_PERSNUM",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "人员编号"
+  },
+  {
+   "name": "XSEXU",
+   "key": false,
+   "rollname": "BU_XSEXU",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "选择: 业务伙伴性别未知"
+  },
+  {
+   "name": "XUBNAME",
+   "key": false,
+   "rollname": "BU_XUBNAME",
+   "checktable": "USR02",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "废弃字段"
+  },
+  {
+   "name": "BU_LANGU",
+   "key": false,
+   "rollname": "BU_LANGU",
+   "checktable": "T002",
+   "type": "LANG",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务伙伴：语言"
+  },
+  {
+   "name": "GENDER",
+   "key": false,
+   "rollname": "BU_SEXID",
+   "checktable": "TB995",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务伙伴性别（个人）"
+  },
+  {
+   "name": "BIRTHDT",
+   "key": false,
+   "rollname": "BU_BIRTHDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "业务伙伴的出生日期"
+  },
+  {
+   "name": "DEATHDT",
+   "key": false,
+   "rollname": "BU_DEATHDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "商业伙伴死亡日期"
+  },
+  {
+   "name": "PERNO",
+   "key": false,
+   "rollname": "BU_PERNO",
+   "type": "NUMC",
+   "length": 8,
+   "decimals": 0,
+   "text": "人员编号"
+  },
+  {
+   "name": "CHILDREN",
+   "key": false,
+   "rollname": "BU_CHILDREN",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "废弃字段"
+  },
+  {
+   "name": "MEM_HOUSE",
+   "key": false,
+   "rollname": "BU_MEM_HOUSE",
+   "type": "DEC",
+   "length": 2,
+   "decimals": 0,
+   "text": "废弃字段"
+  },
+  {
+   "name": "BIRTHDT_STATUS",
+   "key": false,
+   "rollname": "BU_BIRTHDT_STATUS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "出生日期：状态"
+  },
+  {
+   "name": "PARTGRPTYP",
+   "key": false,
+   "rollname": "BU_GRPTYP",
+   "checktable": "TB025",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "组类型"
+  },
+  {
+   "name": "NAME_GRP1",
+   "key": false,
+   "rollname": "BU_NAMEGR1",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "名称 1 （组）"
+  },
+  {
+   "name": "NAME_GRP2",
+   "key": false,
+   "rollname": "BU_NAMEGR2",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "名称 2（组）"
+  },
+  {
+   "name": "MC_NAME1",
+   "key": false,
+   "rollname": "BU_MCNAME1",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "搜索帮助字段 1（姓名 1/姓）"
+  },
+  {
+   "name": "MC_NAME2",
+   "key": false,
+   "rollname": "BU_MCNAME2",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "搜索帮助字段 2 (姓名 2/名)"
+  },
+  {
+   "name": "CRUSR",
+   "key": false,
+   "rollname": "BU_CRUSR",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "创建对象的用户"
+  },
+  {
+   "name": "CRDAT",
+   "key": false,
+   "rollname": "BU_CRDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "对象创建日期"
+  },
+  {
+   "name": "CRTIM",
+   "key": false,
+   "rollname": "BU_CRTIM",
+   "type": "TIMS",
+   "length": 6,
+   "decimals": 0,
+   "text": "对象创建时间"
+  },
+  {
+   "name": "CHUSR",
+   "key": false,
+   "rollname": "BU_CHUSR",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "最后更改对象的用户"
+  },
+  {
+   "name": "CHDAT",
+   "key": false,
+   "rollname": "BU_CHDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "最后更改对象的日期"
+  },
+  {
+   "name": "CHTIM",
+   "key": false,
+   "rollname": "BU_CHTIM",
+   "type": "TIMS",
+   "length": 6,
+   "decimals": 0,
+   "text": "对象最后更改的时间"
+  },
+  {
+   "name": "PARTNER_GUID",
+   "key": false,
+   "rollname": "BU_PARTNER_GUID",
+   "type": "RAW",
+   "length": 16,
+   "decimals": 0,
+   "text": "业务伙伴全局唯一标识符"
+  },
+  {
+   "name": "ADDRCOMM",
+   "key": false,
+   "rollname": "BU_ADDRCOMM",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "地址号码"
+  },
+  {
+   "name": "TD_SWITCH",
+   "key": false,
+   "rollname": "BU_TD_SWITCH",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "合作伙伴的计划更改凭证已转换"
+  },
+  {
+   "name": "IS_ORG_CENTRE",
+   "key": false,
+   "rollname": "BU_IS_ORG_CENTRE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：业务合作伙伴也是组织中心"
+  },
+  {
+   "name": "DB_KEY",
+   "key": false,
+   "rollname": "SYSUUID_X",
+   "type": "RAW",
+   "length": 16,
+   "decimals": 0,
+   "text": "X 表单中的 UUID (二进制)"
+  },
+  {
+   "name": "VALID_FROM",
+   "key": false,
+   "rollname": "BU_BP_VALID_FROM",
+   "type": "DEC",
+   "length": 15,
+   "decimals": 0,
+   "text": "业务伙伴数据有效开始 BUT000"
+  },
+  {
+   "name": "VALID_TO",
+   "key": false,
+   "rollname": "BU_BP_VALID_TO",
+   "type": "DEC",
+   "length": 15,
+   "decimals": 0,
+   "text": "业务伙伴数据有效终结 BUT000"
+  },
+  {
+   "name": "XPCPT",
+   "key": false,
+   "rollname": "BU_XPCPT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务目的已完成标志"
+  },
+  {
+   "name": "NATPERS",
+   "key": false,
+   "rollname": "BU_NATURAL_PERSON",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "业务伙伴是一个税法下的自然人"
+  },
+  {
+   "name": "MILVE",
+   "key": false,
+   "rollname": "MILVE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "主要为军用的ID"
+  },
+  {
+   "name": "NUC_SEC",
+   "key": false,
+   "rollname": "NUC_SEC",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "核能行业（标识）"
+  },
+  {
+   "name": "PAR_REL",
+   "key": false,
+   "rollname": "BP_PAR_REL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "已发布业务伙伴"
+  },
+  {
+   "name": "BP_SORT",
+   "key": false,
+   "rollname": "BP_SORT_PH",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "语音搜索排序字段；过时"
+  },
+  {
+   "name": "KBANKS",
+   "key": false,
+   "rollname": "BANKS",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "银行国家代码"
+  },
+  {
+   "name": "KBANKL",
+   "key": false,
+   "rollname": "BANKK",
+   "type": "CHAR",
+   "length": 15,
+   "decimals": 0,
+   "text": "银行代码"
+  }
+ ]
+}

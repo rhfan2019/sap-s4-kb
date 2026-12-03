@@ -8,7 +8,7 @@ import path from 'node:path';
 
 /** SAP namespaces whose append/include fields are standard (anything else under /…/ is treated as customer). */
 export const SAP_NAMESPACES = ['/CWM/', '/SAPNEA/', '/SAPMP/', '/NFM/', '/BEV1/', '/BEV3/', '/BEV4/', '/SAPCEM/',
-  '/SCWM/', '/SAPAPO/', '/SAPSLL/', '/IBP/', '/OPT/', '/DMBE/', '/STTPEC/', '/SCMB/', '/SPE/', '/ISDFPS/', '/ILE/', '/SAPPSPRO/', '/SCMTMS/'];
+  '/SCWM/', '/SAPAPO/', '/SAPSLL/', '/IBP/', '/OPT/', '/DMBE/', '/STTPEC/', '/SCMB/', '/SPE/', '/ISDFPS/', '/ILE/', '/SAPPSPRO/', '/SCMTMS/', '/DSD/', '/VSO/', '/CPD/'];
 
 const nsOf = name => (/^(\/[^/]+\/)/.exec(name) ?? [])[1];
 const sapNs = name => SAP_NAMESPACES.includes(nsOf(name)?.toUpperCase());

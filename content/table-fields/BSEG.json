@@ -1,0 +1,3775 @@
+{
+ "table": "BSEG",
+ "release": "S/4HANA 2020 (S4CORE 105)",
+ "date": "2026-12-03",
+ "source": "DD03L/DD04T",
+ "fields": [
+  {
+   "name": "MANDT",
+   "key": true,
+   "rollname": "MANDT",
+   "checktable": "T000",
+   "type": "CLNT",
+   "length": 3,
+   "decimals": 0,
+   "text": "集团"
+  },
+  {
+   "name": "BUKRS",
+   "key": true,
+   "rollname": "BUKRS",
+   "checktable": "T001",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "公司代码"
+  },
+  {
+   "name": "BELNR",
+   "key": true,
+   "rollname": "BELNR_D",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "会计凭证号码"
+  },
+  {
+   "name": "GJAHR",
+   "key": true,
+   "rollname": "GJAHR",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "会计年度"
+  },
+  {
+   "name": "BUZEI",
+   "key": true,
+   "rollname": "BUZEI",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "会计凭证中的行项目编号"
+  },
+  {
+   "name": "BUZID",
+   "key": false,
+   "rollname": "BUZID",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "行项目标识"
+  },
+  {
+   "name": "AUGDT",
+   "key": false,
+   "rollname": "AUGDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "清算日期"
+  },
+  {
+   "name": "AUGCP",
+   "key": false,
+   "rollname": "AUGCP",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "清算分录日期"
+  },
+  {
+   "name": "AUGBL",
+   "key": false,
+   "rollname": "AUGBL",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "清账凭证的凭证编号"
+  },
+  {
+   "name": "BSCHL",
+   "key": false,
+   "rollname": "BSCHL",
+   "checktable": "TBSL",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "过账代码"
+  },
+  {
+   "name": "KOART",
+   "key": false,
+   "rollname": "KOART",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "帐户类型"
+  },
+  {
+   "name": "UMSKZ",
+   "key": false,
+   "rollname": "UMSKZ",
+   "checktable": "T074U",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "特殊总账标识"
+  },
+  {
+   "name": "UMSKS",
+   "key": false,
+   "rollname": "UMSKS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "特殊总分类帐事务类型"
+  },
+  {
+   "name": "ZUMSK",
+   "key": false,
+   "rollname": "DZUMSK",
+   "checktable": "T074U",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "目标特别总帐标志"
+  },
+  {
+   "name": "SHKZG",
+   "key": false,
+   "rollname": "SHKZG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "借/贷标识"
+  },
+  {
+   "name": "GSBER",
+   "key": false,
+   "rollname": "GSBER",
+   "checktable": "TGSB",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "业务范围"
+  },
+  {
+   "name": "PARGB",
+   "key": false,
+   "rollname": "PARGB",
+   "checktable": "TGSB",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "贸易伙伴的业务范围"
+  },
+  {
+   "name": "TAX_COUNTRY",
+   "key": false,
+   "rollname": "FOT_TAX_COUNTRY",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "报税国家/地区"
+  },
+  {
+   "name": "MWSKZ",
+   "key": false,
+   "rollname": "MWSKZ",
+   "checktable": "T007A",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "销售/购买税代码"
+  },
+  {
+   "name": "TXDAT_FROM",
+   "key": false,
+   "rollname": "FOT_TXDAT_FROM",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "税率的有效期起始日期"
+  },
+  {
+   "name": "QSSKZ",
+   "key": false,
+   "rollname": "QSSKZ",
+   "checktable": "T059Q",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "预提税代码"
+  },
+  {
+   "name": "DMBTR",
+   "key": false,
+   "rollname": "DMBTR",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以本币计的金额"
+  },
+  {
+   "name": "WRBTR",
+   "key": false,
+   "rollname": "WRBTR",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "凭证货币金额"
+  },
+  {
+   "name": "KZBTR",
+   "key": false,
+   "rollname": "KZBTR_FI",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以本币计算的原始削减金额"
+  },
+  {
+   "name": "PSWBT",
+   "key": false,
+   "rollname": "PSWBT",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "总帐中更新的金额"
+  },
+  {
+   "name": "PSWSL",
+   "key": false,
+   "rollname": "PSWSL",
+   "checktable": "TCURC",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "更新总分类帐交易数字货币"
+  },
+  {
+   "name": "TXBHW",
+   "key": false,
+   "rollname": "TXBHW",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以本币计的原始税收基本金额"
+  },
+  {
+   "name": "TXBFW",
+   "key": false,
+   "rollname": "TXBFW",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以凭证货币计的原始税收基本金额"
+  },
+  {
+   "name": "MWSTS",
+   "key": false,
+   "rollname": "MWSTS",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "用本币表示的税收金额"
+  },
+  {
+   "name": "WMWST",
+   "key": false,
+   "rollname": "WMWST",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以凭证货币计的税额"
+  },
+  {
+   "name": "LWSTS",
+   "key": false,
+   "rollname": "LWSTS",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以国家/地区货币计的税额"
+  },
+  {
+   "name": "LWBTR",
+   "key": false,
+   "rollname": "LWBTX",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "税收细分的以国家/地区货币计的金额"
+  },
+  {
+   "name": "HWBAS",
+   "key": false,
+   "rollname": "HWBAS",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以本币计的税款基额"
+  },
+  {
+   "name": "FWBAS",
+   "key": false,
+   "rollname": "FWBAS",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "用凭证货币表示的税基额"
+  },
+  {
+   "name": "HWZUZ",
+   "key": false,
+   "rollname": "HWZUZ",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以本币计的预付金额"
+  },
+  {
+   "name": "FWZUZ",
+   "key": false,
+   "rollname": "FWZUZ",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以凭证货币计的附加税"
+  },
+  {
+   "name": "SHZUZ",
+   "key": false,
+   "rollname": "SHZUZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "现金折扣的附加借方/贷方"
+  },
+  {
+   "name": "STEKZ",
+   "key": false,
+   "rollname": "CHAR2",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "版本号组件"
+  },
+  {
+   "name": "MWART",
+   "key": false,
+   "rollname": "MWART",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "税收类型"
+  },
+  {
+   "name": "TXGRP",
+   "key": false,
+   "rollname": "TXGRP",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "税务行项目的集团标志"
+  },
+  {
+   "name": "KTOSL",
+   "key": false,
+   "rollname": "KTOSL",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "交易码"
+  },
+  {
+   "name": "QSSHB",
+   "key": false,
+   "rollname": "QSSHB",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "扣交税款基础金额"
+  },
+  {
+   "name": "KURSR",
+   "key": false,
+   "rollname": "KURSR",
+   "type": "DEC",
+   "length": 9,
+   "decimals": 5,
+   "text": "套购汇率"
+  },
+  {
+   "name": "GBETR",
+   "key": false,
+   "rollname": "GBETR",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "外汇套期交易额"
+  },
+  {
+   "name": "BDIFF",
+   "key": false,
+   "rollname": "BDIFF",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "估价差额"
+  },
+  {
+   "name": "BDIF2",
+   "key": false,
+   "rollname": "BDIF2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "第二本币的评估差额"
+  },
+  {
+   "name": "VALUT",
+   "key": false,
+   "rollname": "VALUT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "起息日"
+  },
+  {
+   "name": "ZUONR",
+   "key": false,
+   "rollname": "DZUONR",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "分配编号"
+  },
+  {
+   "name": "SGTXT",
+   "key": false,
+   "rollname": "SGTXT",
+   "type": "CHAR",
+   "length": 50,
+   "decimals": 0,
+   "text": "项目文本"
+  },
+  {
+   "name": "ZINKZ",
+   "key": false,
+   "rollname": "DZINKZ",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "从利息计算中免除"
+  },
+  {
+   "name": "VBUND",
+   "key": false,
+   "rollname": "RASSC",
+   "checktable": "T880",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "贸易合作伙伴的公司标识"
+  },
+  {
+   "name": "BEWAR",
+   "key": false,
+   "rollname": "RMVCT",
+   "checktable": "T856",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "事务类型"
+  },
+  {
+   "name": "ALTKT",
+   "key": false,
+   "rollname": "BILKT_SKA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "组科目号"
+  },
+  {
+   "name": "VORGN",
+   "key": false,
+   "rollname": "VORGN",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "总账交易类型"
+  },
+  {
+   "name": "FDLEV",
+   "key": false,
+   "rollname": "FDLEV",
+   "checktable": "T036",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "计划级别"
+  },
+  {
+   "name": "FDGRP",
+   "key": false,
+   "rollname": "FDGRP",
+   "checktable": "T035",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "计划组"
+  },
+  {
+   "name": "FDWBT",
+   "key": false,
+   "rollname": "FDWBT",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以凭证货币或总账科目货币计的计划金额"
+  },
+  {
+   "name": "FDTAG",
+   "key": false,
+   "rollname": "FDTAG",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "计划日期"
+  },
+  {
+   "name": "FKONT",
+   "key": false,
+   "rollname": "FIPLS",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "财务预算项目"
+  },
+  {
+   "name": "KOKRS",
+   "key": false,
+   "rollname": "KOKRS",
+   "checktable": "TKA01",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "控制范围"
+  },
+  {
+   "name": "KOSTL",
+   "key": false,
+   "rollname": "KOSTL",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "成本中心"
+  },
+  {
+   "name": "PROJN",
+   "key": false,
+   "rollname": "PROJN",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "原有:项目编号:不在使用 --> PS_POSNR"
+  },
+  {
+   "name": "AUFNR",
+   "key": false,
+   "rollname": "AUFNR",
+   "checktable": "AUFK",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "订单编号"
+  },
+  {
+   "name": "VBELN",
+   "key": false,
+   "rollname": "VBELN_VF",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "开票凭证"
+  },
+  {
+   "name": "VBEL2",
+   "key": false,
+   "rollname": "VBELN_VA",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "销售凭证"
+  },
+  {
+   "name": "POSN2",
+   "key": false,
+   "rollname": "POSNR_VA",
+   "type": "NUMC",
+   "length": 6,
+   "decimals": 0,
+   "text": "销售凭证项目"
+  },
+  {
+   "name": "ETEN2",
+   "key": false,
+   "rollname": "ETENR",
+   "checktable": "VBEP",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "计划行号"
+  },
+  {
+   "name": "SERVICE_DOC_TYPE",
+   "key": false,
+   "rollname": "FCO_SRVDOC_TYPE",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "服务文档类型"
+  },
+  {
+   "name": "SERVICE_DOC_ID",
+   "key": false,
+   "rollname": "FCO_SRVDOC_ID",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "服务文档标识"
+  },
+  {
+   "name": "SERVICE_DOC_ITEM_ID",
+   "key": false,
+   "rollname": "FCO_SRVDOC_ITEM_ID",
+   "type": "NUMC",
+   "length": 6,
+   "decimals": 0,
+   "text": "服务文档项目标识"
+  },
+  {
+   "name": "ANLN1",
+   "key": false,
+   "rollname": "ANLN1",
+   "checktable": "IFIMASTFIXASSET",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "主要资产编号"
+  },
+  {
+   "name": "ANLN2",
+   "key": false,
+   "rollname": "ANLN2",
+   "checktable": "IFIXASSET",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "资产子编号"
+  },
+  {
+   "name": "ANBWA",
+   "key": false,
+   "rollname": "ANBWA",
+   "checktable": "TABW",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "资产交易类型"
+  },
+  {
+   "name": "BZDAT",
+   "key": false,
+   "rollname": "BZDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "资产起息日"
+  },
+  {
+   "name": "PERNR",
+   "key": false,
+   "rollname": "PERNR_D",
+   "type": "NUMC",
+   "length": 8,
+   "decimals": 0,
+   "text": "人员编号"
+  },
+  {
+   "name": "XUMSW",
+   "key": false,
+   "rollname": "XUMSW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符: 销售相关项目 ?"
+  },
+  {
+   "name": "XHRES",
+   "key": false,
+   "rollname": "XHRES",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符: 居民的G/L科目 ?"
+  },
+  {
+   "name": "XKRES",
+   "key": false,
+   "rollname": "XKRES",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：是否可以按科目显示行项目？"
+  },
+  {
+   "name": "XOPVW",
+   "key": false,
+   "rollname": "XOPVW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：是否为未清项目管理？"
+  },
+  {
+   "name": "XCPDD",
+   "key": false,
+   "rollname": "XCPDD",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识: 分别设置地址和银行数据"
+  },
+  {
+   "name": "XSKST",
+   "key": false,
+   "rollname": "XSKST",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标志: 统计记帐到成本中心"
+  },
+  {
+   "name": "XSAUF",
+   "key": false,
+   "rollname": "XSAUF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标志: 统计记帐到订单"
+  },
+  {
+   "name": "XSPRO",
+   "key": false,
+   "rollname": "XSPRO",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标志: 统计记帐到项目"
+  },
+  {
+   "name": "XSERG",
+   "key": false,
+   "rollname": "XSERG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标志: 利润分析记帐是统计性的"
+  },
+  {
+   "name": "XFAKT",
+   "key": false,
+   "rollname": "XFAKT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标志: 发票更新成功 ?"
+  },
+  {
+   "name": "XUMAN",
+   "key": false,
+   "rollname": "XUMAN",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符: 由预付款转帐 ?"
+  },
+  {
+   "name": "XANET",
+   "key": false,
+   "rollname": "XANET",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符: 净值程序中的定金 ?"
+  },
+  {
+   "name": "XSKRL",
+   "key": false,
+   "rollname": "XSKRL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：行项目与现金折扣无关 ?"
+  },
+  {
+   "name": "XINVE",
+   "key": false,
+   "rollname": "XINVE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识: 资产货物影响?"
+  },
+  {
+   "name": "XPANZ",
+   "key": false,
+   "rollname": "XPANZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "显示项目"
+  },
+  {
+   "name": "XAUTO",
+   "key": false,
+   "rollname": "XAUTO",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标志: 自动建立行项目"
+  },
+  {
+   "name": "XNCOP",
+   "key": false,
+   "rollname": "XNCOP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符: 不可复制项 ?"
+  },
+  {
+   "name": "XZAHL",
+   "key": false,
+   "rollname": "XZAHL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识符: 在支付交易中是否使用过帐码?"
+  },
+  {
+   "name": "SAKNR",
+   "key": false,
+   "rollname": "SAKNR",
+   "checktable": "SKB1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "总账科目编号"
+  },
+  {
+   "name": "HKONT",
+   "key": false,
+   "rollname": "HKONT",
+   "checktable": "SKB1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "总账科目"
+  },
+  {
+   "name": "KUNNR",
+   "key": false,
+   "rollname": "KUNNR",
+   "checktable": "KNA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "客户编号"
+  },
+  {
+   "name": "LIFNR",
+   "key": false,
+   "rollname": "LIFNR",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "供应商或债权人的帐号"
+  },
+  {
+   "name": "FILKD",
+   "key": false,
+   "rollname": "FILKD",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "分支帐号"
+  },
+  {
+   "name": "XBILK",
+   "key": false,
+   "rollname": "XBILK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标志: 此科目是资产负债表科目吗?"
+  },
+  {
+   "name": "GVTYP",
+   "key": false,
+   "rollname": "GVTYP",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "损益报表科目类型"
+  },
+  {
+   "name": "HZUON",
+   "key": false,
+   "rollname": "HZUON",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "特别总帐科目的分配号"
+  },
+  {
+   "name": "ZFBDT",
+   "key": false,
+   "rollname": "DZFBDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "到期日期计算的起算日期"
+  },
+  {
+   "name": "ZTERM",
+   "key": false,
+   "rollname": "DZTERM",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "收付条件代码"
+  },
+  {
+   "name": "ZBD1T",
+   "key": false,
+   "rollname": "DZBD1T",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "现金折扣天数 1"
+  },
+  {
+   "name": "ZBD2T",
+   "key": false,
+   "rollname": "DZBD2T",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "现金折扣天数 2"
+  },
+  {
+   "name": "ZBD3T",
+   "key": false,
+   "rollname": "DZBD3T",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "全额付款条件期间"
+  },
+  {
+   "name": "ZBD1P",
+   "key": false,
+   "rollname": "DZBD1P",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 3,
+   "text": "现金折扣百分比 1"
+  },
+  {
+   "name": "ZBD2P",
+   "key": false,
+   "rollname": "DZBD2P",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 3,
+   "text": "现金折扣百分率 2"
+  },
+  {
+   "name": "SKFBT",
+   "key": false,
+   "rollname": "SKFBT",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "可使用的凭证货币的现金折扣金额"
+  },
+  {
+   "name": "SKNTO",
+   "key": false,
+   "rollname": "SKNTO",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "本币的现金折扣金额"
+  },
+  {
+   "name": "WSKTO",
+   "key": false,
+   "rollname": "WSKTO",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以凭证货币表示的现金折扣金额"
+  },
+  {
+   "name": "ZLSCH",
+   "key": false,
+   "rollname": "SCHZW_BSEG",
+   "checktable": "T042Z",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "付款方式"
+  },
+  {
+   "name": "ZLSPR",
+   "key": false,
+   "rollname": "DZLSPR",
+   "checktable": "T008",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "收付冻结码"
+  },
+  {
+   "name": "ZBFIX",
+   "key": false,
+   "rollname": "DZBFIX",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "固定付款条件"
+  },
+  {
+   "name": "HBKID",
+   "key": false,
+   "rollname": "HBKID",
+   "checktable": "T012",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "开户行简短代码"
+  },
+  {
+   "name": "BVTYP",
+   "key": false,
+   "rollname": "BVTYP",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "对方开户行类型"
+  },
+  {
+   "name": "NEBTR",
+   "key": false,
+   "rollname": "NEBTR",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "净收付金额"
+  },
+  {
+   "name": "MWSK1",
+   "key": false,
+   "rollname": "MWSKX",
+   "checktable": "T007A",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "分配的税码"
+  },
+  {
+   "name": "TXDAT_FROM1",
+   "key": false,
+   "rollname": "FOT_TXDAT_FROMX",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "用于税收分解的税率的有效期起始日期（税打包过账）"
+  },
+  {
+   "name": "TAX_COUNTRY1",
+   "key": false,
+   "rollname": "FOT_TAX_COUNTRYX",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "税收细分的税收国家/地区"
+  },
+  {
+   "name": "DMBT1",
+   "key": false,
+   "rollname": "DMBTX",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "税款分配的本币金额"
+  },
+  {
+   "name": "WRBT1",
+   "key": false,
+   "rollname": "WRBTX",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "用于细分税款的外币金额"
+  },
+  {
+   "name": "HIST_TAX_FACTOR1",
+   "key": false,
+   "rollname": "FOT_HIST_FACTOR_FOR_TAX_AMOUNT",
+   "type": "D34R",
+   "length": 34,
+   "decimals": 0,
+   "text": "用于计算税额的历史因子"
+  },
+  {
+   "name": "MWSK2",
+   "key": false,
+   "rollname": "MWSKX",
+   "checktable": "T007A",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "分配的税码"
+  },
+  {
+   "name": "TXDAT_FROM2",
+   "key": false,
+   "rollname": "FOT_TXDAT_FROMX",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "用于税收分解的税率的有效期起始日期（税打包过账）"
+  },
+  {
+   "name": "TAX_COUNTRY2",
+   "key": false,
+   "rollname": "FOT_TAX_COUNTRYX",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "税收细分的税收国家/地区"
+  },
+  {
+   "name": "DMBT2",
+   "key": false,
+   "rollname": "DMBTX",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "税款分配的本币金额"
+  },
+  {
+   "name": "WRBT2",
+   "key": false,
+   "rollname": "WRBTX",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "用于细分税款的外币金额"
+  },
+  {
+   "name": "HIST_TAX_FACTOR2",
+   "key": false,
+   "rollname": "FOT_HIST_FACTOR_FOR_TAX_AMOUNT",
+   "type": "D34R",
+   "length": 34,
+   "decimals": 0,
+   "text": "用于计算税额的历史因子"
+  },
+  {
+   "name": "MWSK3",
+   "key": false,
+   "rollname": "MWSKX",
+   "checktable": "T007A",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "分配的税码"
+  },
+  {
+   "name": "TXDAT_FROM3",
+   "key": false,
+   "rollname": "FOT_TXDAT_FROMX",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "用于税收分解的税率的有效期起始日期（税打包过账）"
+  },
+  {
+   "name": "TAX_COUNTRY3",
+   "key": false,
+   "rollname": "FOT_TAX_COUNTRYX",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "税收细分的税收国家/地区"
+  },
+  {
+   "name": "DMBT3",
+   "key": false,
+   "rollname": "DMBTX",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "税款分配的本币金额"
+  },
+  {
+   "name": "WRBT3",
+   "key": false,
+   "rollname": "WRBTX",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "用于细分税款的外币金额"
+  },
+  {
+   "name": "HIST_TAX_FACTOR3",
+   "key": false,
+   "rollname": "FOT_HIST_FACTOR_FOR_TAX_AMOUNT",
+   "type": "D34R",
+   "length": 34,
+   "decimals": 0,
+   "text": "用于计算税额的历史因子"
+  },
+  {
+   "name": "HIST_TAX_FACTOR",
+   "key": false,
+   "rollname": "FOT_HIST_FACTOR_FOR_TAX_AMOUNT",
+   "type": "D34R",
+   "length": 34,
+   "decimals": 0,
+   "text": "用于计算税额的历史因子"
+  },
+  {
+   "name": "REBZG",
+   "key": false,
+   "rollname": "REBZG",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "交易的发票凭证编号"
+  },
+  {
+   "name": "REBZJ",
+   "key": false,
+   "rollname": "REBZJ",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "相关发票的会计年度（贷项凭证）"
+  },
+  {
+   "name": "REBZZ",
+   "key": false,
+   "rollname": "REBZZ",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "相关发票中的行项目"
+  },
+  {
+   "name": "REBZT",
+   "key": false,
+   "rollname": "REBZT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "后续凭证类型"
+  },
+  {
+   "name": "ZOLLT",
+   "key": false,
+   "rollname": "DZOLLT",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "关税税号"
+  },
+  {
+   "name": "ZOLLD",
+   "key": false,
+   "rollname": "DZOLLD",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "关税日期"
+  },
+  {
+   "name": "LZBKZ",
+   "key": false,
+   "rollname": "LZBKZ",
+   "checktable": "T015L",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "国家中央银行指示器"
+  },
+  {
+   "name": "LANDL",
+   "key": false,
+   "rollname": "LANDL",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "供货国家"
+  },
+  {
+   "name": "DIEKZ",
+   "key": false,
+   "rollname": "DIEKZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "服务指示器（国外付款）"
+  },
+  {
+   "name": "SAMNR",
+   "key": false,
+   "rollname": "SAMNR",
+   "type": "NUMC",
+   "length": 8,
+   "decimals": 0,
+   "text": "发票清单号"
+  },
+  {
+   "name": "ABPER",
+   "key": false,
+   "rollname": "ABPER_RF",
+   "type": "ACCP",
+   "length": 6,
+   "decimals": 0,
+   "text": "结算期间"
+  },
+  {
+   "name": "VRSKZ",
+   "key": false,
+   "rollname": "VRSKZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "保险特征"
+  },
+  {
+   "name": "VRSDT",
+   "key": false,
+   "rollname": "VRSDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "保险日期"
+  },
+  {
+   "name": "DISBN",
+   "key": false,
+   "rollname": "DISBN",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "汇票使用凭证号(折扣凭证)"
+  },
+  {
+   "name": "DISBJ",
+   "key": false,
+   "rollname": "DISBJ",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "会计年度中汇票使用凭证"
+  },
+  {
+   "name": "DISBZ",
+   "key": false,
+   "rollname": "DISBZ",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "汇票使用凭证中的行项目"
+  },
+  {
+   "name": "WVERW",
+   "key": false,
+   "rollname": "WVERW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "汇票使用类型"
+  },
+  {
+   "name": "ANFBN",
+   "key": false,
+   "rollname": "ANFBN",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "汇票收付请求的凭证号码"
+  },
+  {
+   "name": "ANFBJ",
+   "key": false,
+   "rollname": "ANFBJ",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "汇票收付请求凭证的会计年度"
+  },
+  {
+   "name": "ANFBU",
+   "key": false,
+   "rollname": "ANFBU",
+   "checktable": "T001",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "记帐的汇票收付请求的公司代码"
+  },
+  {
+   "name": "ANFAE",
+   "key": false,
+   "rollname": "ANFAE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "汇票支付请求到期日"
+  },
+  {
+   "name": "BLNBT",
+   "key": false,
+   "rollname": "BLNBT",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "用来决定优惠金额的基本金额"
+  },
+  {
+   "name": "BLNKZ",
+   "key": false,
+   "rollname": "BLNKZ",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "关于决定裁减比率的补贴指标"
+  },
+  {
+   "name": "BLNPZ",
+   "key": false,
+   "rollname": "BLNPZ",
+   "type": "DEC",
+   "length": 7,
+   "decimals": 2,
+   "text": "优惠百分率"
+  },
+  {
+   "name": "MSCHL",
+   "key": false,
+   "rollname": "MSCHL",
+   "checktable": "T040",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "催款代码"
+  },
+  {
+   "name": "MANSP",
+   "key": false,
+   "rollname": "MANSP",
+   "checktable": "T040S",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "催款冻结"
+  },
+  {
+   "name": "MADAT",
+   "key": false,
+   "rollname": "MADAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "上次催款通知日期"
+  },
+  {
+   "name": "MANST",
+   "key": false,
+   "rollname": "MAHNS_D",
+   "type": "NUMC",
+   "length": 1,
+   "decimals": 0,
+   "text": "催款层次"
+  },
+  {
+   "name": "MABER",
+   "key": false,
+   "rollname": "MABER",
+   "checktable": "T047M",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "催款范围"
+  },
+  {
+   "name": "ESRNR",
+   "key": false,
+   "rollname": "ESRNR",
+   "type": "CHAR",
+   "length": 11,
+   "decimals": 0,
+   "text": "ISR 订户编号"
+  },
+  {
+   "name": "ESRRE",
+   "key": false,
+   "rollname": "ESRRE",
+   "type": "CHAR",
+   "length": 27,
+   "decimals": 0,
+   "text": "ISR/QR 参考编号"
+  },
+  {
+   "name": "ESRPZ",
+   "key": false,
+   "rollname": "ESRPZ",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "POR 检查数字"
+  },
+  {
+   "name": "KLIBT",
+   "key": false,
+   "rollname": "KLIBT",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "信用控制金额"
+  },
+  {
+   "name": "QSZNR",
+   "key": false,
+   "rollname": "QSZNR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "免交预扣税的证书号"
+  },
+  {
+   "name": "QBSHB",
+   "key": false,
+   "rollname": "QBSHB",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "预扣税额 (凭证货币)"
+  },
+  {
+   "name": "QSFBT",
+   "key": false,
+   "rollname": "QSFBT",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "免除预提税金额 (凭证货币)"
+  },
+  {
+   "name": "NAVHW",
+   "key": false,
+   "rollname": "NAVHW",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "不能减免的进项税 (本币计)"
+  },
+  {
+   "name": "NAVFW",
+   "key": false,
+   "rollname": "NAVFW",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "不可抵扣进项税（凭证货币）"
+  },
+  {
+   "name": "MATNR",
+   "key": false,
+   "rollname": "MATNR",
+   "checktable": "MARA",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "物料编号"
+  },
+  {
+   "name": "WERKS",
+   "key": false,
+   "rollname": "WERKS_D",
+   "checktable": "T001W",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "工厂"
+  },
+  {
+   "name": "MENGE",
+   "key": false,
+   "rollname": "MENGE_D",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "数量"
+  },
+  {
+   "name": "MEINS",
+   "key": false,
+   "rollname": "MEINS",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "基本计量单位"
+  },
+  {
+   "name": "ERFMG",
+   "key": false,
+   "rollname": "ERFMG",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "以录入项单位表示的数量"
+  },
+  {
+   "name": "ERFME",
+   "key": false,
+   "rollname": "ERFME",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "条目单位"
+  },
+  {
+   "name": "BPMNG",
+   "key": false,
+   "rollname": "BPMNG",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "采购订单价格单位的数量"
+  },
+  {
+   "name": "BPRME",
+   "key": false,
+   "rollname": "BPRME",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "订单价格单位（采购）"
+  },
+  {
+   "name": "EBELN_LOGSYS",
+   "key": false,
+   "rollname": "EBELN_LOGSYS",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "采购凭证的逻辑系统"
+  },
+  {
+   "name": "EBELN",
+   "key": false,
+   "rollname": "EBELN",
+   "checktable": "EKKO",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "采购凭证编号"
+  },
+  {
+   "name": "EBELP",
+   "key": false,
+   "rollname": "EBELP",
+   "checktable": "EKPO",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "采购凭证的项目编号"
+  },
+  {
+   "name": "ZEKKN",
+   "key": false,
+   "rollname": "DZEKKN",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "科目分配的序号"
+  },
+  {
+   "name": "ELIKZ",
+   "key": false,
+   "rollname": "ELIKZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "“交货已完成”标识"
+  },
+  {
+   "name": "VPRSV",
+   "key": false,
+   "rollname": "VPRSV",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "价格控制指示符"
+  },
+  {
+   "name": "PEINH",
+   "key": false,
+   "rollname": "PEINH",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 0,
+   "text": "价格单位"
+  },
+  {
+   "name": "BWKEY",
+   "key": false,
+   "rollname": "BWKEY",
+   "checktable": "T001K",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "估价范围"
+  },
+  {
+   "name": "BWTAR",
+   "key": false,
+   "rollname": "BWTAR_D",
+   "checktable": "T149D",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "评估类型"
+  },
+  {
+   "name": "BUSTW",
+   "key": false,
+   "rollname": "BUSTW",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "价值的记帐字串"
+  },
+  {
+   "name": "REWRT",
+   "key": false,
+   "rollname": "REEWR",
+   "type": "CURR",
+   "length": 13,
+   "decimals": 2,
+   "text": "输入的发票价值(以本币计)"
+  },
+  {
+   "name": "REWWR",
+   "key": false,
+   "rollname": "REWWR",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "外币的发票额"
+  },
+  {
+   "name": "BONFB",
+   "key": false,
+   "rollname": "BONFB",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以本币形式的奖金金额限制"
+  },
+  {
+   "name": "BUALT",
+   "key": false,
+   "rollname": "BUALT",
+   "type": "CURR",
+   "length": 13,
+   "decimals": 2,
+   "text": "备选价格控制中过账的金额"
+  },
+  {
+   "name": "PSALT",
+   "key": false,
+   "rollname": "PSALT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "备选价格控制"
+  },
+  {
+   "name": "NPREI",
+   "key": false,
+   "rollname": "NPREI",
+   "type": "CURR",
+   "length": 11,
+   "decimals": 2,
+   "text": "新价格"
+  },
+  {
+   "name": "TBTKZ",
+   "key": false,
+   "rollname": "TBTKZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：后续借/贷"
+  },
+  {
+   "name": "SPGRP",
+   "key": false,
+   "rollname": "SPGRP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "冻结原因：价格"
+  },
+  {
+   "name": "SPGRM",
+   "key": false,
+   "rollname": "SPGRM",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "冻结原因：数量"
+  },
+  {
+   "name": "SPGRT",
+   "key": false,
+   "rollname": "SPGRT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "冻结原因：日期"
+  },
+  {
+   "name": "SPGRG",
+   "key": false,
+   "rollname": "SPGRG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "冻结原因：订单价格数量"
+  },
+  {
+   "name": "SPGRV",
+   "key": false,
+   "rollname": "SPGRV",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "冻结原因：项目预算"
+  },
+  {
+   "name": "SPGRQ",
+   "key": false,
+   "rollname": "SPGRQ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "手动冻结原因"
+  },
+  {
+   "name": "STCEG",
+   "key": false,
+   "rollname": "STCEG",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "增值税注册号"
+  },
+  {
+   "name": "EGBLD",
+   "key": false,
+   "rollname": "EGBLD",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "货物提交的目的地国家"
+  },
+  {
+   "name": "EGLLD",
+   "key": false,
+   "rollname": "EGLLD",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "货物运送的供货国家"
+  },
+  {
+   "name": "RSTGR",
+   "key": false,
+   "rollname": "RSTGR",
+   "checktable": "T053R",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "付款原因代码"
+  },
+  {
+   "name": "RYACQ",
+   "key": false,
+   "rollname": "RYACQ",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "购置年"
+  },
+  {
+   "name": "RPACQ",
+   "key": false,
+   "rollname": "RPACQ",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "购置期间"
+  },
+  {
+   "name": "RDIFF",
+   "key": false,
+   "rollname": "RDIFF",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "已实现的汇率损益"
+  },
+  {
+   "name": "RDIF2",
+   "key": false,
+   "rollname": "RDIF2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第二本币计已实现的汇率差额"
+  },
+  {
+   "name": "PRCTR",
+   "key": false,
+   "rollname": "PRCTR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "利润中心"
+  },
+  {
+   "name": "XHKOM",
+   "key": false,
+   "rollname": "XHKOM",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符: 手工配置的会计科目 ?"
+  },
+  {
+   "name": "VNAME",
+   "key": false,
+   "rollname": "JV_NAME",
+   "checktable": "T8JV",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "合资"
+  },
+  {
+   "name": "RECID",
+   "key": false,
+   "rollname": "JV_RECIND",
+   "checktable": "T8JJ",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "回收标识"
+  },
+  {
+   "name": "EGRUP",
+   "key": false,
+   "rollname": "JV_EGROUP",
+   "checktable": "T8JF",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "权益组"
+  },
+  {
+   "name": "VPTNR",
+   "key": false,
+   "rollname": "JV_PART",
+   "checktable": "KNA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "合伙人帐户编号"
+  },
+  {
+   "name": "VERTT",
+   "key": false,
+   "rollname": "RANTYP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "合同类型"
+  },
+  {
+   "name": "VERTN",
+   "key": false,
+   "rollname": "RANL",
+   "type": "CHAR",
+   "length": 13,
+   "decimals": 0,
+   "text": "合同号"
+  },
+  {
+   "name": "VBEWA",
+   "key": false,
+   "rollname": "SBEWART",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "现金流类型"
+  },
+  {
+   "name": "DEPOT",
+   "key": false,
+   "rollname": "RLDEPO",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "证券帐户"
+  },
+  {
+   "name": "TXJCD",
+   "key": false,
+   "rollname": "TXJCD",
+   "checktable": "TTXJ",
+   "type": "CHAR",
+   "length": 15,
+   "decimals": 0,
+   "text": "税务管辖权"
+  },
+  {
+   "name": "IMKEY",
+   "key": false,
+   "rollname": "IMKEY",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "房地产对象的内码"
+  },
+  {
+   "name": "DABRZ",
+   "key": false,
+   "rollname": "DABRBEZ",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "决算的参考日期"
+  },
+  {
+   "name": "POPTS",
+   "key": false,
+   "rollname": "POPTSATZ",
+   "type": "DEC",
+   "length": 9,
+   "decimals": 6,
+   "text": "不动产选择比率"
+  },
+  {
+   "name": "FIPOS",
+   "key": false,
+   "rollname": "FIPOS",
+   "type": "CHAR",
+   "length": 14,
+   "decimals": 0,
+   "text": "承诺项目"
+  },
+  {
+   "name": "KSTRG",
+   "key": false,
+   "rollname": "KSTRG",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "成本对象"
+  },
+  {
+   "name": "NPLNR",
+   "key": false,
+   "rollname": "NPLNR",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "科目分配的网络号"
+  },
+  {
+   "name": "AUFPL",
+   "key": false,
+   "rollname": "AUFPL_CH",
+   "type": "NUMC",
+   "length": 10,
+   "decimals": 0,
+   "text": "订单内工序的任务清单号"
+  },
+  {
+   "name": "APLZL",
+   "key": false,
+   "rollname": "APLZL_CH",
+   "type": "NUMC",
+   "length": 8,
+   "decimals": 0,
+   "text": "订单的通用计数器"
+  },
+  {
+   "name": "PROJK",
+   "key": false,
+   "rollname": "PS_PSP_PNR",
+   "type": "NUMC",
+   "length": 8,
+   "decimals": 0,
+   "text": "工作分解结构元素 (WBS 元素)"
+  },
+  {
+   "name": "PAOBJNR",
+   "key": false,
+   "rollname": "RKEOBJNR",
+   "type": "NUMC",
+   "length": 10,
+   "decimals": 0,
+   "text": "获利能力段编号(CO-PA)"
+  },
+  {
+   "name": "PASUBNR",
+   "key": false,
+   "rollname": "RKESUBNR",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "获利能力的段修改(CO-PA)"
+  },
+  {
+   "name": "SPGRS",
+   "key": false,
+   "rollname": "SPGRS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "冻结原因:项目金额"
+  },
+  {
+   "name": "SPGRC",
+   "key": false,
+   "rollname": "SPGRC",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "冻结原因:质量"
+  },
+  {
+   "name": "BTYPE",
+   "key": false,
+   "rollname": "JV_BILIND",
+   "checktable": "T8JA",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "开票标志"
+  },
+  {
+   "name": "ETYPE",
+   "key": false,
+   "rollname": "JV_ETYPE",
+   "checktable": "T8JE",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "权益类型"
+  },
+  {
+   "name": "XEGDR",
+   "key": false,
+   "rollname": "XEGDR",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：欧盟三方协议"
+  },
+  {
+   "name": "LNRAN",
+   "key": false,
+   "rollname": "LNRAN",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "会计年资产行项目的序号"
+  },
+  {
+   "name": "HRKFT",
+   "key": false,
+   "rollname": "HRKFT",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "作为成本要素子组的原始组"
+  },
+  {
+   "name": "DMBE2",
+   "key": false,
+   "rollname": "DMBE2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第二本币或常规货币计的金额"
+  },
+  {
+   "name": "DMBE3",
+   "key": false,
+   "rollname": "DMBE3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第三本币或第一自由定义货币计的金额"
+  },
+  {
+   "name": "DMB21",
+   "key": false,
+   "rollname": "DMB2X",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以对税明细化的第二本币计的金额"
+  },
+  {
+   "name": "DMB22",
+   "key": false,
+   "rollname": "DMB2X",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以对税明细化的第二本币计的金额"
+  },
+  {
+   "name": "DMB23",
+   "key": false,
+   "rollname": "DMB2X",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以对税明细化的第二本币计的金额"
+  },
+  {
+   "name": "DMB31",
+   "key": false,
+   "rollname": "DMB3X",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以对税明细化的第三本币计的金额"
+  },
+  {
+   "name": "DMB32",
+   "key": false,
+   "rollname": "DMB3X",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以对税明细化的第三本币计的金额"
+  },
+  {
+   "name": "DMB33",
+   "key": false,
+   "rollname": "DMB3X",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以对税明细化的第三本币计的金额"
+  },
+  {
+   "name": "MWST2",
+   "key": false,
+   "rollname": "MWST2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第二本币计的税额"
+  },
+  {
+   "name": "MWST3",
+   "key": false,
+   "rollname": "MWST3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第三本币计的税额"
+  },
+  {
+   "name": "NAVH2",
+   "key": false,
+   "rollname": "NAVH2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第二本币计的不能减免的进项税"
+  },
+  {
+   "name": "NAVH3",
+   "key": false,
+   "rollname": "NAVH3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第三本币计的不能减免的进项税"
+  },
+  {
+   "name": "SKNT2",
+   "key": false,
+   "rollname": "SKNT2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第二本币计的现金折扣金额"
+  },
+  {
+   "name": "SKNT3",
+   "key": false,
+   "rollname": "SKNT3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以第三本币计的现金折扣金额"
+  },
+  {
+   "name": "BDIF3",
+   "key": false,
+   "rollname": "BDIF3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "第三本币的评估差额"
+  },
+  {
+   "name": "RDIF3",
+   "key": false,
+   "rollname": "RDIF3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "第三本币的已实现汇率差额"
+  },
+  {
+   "name": "HWMET",
+   "key": false,
+   "rollname": "HWMET",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "确定本币金额的方法"
+  },
+  {
+   "name": "GLUPM",
+   "key": false,
+   "rollname": "GLUPM",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "for FM - FI-CA的更新方法综合"
+  },
+  {
+   "name": "XRAGL",
+   "key": false,
+   "rollname": "XRAGL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识: 清帐已冲销"
+  },
+  {
+   "name": "UZAWE",
+   "key": false,
+   "rollname": "UZAWE",
+   "checktable": "T042F",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "付款方式补充"
+  },
+  {
+   "name": "LOKKT",
+   "key": false,
+   "rollname": "ALTKT_SKB1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "公司代码中备选科目号码"
+  },
+  {
+   "name": "FISTL",
+   "key": false,
+   "rollname": "FISTL",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "基金中心"
+  },
+  {
+   "name": "GEBER",
+   "key": false,
+   "rollname": "BP_GEBER",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "基金"
+  },
+  {
+   "name": "STBUK",
+   "key": false,
+   "rollname": "STBUK",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "税务公司代码"
+  },
+  {
+   "name": "TXBH2",
+   "key": false,
+   "rollname": "TXBH2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "用第二种本币计算的原始税收基础值"
+  },
+  {
+   "name": "TXBH3",
+   "key": false,
+   "rollname": "TXBH3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "用第三种本币计算的原始税收基础值"
+  },
+  {
+   "name": "PPRCT",
+   "key": false,
+   "rollname": "PPRCTR",
+   "checktable": "CEPC",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "合作伙伴利润中心"
+  },
+  {
+   "name": "XREF1",
+   "key": false,
+   "rollname": "XREF1",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "业务伙伴参考码"
+  },
+  {
+   "name": "XREF2",
+   "key": false,
+   "rollname": "XREF2",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "业务伙伴参考码"
+  },
+  {
+   "name": "KBLNR",
+   "key": false,
+   "rollname": "KBLNR_FI",
+   "checktable": "KBLK",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "资金储备的凭证号"
+  },
+  {
+   "name": "KBLPOS",
+   "key": false,
+   "rollname": "KBLPOS",
+   "checktable": "KBLP",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "资金储备：凭证项"
+  },
+  {
+   "name": "STTAX",
+   "key": false,
+   "rollname": "STTAX",
+   "type": "CURR",
+   "length": 13,
+   "decimals": 2,
+   "text": "税务金额如用凭证货币表示的统计信息"
+  },
+  {
+   "name": "FKBER",
+   "key": false,
+   "rollname": "FKBER_SHORT",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "功能范围"
+  },
+  {
+   "name": "OBZEI",
+   "key": false,
+   "rollname": "OBZEI",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "原始凭证中的行项目编号"
+  },
+  {
+   "name": "XNEGP",
+   "key": false,
+   "rollname": "XNEGP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：负过账"
+  },
+  {
+   "name": "RFZEI",
+   "key": false,
+   "rollname": "RFZEI_CC",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "支付卡项目"
+  },
+  {
+   "name": "CCBTC",
+   "key": false,
+   "rollname": "CCBTC",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "支付卡：结算运行"
+  },
+  {
+   "name": "KKBER",
+   "key": false,
+   "rollname": "KKBER",
+   "checktable": "T014",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "信用控制范围"
+  },
+  {
+   "name": "EMPFB",
+   "key": false,
+   "rollname": "EMPFB",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "收款人/支付人"
+  },
+  {
+   "name": "XREF3",
+   "key": false,
+   "rollname": "XREF3",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "行项目的参考码"
+  },
+  {
+   "name": "DTWS1",
+   "key": false,
+   "rollname": "DTAT16",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "指令码 1"
+  },
+  {
+   "name": "DTWS2",
+   "key": false,
+   "rollname": "DTAT17",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "指令码 2"
+  },
+  {
+   "name": "DTWS3",
+   "key": false,
+   "rollname": "DTAT18",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "指令码 3"
+  },
+  {
+   "name": "DTWS4",
+   "key": false,
+   "rollname": "DTAT19",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "指令码 4"
+  },
+  {
+   "name": "GRICD",
+   "key": false,
+   "rollname": "J_1AGICD_D",
+   "checktable": "J_1AGICD",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "总进项税的作业代码"
+  },
+  {
+   "name": "GRIRG",
+   "key": false,
+   "rollname": "REGIO",
+   "checktable": "T005S",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "地区（省/自治区/直辖市、市、县）"
+  },
+  {
+   "name": "GITYP",
+   "key": false,
+   "rollname": "J_1ADTYP_D",
+   "checktable": "J_1ADTYP",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "雇佣税的分配类型"
+  },
+  {
+   "name": "XPYPR",
+   "key": false,
+   "rollname": "XPYPR",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：已冻结来自付款程序的项目"
+  },
+  {
+   "name": "KIDNO",
+   "key": false,
+   "rollname": "KIDNO",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "付款参考"
+  },
+  {
+   "name": "ABSBT",
+   "key": false,
+   "rollname": "ABSBT",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "信用管理：海琴金额"
+  },
+  {
+   "name": "IDXSP",
+   "key": false,
+   "rollname": "J_1AINDXSP",
+   "checktable": "J_1AINFT20",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "通胀指数"
+  },
+  {
+   "name": "LINFV",
+   "key": false,
+   "rollname": "J_1ALINFVL",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "上次调整日期"
+  },
+  {
+   "name": "KONTT",
+   "key": false,
+   "rollname": "KONTT_FI",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "工业方案的帐户分配类别"
+  },
+  {
+   "name": "KONTL",
+   "key": false,
+   "rollname": "KONTL_FI",
+   "type": "CHAR",
+   "length": 50,
+   "decimals": 0,
+   "text": "指定工业科目分配的科目分配字符串"
+  },
+  {
+   "name": "UEBGDAT",
+   "key": false,
+   "rollname": "UEBGDATUM",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "法定催款程序的项目传输日期"
+  },
+  {
+   "name": "TXDAT",
+   "key": false,
+   "rollname": "TXDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "确定税率的日期"
+  },
+  {
+   "name": "AGZEI",
+   "key": false,
+   "rollname": "AGZEI",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 0,
+   "text": "清算项目"
+  },
+  {
+   "name": "PYCUR",
+   "key": false,
+   "rollname": "PYCUR",
+   "checktable": "TCURC",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "自动支付的货币"
+  },
+  {
+   "name": "PYAMT",
+   "key": false,
+   "rollname": "PYAMT",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "以支付货币计的金额"
+  },
+  {
+   "name": "BUPLA",
+   "key": false,
+   "rollname": "BUPLA",
+   "checktable": "PBUSINESSPLACE",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "业务地点"
+  },
+  {
+   "name": "SECCO",
+   "key": false,
+   "rollname": "SECCO",
+   "checktable": "SECCODE",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "部分代码"
+  },
+  {
+   "name": "LSTAR",
+   "key": false,
+   "rollname": "LSTAR",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "活动类型"
+  },
+  {
+   "name": "CESSION_KZ",
+   "key": false,
+   "rollname": "CESSION_KZ",
+   "checktable": "TCESSION",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "科目应收抵押标识符"
+  },
+  {
+   "name": "PRZNR",
+   "key": false,
+   "rollname": "CO_PRZNR",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "业务处理"
+  },
+  {
+   "name": "PPDIFF",
+   "key": false,
+   "rollname": "PPDIFF",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "已实现汇率收益/损失第一本币 (部分支付)"
+  },
+  {
+   "name": "PPDIF2",
+   "key": false,
+   "rollname": "PPDIF2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "已实现的第二本币汇率损益（部分付款）"
+  },
+  {
+   "name": "PPDIF3",
+   "key": false,
+   "rollname": "PPDIF3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "已实现的第三本币汇率损益（部分付款）"
+  },
+  {
+   "name": "PENLC1",
+   "key": false,
+   "rollname": "PENALTY1",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "罚金（第一本币）"
+  },
+  {
+   "name": "PENLC2",
+   "key": false,
+   "rollname": "PENALTY2",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "罚金（第二本币）"
+  },
+  {
+   "name": "PENLC3",
+   "key": false,
+   "rollname": "PENALTY3",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "罚金（第三本币）"
+  },
+  {
+   "name": "PENFC",
+   "key": false,
+   "rollname": "PENALTY",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "罚金（凭证货币）"
+  },
+  {
+   "name": "PENDAYS",
+   "key": false,
+   "rollname": "PDAYS",
+   "type": "INT4",
+   "length": 10,
+   "decimals": 0,
+   "text": "罚金计算天数"
+  },
+  {
+   "name": "PENRC",
+   "key": false,
+   "rollname": "PENRC",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "延迟付款的原因"
+  },
+  {
+   "name": "GRANT_NBR",
+   "key": false,
+   "rollname": "GM_GRANT_NBR",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "同意"
+  },
+  {
+   "name": "SCTAX",
+   "key": false,
+   "rollname": "SCTAX",
+   "type": "CURR",
+   "length": 13,
+   "decimals": 2,
+   "text": "税收头寸 FI-CA 的本国货币"
+  },
+  {
+   "name": "FKBER_LONG",
+   "key": false,
+   "rollname": "FKBER",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "功能范围"
+  },
+  {
+   "name": "GMVKZ",
+   "key": false,
+   "rollname": "FM_GMVKZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "项目正在执行中"
+  },
+  {
+   "name": "SRTYPE",
+   "key": false,
+   "rollname": "FM_SRTYPE",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "附加的可接受类型"
+  },
+  {
+   "name": "INTRENO",
+   "key": false,
+   "rollname": "VVINTRENO",
+   "type": "CHAR",
+   "length": 13,
+   "decimals": 0,
+   "text": "内部不动产主数据代码"
+  },
+  {
+   "name": "MEASURE",
+   "key": false,
+   "rollname": "FM_MEASURE",
+   "type": "CHAR",
+   "length": 24,
+   "decimals": 0,
+   "text": "基金计划"
+  },
+  {
+   "name": "AUGGJ",
+   "key": false,
+   "rollname": "AUGGJ",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "清算凭证的会计年度"
+  },
+  {
+   "name": "PPA_EX_IND",
+   "key": false,
+   "rollname": "EXCLUDE_FLG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "立即付款法案排除标识"
+  },
+  {
+   "name": "DOCLN",
+   "key": false,
+   "rollname": "DOCLN6",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "分类账 6 字符过账项目"
+  },
+  {
+   "name": "SEGMENT",
+   "key": false,
+   "rollname": "FB_SEGMENT",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "部分报表分段"
+  },
+  {
+   "name": "PSEGMENT",
+   "key": false,
+   "rollname": "FB_PSEGMENT",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "部分报表的伙伴分段"
+  },
+  {
+   "name": "PFKBER",
+   "key": false,
+   "rollname": "SFKBER",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "伙伴功能范围"
+  },
+  {
+   "name": "HKTID",
+   "key": false,
+   "rollname": "HKTID",
+   "checktable": "T012K",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "帐户细目的代码"
+  },
+  {
+   "name": "KSTAR",
+   "key": false,
+   "rollname": "KSTAR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "成本要素"
+  },
+  {
+   "name": "XLGCLR",
+   "key": false,
+   "rollname": "XLGCLR",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "分类帐组特定的清帐"
+  },
+  {
+   "name": "TAXPS",
+   "key": false,
+   "rollname": "TAX_POSNR",
+   "type": "NUMC",
+   "length": 6,
+   "decimals": 0,
+   "text": "税务凭证项目数"
+  },
+  {
+   "name": "PAYS_PROV",
+   "key": false,
+   "rollname": "COM_WEC_PAYMENT_SRV_PROVIDER",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "支付服务提供商"
+  },
+  {
+   "name": "PAYS_TRAN",
+   "key": false,
+   "rollname": "FPS_TRANSACTION",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "付款服务商的付款编号"
+  },
+  {
+   "name": "MNDID",
+   "key": false,
+   "rollname": "SEPA_MNDID",
+   "type": "CHAR",
+   "length": 35,
+   "decimals": 0,
+   "text": "每个收款方的托管唯一参考"
+  },
+  {
+   "name": "XFRGE_BSEG",
+   "key": false,
+   "rollname": "XFRGE_BSEG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "付款已批准"
+  },
+  {
+   "name": "AWTYP",
+   "key": false,
+   "rollname": "AWTYP",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "参考过程"
+  },
+  {
+   "name": "AWKEY",
+   "key": false,
+   "rollname": "AWKEY",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "对象键值"
+  },
+  {
+   "name": "AWSYS",
+   "key": false,
+   "rollname": "AWSYS",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "源凭证的逻辑系统"
+  },
+  {
+   "name": "POSNR",
+   "key": false,
+   "rollname": "POSNR_ACC",
+   "type": "NUMC",
+   "length": 10,
+   "decimals": 0,
+   "text": "会计凭证行项目编号"
+  },
+  {
+   "name": "BUZEI_SENDER",
+   "key": false,
+   "rollname": "BUZEI_SENDER",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "发送方系统中会计凭证中的项目编号"
+  },
+  {
+   "name": "H_MONAT",
+   "key": false,
+   "rollname": "MONAT",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "会计期间"
+  },
+  {
+   "name": "H_BSTAT",
+   "key": false,
+   "rollname": "BSTAT_D",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "凭证状态"
+  },
+  {
+   "name": "H_BUDAT",
+   "key": false,
+   "rollname": "BUDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "凭证中的过账日期"
+  },
+  {
+   "name": "H_BLDAT",
+   "key": false,
+   "rollname": "BLDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "凭证中的凭证日期"
+  },
+  {
+   "name": "H_WAERS",
+   "key": false,
+   "rollname": "WAERS",
+   "checktable": "TCURC",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "货币码"
+  },
+  {
+   "name": "H_BLART",
+   "key": false,
+   "rollname": "BLART",
+   "checktable": "T003",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "凭证类型"
+  },
+  {
+   "name": "H_HWAER",
+   "key": false,
+   "rollname": "HWAER",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "本币"
+  },
+  {
+   "name": "H_HWAE2",
+   "key": false,
+   "rollname": "HWAE2",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "第二种本币的货币代码"
+  },
+  {
+   "name": "H_HWAE3",
+   "key": false,
+   "rollname": "HWAE3",
+   "type": "CUKY",
+   "length": 5,
+   "decimals": 0,
+   "text": "第三种本币的货币代码"
+  },
+  {
+   "name": "SK1DT",
+   "key": false,
+   "rollname": "SK1DT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "现金折扣 1 到期日"
+  },
+  {
+   "name": "SK2DT",
+   "key": false,
+   "rollname": "SK2DT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "现金折扣 2 到期日"
+  },
+  {
+   "name": "PRCTR_DRVTN_SOURCE_TYPE",
+   "key": false,
+   "rollname": "FINOC_PRCTR_DRVTN_SOURCE_TYPE",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "利润中心派生源类型"
+  },
+  {
+   "name": "_DATAAGING",
+   "key": false,
+   "rollname": "DATA_TEMPERATURE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "Data Filter Value for Data Aging"
+  },
+  {
+   "name": "FQFTYPE",
+   "key": false,
+   "rollname": "FQM_FLOW_TYPE",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "现金流类型"
+  },
+  {
+   "name": "LQITEM",
+   "key": false,
+   "rollname": "FLQPOS",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "流动性项目"
+  },
+  {
+   "name": "GKONT",
+   "key": false,
+   "rollname": "GKONT",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "抵销科目编号"
+  },
+  {
+   "name": "GKART",
+   "key": false,
+   "rollname": "GKOAR",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "抵销科目类型"
+  },
+  {
+   "name": "GHKON",
+   "key": false,
+   "rollname": "GHKONT",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "总账会计中抵销科目的总账科目"
+  },
+  {
+   "name": "SQUAN",
+   "key": false,
+   "rollname": "SIGN_QUANTITY",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "数量 +/- 符号"
+  },
+  {
+   "name": "ANLN2_PN",
+   "key": false,
+   "rollname": "ANLN2",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "资产子编号"
+  },
+  {
+   "name": "BWASL_PN",
+   "key": false,
+   "rollname": "BWASL",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "资产业务类型"
+  },
+  {
+   "name": "BZDAT_PN",
+   "key": false,
+   "rollname": "BZDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "资产起息日"
+  },
+  {
+   "name": "XVABG_PN",
+   "key": false,
+   "rollname": "XVABG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标志: 记帐全部报废"
+  },
+  {
+   "name": "ANBTR_PN",
+   "key": false,
+   "rollname": "ANBTR",
+   "type": "CURR",
+   "length": 23,
+   "decimals": 2,
+   "text": "已过账的金额"
+  },
+  {
+   "name": "PROZS_PN",
+   "key": false,
+   "rollname": "PROZS",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 2,
+   "text": "资产报废：百分比"
+  },
+  {
+   "name": "ACDOC_EEW_DUMMY",
+   "key": false,
+   "rollname": "CFD_DUMMY",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "自定义字段：用于扩展子包含文件中的虚拟项"
+  },
+  {
+   "name": "ACROBJTYPE",
+   "key": false,
+   "rollname": "ACR_OBJ_TYPE",
+   "checktable": "TACR_OBJ_TYPE",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "应计对象类型"
+  },
+  {
+   "name": "ACRLOGSYS",
+   "key": false,
+   "rollname": "ACR_LOGSYS",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "应计对象逻辑系统"
+  },
+  {
+   "name": "ACROBJ_ID",
+   "key": false,
+   "rollname": "ACR_OBJ_ID",
+   "type": "CHAR",
+   "length": 32,
+   "decimals": 0,
+   "text": "应计对象标识符"
+  },
+  {
+   "name": "ACRSOBJ_ID",
+   "key": false,
+   "rollname": "ACR_SUBOBJ_ID",
+   "type": "CHAR",
+   "length": 32,
+   "decimals": 0,
+   "text": "应计子对象标识符"
+  },
+  {
+   "name": "ACRITMTYPE",
+   "key": false,
+   "rollname": "ACR_ITEM_TYPE",
+   "type": "CHAR",
+   "length": 11,
+   "decimals": 0,
+   "text": "应计子对象项目类型"
+  },
+  {
+   "name": "ACRVALDAT",
+   "key": false,
+   "rollname": "ACR_VALUE_DATE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "应计起息日"
+  },
+  {
+   "name": "VALOBJTYPE",
+   "key": false,
+   "rollname": "VAL_OBJ_TYPE",
+   "checktable": "FINSC_VAL_TYPE",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "财务评估对象的类型"
+  },
+  {
+   "name": "VALOBJ_ID",
+   "key": false,
+   "rollname": "VAL_OBJ_ID",
+   "type": "CHAR",
+   "length": 32,
+   "decimals": 0,
+   "text": "财务评估对象的标识符"
+  },
+  {
+   "name": "VALSOBJ_ID",
+   "key": false,
+   "rollname": "VAL_SUBOBJ_ID",
+   "type": "CHAR",
+   "length": 32,
+   "decimals": 0,
+   "text": "财务评估子对象的标识符"
+  },
+  {
+   "name": "NETDT",
+   "key": false,
+   "rollname": "NETDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "净收付的到期日"
+  },
+  {
+   "name": "RISK_CLASS",
+   "key": false,
+   "rollname": "UKM_RISK_CLASS",
+   "checktable": "UKM_RISK_CL",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "风险类"
+  },
+  {
+   "name": "SDM_VERSION",
+   "key": false,
+   "rollname": "FINS_SDM_VERSION_BSEG",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "SDM：BSEG 的版本字段"
+  },
+  {
+   "name": "GLO_REF1",
+   "key": false,
+   "rollname": "FAC_GLO_REF1",
+   "type": "CHAR",
+   "length": 50,
+   "decimals": 0,
+   "text": "行项目的国家/地区特定的参考 1"
+  },
+  {
+   "name": "RE_BUKRS",
+   "key": false,
+   "rollname": "FAGL_RE_BUKRS",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "现金分类帐：费用/收入的公司代码"
+  },
+  {
+   "name": "RE_ACCOUNT",
+   "key": false,
+   "rollname": "FAGL_RE_ACCOUNT",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "现金分类帐：支出或收入帐户"
+  },
+  {
+   "name": "PGEBER",
+   "key": false,
+   "rollname": "FM_PFUND",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "合作伙伴基金"
+  },
+  {
+   "name": "PGRANT_NBR",
+   "key": false,
+   "rollname": "GM_GRANT_PARTNER",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "合作伙伴准予"
+  },
+  {
+   "name": "BUDGET_PD",
+   "key": false,
+   "rollname": "FM_BUDGET_PERIOD",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "预算期间"
+  },
+  {
+   "name": "PBUDGET_PD",
+   "key": false,
+   "rollname": "FM_PBUDGET_PERIOD",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "FM：合作伙伴预算期间"
+  },
+  {
+   "name": "J_1TPBUPL",
+   "key": false,
+   "rollname": "BCODE",
+   "type": "CHAR",
+   "length": 5,
+   "decimals": 0,
+   "text": "分行代码"
+  },
+  {
+   "name": "PEROP_BEG",
+   "key": false,
+   "rollname": "FM_PEROP_FI_LOW",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "执行开票期间的开始日期"
+  },
+  {
+   "name": "PEROP_END",
+   "key": false,
+   "rollname": "FM_PEROP_FI_HIGH",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "执行开票期间的结束日期"
+  },
+  {
+   "name": "FASTPAY",
+   "key": false,
+   "rollname": "FMFG_FASTPAY_FLG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "PPA 快速支付标识"
+  },
+  {
+   "name": "IGNR_IVREF",
+   "key": false,
+   "rollname": "FMFG_IGNORE_INV_REF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "FMFG: Ignore the invoice reference during FI doc splitting"
+  },
+  {
+   "name": "FMFGUS_KEY",
+   "key": false,
+   "rollname": "FMFG_US_KEY",
+   "type": "CHAR",
+   "length": 22,
+   "decimals": 0,
+   "text": "美国联邦政府字段"
+  },
+  {
+   "name": "FMXDOCNR",
+   "key": false,
+   "rollname": "FM_XDOCNR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "资金管理参考凭证编号"
+  },
+  {
+   "name": "FMXYEAR",
+   "key": false,
+   "rollname": "FM_XYEAR",
+   "type": "NUMC",
+   "length": 4,
+   "decimals": 0,
+   "text": "资金管理参考年度"
+  },
+  {
+   "name": "FMXDOCLN",
+   "key": false,
+   "rollname": "FM_XDOCLN",
+   "type": "NUMC",
+   "length": 6,
+   "decimals": 0,
+   "text": "资金管理参考行项目"
+  },
+  {
+   "name": "FMXZEKKN",
+   "key": false,
+   "rollname": "FM_XZEKKN",
+   "type": "NUMC",
+   "length": 5,
+   "decimals": 0,
+   "text": "资金管理参考顺序科目分配"
+  },
+  {
+   "name": "PRODPER",
+   "key": false,
+   "rollname": "JV_PRODPER",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "生产月 (到找到阶段与年)"
+  },
+  {
+   "name": "GST_PART",
+   "key": false,
+   "rollname": "J_1IG_PARTNER",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "GST Partner"
+  },
+  {
+   "name": "PLC_SUP",
+   "key": false,
+   "rollname": "J_1IG_REGION",
+   "checktable": "T005S",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "Place of Supply"
+  },
+  {
+   "name": "HSN_SAC",
+   "key": false,
+   "rollname": "J_1IG_HSN_SAC",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "HSN or SAC Code"
+  },
+  {
+   "name": "RECRF",
+   "key": false,
+   "rollname": "J_1IRECRF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "Service tax recredit flag"
+  },
+  {
+   "name": "BDGT_ACCOUNT",
+   "key": false,
+   "rollname": "PSM_BDGT_ACCOUNT",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "预算科目"
+  },
+  {
+   "name": "BDGT_ACCOUNT_COCODE",
+   "key": false,
+   "rollname": "PSM_BDGT_ACCOUNT_COCODE",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "预算科目公司代码"
+  },
+  {
+   "name": "INWARD_NO",
+   "key": false,
+   "rollname": "SAFM_AP_INWARD_NO",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "Incoming Document Number"
+  },
+  {
+   "name": "INWARD_DT",
+   "key": false,
+   "rollname": "SAFM_AP_INWARD_DT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "Incoming Document Date"
+  },
+  {
+   "name": "GROUND_NO",
+   "key": false,
+   "rollname": "SAFM_AP_PYBSNO",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "Payment Basis Document Number"
+  },
+  {
+   "name": "GROUND_DT",
+   "key": false,
+   "rollname": "SAFM_AP_PYBSDAT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "Payment Basis Document Date"
+  },
+  {
+   "name": "GROUND_TYP",
+   "key": false,
+   "rollname": "SAFM_AP_PYBSTYP",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "Type of Payment Basis Document"
+  },
+  {
+   "name": "PYMTKEY",
+   "key": false,
+   "rollname": "SAFM_AP_PYMNTKEY",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "Payment or Proposal Key"
+  }
+ ]
+}

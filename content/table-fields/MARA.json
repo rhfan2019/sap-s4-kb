@@ -1,0 +1,2803 @@
+{
+ "table": "MARA",
+ "release": "S/4HANA 2020 (S4CORE 105)",
+ "date": "2026-12-03",
+ "source": "DD03L/DD04T",
+ "fields": [
+  {
+   "name": "MANDT",
+   "key": true,
+   "rollname": "MANDT",
+   "checktable": "T000",
+   "type": "CLNT",
+   "length": 3,
+   "decimals": 0,
+   "text": "集团"
+  },
+  {
+   "name": "MATNR",
+   "key": true,
+   "rollname": "MATNR",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "物料编号"
+  },
+  {
+   "name": "ERSDA",
+   "key": false,
+   "rollname": "ERSDA",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "创建日期"
+  },
+  {
+   "name": "CREATED_AT_TIME",
+   "key": false,
+   "rollname": "CREATED_AT_TIME",
+   "type": "TIMS",
+   "length": 6,
+   "decimals": 0,
+   "text": "创建时间"
+  },
+  {
+   "name": "ERNAM",
+   "key": false,
+   "rollname": "ERNAM",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "创建对象的人员名称"
+  },
+  {
+   "name": "LAEDA",
+   "key": false,
+   "rollname": "LAEDA",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "上次更改的日期"
+  },
+  {
+   "name": "AENAM",
+   "key": false,
+   "rollname": "AENAM",
+   "type": "CHAR",
+   "length": 12,
+   "decimals": 0,
+   "text": "更改对象用户的名称"
+  },
+  {
+   "name": "VPSTA",
+   "key": false,
+   "rollname": "VPSTA",
+   "type": "CHAR",
+   "length": 15,
+   "decimals": 0,
+   "text": "维护全部物料状态"
+  },
+  {
+   "name": "PSTAT",
+   "key": false,
+   "rollname": "PSTAT_D",
+   "type": "CHAR",
+   "length": 15,
+   "decimals": 0,
+   "text": "维护状态"
+  },
+  {
+   "name": "LVORM",
+   "key": false,
+   "rollname": "LVOMA",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "在客户级标记要删除的物料"
+  },
+  {
+   "name": "MTART",
+   "key": false,
+   "rollname": "MTART",
+   "checktable": "T134",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "物料类型"
+  },
+  {
+   "name": "MBRSH",
+   "key": false,
+   "rollname": "MBRSH",
+   "checktable": "T137",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "行业领域"
+  },
+  {
+   "name": "MATKL",
+   "key": false,
+   "rollname": "MATKL",
+   "checktable": "T023",
+   "type": "CHAR",
+   "length": 9,
+   "decimals": 0,
+   "text": "物料组"
+  },
+  {
+   "name": "BISMT",
+   "key": false,
+   "rollname": "BISMT",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "旧物料号"
+  },
+  {
+   "name": "MEINS",
+   "key": false,
+   "rollname": "MEINS",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "基本计量单位"
+  },
+  {
+   "name": "BSTME",
+   "key": false,
+   "rollname": "BSTME",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "采购订单计量单位"
+  },
+  {
+   "name": "ZEINR",
+   "key": false,
+   "rollname": "DZEINR",
+   "type": "CHAR",
+   "length": 22,
+   "decimals": 0,
+   "text": "文档号码(无文档管理系统)"
+  },
+  {
+   "name": "ZEIAR",
+   "key": false,
+   "rollname": "DZEIAR",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "凭证类型(无凭证管理系统)"
+  },
+  {
+   "name": "ZEIVR",
+   "key": false,
+   "rollname": "DZEIVR",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "文档版本（无文档管理系统）"
+  },
+  {
+   "name": "ZEIFO",
+   "key": false,
+   "rollname": "DZEIFO",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "文件的页面大小（不包括文件管理系统）"
+  },
+  {
+   "name": "AESZN",
+   "key": false,
+   "rollname": "AESZN",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "文档变更号(无文档管理系统)"
+  },
+  {
+   "name": "BLATT",
+   "key": false,
+   "rollname": "BLATT",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "凭证的页号(不带凭证管理系统)"
+  },
+  {
+   "name": "BLANZ",
+   "key": false,
+   "rollname": "BLANZ",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "页数(没有凭证管理系统)"
+  },
+  {
+   "name": "FERTH",
+   "key": false,
+   "rollname": "FERTH",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "生产/检验备忘录"
+  },
+  {
+   "name": "FORMT",
+   "key": false,
+   "rollname": "FORMT",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "生产备忘录的页格式"
+  },
+  {
+   "name": "GROES",
+   "key": false,
+   "rollname": "GROES",
+   "type": "CHAR",
+   "length": 32,
+   "decimals": 0,
+   "text": "大小/量纲"
+  },
+  {
+   "name": "WRKST",
+   "key": false,
+   "rollname": "WRKST",
+   "checktable": "TWSPR",
+   "type": "CHAR",
+   "length": 48,
+   "decimals": 0,
+   "text": "基本物料"
+  },
+  {
+   "name": "NORMT",
+   "key": false,
+   "rollname": "NORMT",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "工业标准描述 (例如 ANSI 或 ISO)"
+  },
+  {
+   "name": "LABOR",
+   "key": false,
+   "rollname": "LABOR",
+   "checktable": "T024L",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "实验室/设计室"
+  },
+  {
+   "name": "EKWSL",
+   "key": false,
+   "rollname": "EKWSL",
+   "checktable": "T405",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "采购价值代码"
+  },
+  {
+   "name": "BRGEW",
+   "key": false,
+   "rollname": "BRGEW",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "毛重"
+  },
+  {
+   "name": "NTGEW",
+   "key": false,
+   "rollname": "NTGEW",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "净重"
+  },
+  {
+   "name": "GEWEI",
+   "key": false,
+   "rollname": "GEWEI",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "重量单位"
+  },
+  {
+   "name": "VOLUM",
+   "key": false,
+   "rollname": "VOLUM",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "业务量"
+  },
+  {
+   "name": "VOLEH",
+   "key": false,
+   "rollname": "VOLEH",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "体积单位"
+  },
+  {
+   "name": "BEHVO",
+   "key": false,
+   "rollname": "BEHVO",
+   "checktable": "T144",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "容器需求"
+  },
+  {
+   "name": "RAUBE",
+   "key": false,
+   "rollname": "RAUBE",
+   "checktable": "T142",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "存储条件"
+  },
+  {
+   "name": "TEMPB",
+   "key": false,
+   "rollname": "TEMPB",
+   "checktable": "T143",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "温度条件标识"
+  },
+  {
+   "name": "DISST",
+   "key": false,
+   "rollname": "DISST",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "低层代码"
+  },
+  {
+   "name": "TRAGR",
+   "key": false,
+   "rollname": "TRAGR",
+   "checktable": "TTGR",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "运输组"
+  },
+  {
+   "name": "STOFF",
+   "key": false,
+   "rollname": "STOFF",
+   "checktable": "MGEF",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "危险物料号"
+  },
+  {
+   "name": "SPART",
+   "key": false,
+   "rollname": "SPART",
+   "checktable": "TSPA",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "产品组"
+  },
+  {
+   "name": "KUNNR",
+   "key": false,
+   "rollname": "WETTB",
+   "checktable": "V_KNA1WETT",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "竞争者"
+  },
+  {
+   "name": "EANNR",
+   "key": false,
+   "rollname": "EANNR",
+   "type": "CHAR",
+   "length": 13,
+   "decimals": 0,
+   "text": "欧洲物品号 (EAN) - 已过时的 !!!!!"
+  },
+  {
+   "name": "WESCH",
+   "key": false,
+   "rollname": "WESCH",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "数量: 待打印的 GR/GI 单数量"
+  },
+  {
+   "name": "BWVOR",
+   "key": false,
+   "rollname": "BWVOR",
+   "checktable": "T6WP1",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购规则"
+  },
+  {
+   "name": "BWSCL",
+   "key": false,
+   "rollname": "BWSCL",
+   "checktable": "TMBW1",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "货源"
+  },
+  {
+   "name": "SAISO",
+   "key": false,
+   "rollname": "SAISO",
+   "checktable": "T6WSP",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "季节类别"
+  },
+  {
+   "name": "ETIAR",
+   "key": false,
+   "rollname": "ETIAR",
+   "checktable": "T6WP3",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "标签类型"
+  },
+  {
+   "name": "ETIFO",
+   "key": false,
+   "rollname": "ETIFO",
+   "checktable": "T6WP4",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "标签格式"
+  },
+  {
+   "name": "ENTAR",
+   "key": false,
+   "rollname": "DUMMYENTAR",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "已取消激活"
+  },
+  {
+   "name": "EAN11",
+   "key": false,
+   "rollname": "EAN11",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "国际文件号(EAN/UPC)"
+  },
+  {
+   "name": "NUMTP",
+   "key": false,
+   "rollname": "NUMTP",
+   "checktable": "TNTP",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "国际商品编码的类别 (EAN)"
+  },
+  {
+   "name": "LAENG",
+   "key": false,
+   "rollname": "LAENG",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "长度"
+  },
+  {
+   "name": "BREIT",
+   "key": false,
+   "rollname": "BREIT",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "宽度"
+  },
+  {
+   "name": "HOEHE",
+   "key": false,
+   "rollname": "HOEHE",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "高度"
+  },
+  {
+   "name": "MEABM",
+   "key": false,
+   "rollname": "MEABM",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "长度/宽度/高度的尺寸单位"
+  },
+  {
+   "name": "PRDHA",
+   "key": false,
+   "rollname": "PRODH_D",
+   "checktable": "T179",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "产品层次"
+  },
+  {
+   "name": "AEKLK",
+   "key": false,
+   "rollname": "CK_AEKLK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "库存转移净改变成本核算"
+  },
+  {
+   "name": "CADKZ",
+   "key": false,
+   "rollname": "CADKZ",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "CAD 标识"
+  },
+  {
+   "name": "QMPUR",
+   "key": false,
+   "rollname": "QMPUR",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "采购中的 QM 已激活"
+  },
+  {
+   "name": "ERGEW",
+   "key": false,
+   "rollname": "ERGEW",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "允许的包装重量"
+  },
+  {
+   "name": "ERGEI",
+   "key": false,
+   "rollname": "ERGEI",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "加权的单位(允许打包加权)"
+  },
+  {
+   "name": "ERVOL",
+   "key": false,
+   "rollname": "ERVOL",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "允许的包装体积"
+  },
+  {
+   "name": "ERVOE",
+   "key": false,
+   "rollname": "ERVOE",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "体积单位(允许打包体积)"
+  },
+  {
+   "name": "GEWTO",
+   "key": false,
+   "rollname": "GEWTO",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 1,
+   "text": "处理单位的超重量容差"
+  },
+  {
+   "name": "VOLTO",
+   "key": false,
+   "rollname": "VOLTO",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 1,
+   "text": "处理单位的超量冗差"
+  },
+  {
+   "name": "VABME",
+   "key": false,
+   "rollname": "VABME",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "已激活变量采购订单单位"
+  },
+  {
+   "name": "KZREV",
+   "key": false,
+   "rollname": "KZREV",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识: 修改水平已分配到物料"
+  },
+  {
+   "name": "KZKFG",
+   "key": false,
+   "rollname": "KZKFG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "可配置物料"
+  },
+  {
+   "name": "XCHPF",
+   "key": false,
+   "rollname": "XCHPF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "批次管理需求标识"
+  },
+  {
+   "name": "VHART",
+   "key": false,
+   "rollname": "VHIART",
+   "checktable": "TVTY",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "包装物料类型"
+  },
+  {
+   "name": "FUELG",
+   "key": false,
+   "rollname": "FUELG",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "最大层次 (按体积)"
+  },
+  {
+   "name": "STFAK",
+   "key": false,
+   "rollname": "STFAK",
+   "type": "INT2",
+   "length": 5,
+   "decimals": 0,
+   "text": "堆栈因子"
+  },
+  {
+   "name": "MAGRV",
+   "key": false,
+   "rollname": "MAGRV",
+   "checktable": "TVEGR",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "物料组: 包装物料"
+  },
+  {
+   "name": "BEGRU",
+   "key": false,
+   "rollname": "BEGRU",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "权限组"
+  },
+  {
+   "name": "DATAB",
+   "key": false,
+   "rollname": "DATAB",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "开始生效日期"
+  },
+  {
+   "name": "LIQDT",
+   "key": false,
+   "rollname": "LIQDT",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "删除日期"
+  },
+  {
+   "name": "SAISJ",
+   "key": false,
+   "rollname": "SAISJ",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "季度年"
+  },
+  {
+   "name": "PLGTP",
+   "key": false,
+   "rollname": "PLGTP",
+   "checktable": "TWPT",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "价格幅度类别"
+  },
+  {
+   "name": "MLGUT",
+   "key": false,
+   "rollname": "W_MITLEERG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "空白物料清单"
+  },
+  {
+   "name": "EXTWG",
+   "key": false,
+   "rollname": "EXTWG",
+   "checktable": "TWEW",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "外部物料组"
+  },
+  {
+   "name": "SATNR",
+   "key": false,
+   "rollname": "SATNR",
+   "checktable": "MARA",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "一般可配置物料"
+  },
+  {
+   "name": "ATTYP",
+   "key": false,
+   "rollname": "ATTYP",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "物料类别"
+  },
+  {
+   "name": "KZKUP",
+   "key": false,
+   "rollname": "KZKUPMAT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指示符 : 物料是联产品"
+  },
+  {
+   "name": "KZNFM",
+   "key": false,
+   "rollname": "KZNFM",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标记：物料有一后续物料"
+  },
+  {
+   "name": "PMATA",
+   "key": false,
+   "rollname": "PMATN",
+   "checktable": "MARA",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "定价参考物料"
+  },
+  {
+   "name": "MSTAE",
+   "key": false,
+   "rollname": "MSTAE",
+   "checktable": "T141",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "跨工厂物料状态"
+  },
+  {
+   "name": "MSTAV",
+   "key": false,
+   "rollname": "MSTAV",
+   "checktable": "TVMS",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "跨分销链物料状态"
+  },
+  {
+   "name": "MSTDE",
+   "key": false,
+   "rollname": "MSTDE",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "从跨工厂物料状态有效起的日期"
+  },
+  {
+   "name": "MSTDV",
+   "key": false,
+   "rollname": "MSTDV",
+   "type": "DATS",
+   "length": 8,
+   "decimals": 0,
+   "text": "从跨分销链物料状态有效起的日期"
+  },
+  {
+   "name": "TAKLV",
+   "key": false,
+   "rollname": "TAKLV",
+   "checktable": "TSKM",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "物料从税收分类"
+  },
+  {
+   "name": "RBNRM",
+   "key": false,
+   "rollname": "RBNR",
+   "checktable": "T352B",
+   "type": "CHAR",
+   "length": 9,
+   "decimals": 0,
+   "text": "类别参数文件"
+  },
+  {
+   "name": "MHDRZ",
+   "key": false,
+   "rollname": "MHDRZ",
+   "type": "DEC",
+   "length": 4,
+   "decimals": 0,
+   "text": "最短剩余货架寿命"
+  },
+  {
+   "name": "MHDHB",
+   "key": false,
+   "rollname": "MHDHB",
+   "type": "DEC",
+   "length": 4,
+   "decimals": 0,
+   "text": "总货架寿命"
+  },
+  {
+   "name": "MHDLP",
+   "key": false,
+   "rollname": "MHDLP",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 0,
+   "text": "仓储百分比"
+  },
+  {
+   "name": "INHME",
+   "key": false,
+   "rollname": "INHME",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "含量单位"
+  },
+  {
+   "name": "INHAL",
+   "key": false,
+   "rollname": "INHAL",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "净内容"
+  },
+  {
+   "name": "VPREH",
+   "key": false,
+   "rollname": "VPREH",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 0,
+   "text": "比较价格单位"
+  },
+  {
+   "name": "ETIAG",
+   "key": false,
+   "rollname": "ETIAG",
+   "checktable": "TWEA",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "IS-R 标签：物料组（在 4.0 中不活动）"
+  },
+  {
+   "name": "INHBR",
+   "key": false,
+   "rollname": "INHBR",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "毛内容"
+  },
+  {
+   "name": "CMETH",
+   "key": false,
+   "rollname": "OIB_CMETH",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "数量转换方法"
+  },
+  {
+   "name": "CUOBF",
+   "key": false,
+   "rollname": "CUOBM",
+   "type": "NUMC",
+   "length": 18,
+   "decimals": 0,
+   "text": "内部对象号"
+  },
+  {
+   "name": "KZUMW",
+   "key": false,
+   "rollname": "KZUMW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "环境相关"
+  },
+  {
+   "name": "KOSCH",
+   "key": false,
+   "rollname": "KOSCH",
+   "checktable": "T190S",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "产品分配确定程序"
+  },
+  {
+   "name": "SPROF",
+   "key": false,
+   "rollname": "SPROF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "变式的定价参数文件"
+  },
+  {
+   "name": "NRFHG",
+   "key": false,
+   "rollname": "NRFHG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "针对物料的折扣类型"
+  },
+  {
+   "name": "MFRPN",
+   "key": false,
+   "rollname": "MFRPN",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "制造商零件编号"
+  },
+  {
+   "name": "MFRNR",
+   "key": false,
+   "rollname": "MFRNR",
+   "checktable": "LFA1",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "制造商号码"
+  },
+  {
+   "name": "BMATN",
+   "key": false,
+   "rollname": "MPMAT",
+   "checktable": "MARA",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "公司自己 (内部) 的盘点管理物料编号"
+  },
+  {
+   "name": "MPROF",
+   "key": false,
+   "rollname": "MPROF",
+   "checktable": "TMPPF",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "制造商部件的参数文件"
+  },
+  {
+   "name": "KZWSM",
+   "key": false,
+   "rollname": "KZWSO",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "计量单位使用"
+  },
+  {
+   "name": "SAITY",
+   "key": false,
+   "rollname": "SAITY",
+   "checktable": "T6WSA",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "在季节内展开"
+  },
+  {
+   "name": "PROFL",
+   "key": false,
+   "rollname": "ADGE_PROFL",
+   "checktable": "TDG41",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "危险货物标识参数文件"
+  },
+  {
+   "name": "IHIVI",
+   "key": false,
+   "rollname": "ADGE_IHIVI",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识符:高粘性的"
+  },
+  {
+   "name": "ILOOS",
+   "key": false,
+   "rollname": "ADGE_ILOOS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识符:固体/液体"
+  },
+  {
+   "name": "SERLV",
+   "key": false,
+   "rollname": "SERLV",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "序列号的清晰的级别"
+  },
+  {
+   "name": "KZGVH",
+   "key": false,
+   "rollname": "KZGVH",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "包装物料是密闭包装的"
+  },
+  {
+   "name": "XGCHP",
+   "key": false,
+   "rollname": "XGCHP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "需要已批准的批次记录"
+  },
+  {
+   "name": "KZEFF",
+   "key": false,
+   "rollname": "CC_MTEFF",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "指定有效参数值/覆盖更改编号"
+  },
+  {
+   "name": "COMPL",
+   "key": false,
+   "rollname": "CSCP_COMP_LVL",
+   "checktable": "TCSCP_COMP_LVL",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "物料完成的水平"
+  },
+  {
+   "name": "IPRKZ",
+   "key": false,
+   "rollname": "DATTP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "货架存放期过期日期的期间标识"
+  },
+  {
+   "name": "RDMHD",
+   "key": false,
+   "rollname": "RDMHD",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "货架寿命到期日期计算舍入规则"
+  },
+  {
+   "name": "PRZUS",
+   "key": false,
+   "rollname": "PRZUS",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：印刷在包装上的产品成份"
+  },
+  {
+   "name": "MTPOS_MARA",
+   "key": false,
+   "rollname": "MTPOS_MARA",
+   "checktable": "TPTM",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "常规项目类别组"
+  },
+  {
+   "name": "BFLME",
+   "key": false,
+   "rollname": "BFLME",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "含后勤变量的一般物料"
+  },
+  {
+   "name": "MATFI",
+   "key": false,
+   "rollname": "MATFI",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "物料被锁定"
+  },
+  {
+   "name": "CMREL",
+   "key": false,
+   "rollname": "DE_CM_RELEVANCE_FLAG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "与配置管理相关"
+  },
+  {
+   "name": "BBTYP",
+   "key": false,
+   "rollname": "BBTYP",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "分类清单类型"
+  },
+  {
+   "name": "SLED_BBD",
+   "key": false,
+   "rollname": "SLED_BBD",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "过期日期"
+  },
+  {
+   "name": "GTIN_VARIANT",
+   "key": false,
+   "rollname": "GTIN_VARIANT",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "全球贸易项目编号变式"
+  },
+  {
+   "name": "GENNR",
+   "key": false,
+   "rollname": "WSTR_SATNR_PP",
+   "checktable": "MARA",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "预包装物料中的一般物料的物料编号"
+  },
+  {
+   "name": "RMATP",
+   "key": false,
+   "rollname": "PL_RMATP",
+   "checktable": "MARA",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "以相同方式包装的物料的参考物料"
+  },
+  {
+   "name": "GDS_RELEVANT",
+   "key": false,
+   "rollname": "GDS_RELEVANT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：全局数据同步相关"
+  },
+  {
+   "name": "WEORA",
+   "key": false,
+   "rollname": "WEORA",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "原始接受"
+  },
+  {
+   "name": "HUTYP_DFLT",
+   "key": false,
+   "rollname": "CIFHUTYPDF",
+   "checktable": "THUTYP",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "标准处理单元类型"
+  },
+  {
+   "name": "PILFERABLE",
+   "key": false,
+   "rollname": "CIFPILFRBL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "可偷窃的"
+  },
+  {
+   "name": "WHSTC",
+   "key": false,
+   "rollname": "CIFWHSTC",
+   "checktable": "TWHSTC",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "仓库存储条件"
+  },
+  {
+   "name": "WHMATGR",
+   "key": false,
+   "rollname": "CIFWHMATGR",
+   "checktable": "TWHMATGR",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "仓库物料组"
+  },
+  {
+   "name": "HNDLCODE",
+   "key": false,
+   "rollname": "CIFHDLCODE",
+   "checktable": "THNDLCD",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "处理标识"
+  },
+  {
+   "name": "HAZMAT",
+   "key": false,
+   "rollname": "CIFHAZMAT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "与危险物料相关"
+  },
+  {
+   "name": "HUTYP",
+   "key": false,
+   "rollname": "CIFHUTYP",
+   "checktable": "THUTYP",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "处理单位类型"
+  },
+  {
+   "name": "TARE_VAR",
+   "key": false,
+   "rollname": "CIFTAREVAR",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "可变皮重"
+  },
+  {
+   "name": "MAXC",
+   "key": false,
+   "rollname": "CIFMAXC",
+   "type": "DEC",
+   "length": 15,
+   "decimals": 3,
+   "text": "包装物料允许的最大产能"
+  },
+  {
+   "name": "MAXC_TOL",
+   "key": false,
+   "rollname": "CIFMAXCTOL",
+   "type": "DEC",
+   "length": 3,
+   "decimals": 1,
+   "text": "处理单位的产能过剩容差"
+  },
+  {
+   "name": "MAXL",
+   "key": false,
+   "rollname": "CIFMAXL",
+   "type": "QUAN",
+   "length": 15,
+   "decimals": 3,
+   "text": "包装物料最大包装长度"
+  },
+  {
+   "name": "MAXB",
+   "key": false,
+   "rollname": "CIFMAXB",
+   "type": "QUAN",
+   "length": 15,
+   "decimals": 3,
+   "text": "包装材料的最大包装宽度"
+  },
+  {
+   "name": "MAXH",
+   "key": false,
+   "rollname": "CIFMAXH",
+   "type": "QUAN",
+   "length": 15,
+   "decimals": 3,
+   "text": "包装物料最大包装高度"
+  },
+  {
+   "name": "MAXDIM_UOM",
+   "key": false,
+   "rollname": "CIFMAXDUOM",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "最大包装长度/宽度/高度的计量单位"
+  },
+  {
+   "name": "HERKL",
+   "key": false,
+   "rollname": "HERKL",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "物料原产国（非优惠原产地）"
+  },
+  {
+   "name": "MFRGR",
+   "key": false,
+   "rollname": "MFRGR",
+   "checktable": "TMFG",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "物料运输组"
+  },
+  {
+   "name": "QQTIME",
+   "key": false,
+   "rollname": "CIFQQTIME",
+   "type": "QUAN",
+   "length": 3,
+   "decimals": 0,
+   "text": "隔离期间"
+  },
+  {
+   "name": "QQTIMEUOM",
+   "key": false,
+   "rollname": "CIFQQTIMEUOM",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "隔离期间的时间单位"
+  },
+  {
+   "name": "QGRP",
+   "key": false,
+   "rollname": "CIFQGRP",
+   "checktable": "TQGRP",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "质量检查组"
+  },
+  {
+   "name": "SERIAL",
+   "key": false,
+   "rollname": "CIFSERIAL",
+   "checktable": "TSERIAL",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "序列号参数文件"
+  },
+  {
+   "name": "PS_SMARTFORM",
+   "key": false,
+   "rollname": "CIFPSSFNAME",
+   "checktable": "STXFADM",
+   "type": "CHAR",
+   "length": 30,
+   "decimals": 0,
+   "text": "表格名"
+  },
+  {
+   "name": "LOGUNIT",
+   "key": false,
+   "rollname": "CIFLOGUNIT",
+   "checktable": "MARM",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "EWM CW：后勤计量单位"
+  },
+  {
+   "name": "CWQREL",
+   "key": false,
+   "rollname": "CIFCWQREL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "EWM CW：物料是称重物料"
+  },
+  {
+   "name": "CWQPROC",
+   "key": false,
+   "rollname": "CIFCWQPROC",
+   "checktable": "TCWQPROC",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "EWM CW：用于输入称重数量的称重参数文件"
+  },
+  {
+   "name": "CWQTOLGR",
+   "key": false,
+   "rollname": "CIFCWQTOLGR",
+   "checktable": "TCWQTOLGR",
+   "type": "CHAR",
+   "length": 9,
+   "decimals": 0,
+   "text": "称重容差组"
+  },
+  {
+   "name": "ADPROF",
+   "key": false,
+   "rollname": "CIFADPROF",
+   "checktable": "/SCWM/TMEDI_AP",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "调整参数文件"
+  },
+  {
+   "name": "IPMIPPRODUCT",
+   "key": false,
+   "rollname": "CRM_PRODUCT_ID_IP",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "知识产权标识（CRM 产品）"
+  },
+  {
+   "name": "ALLOW_PMAT_IGNO",
+   "key": false,
+   "rollname": "WPM_ALLOW_PMAT_IGNO_MAT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "允许的变式价格（针对物料主数据）"
+  },
+  {
+   "name": "MEDIUM",
+   "key": false,
+   "rollname": "MEDIU",
+   "checktable": "T372M",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "中间"
+  },
+  {
+   "name": "COMMODITY",
+   "key": false,
+   "rollname": "TBA_STOEFFCHEN",
+   "checktable": "TBAC_PHYSCOMM",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "商品"
+  },
+  {
+   "name": "ANIMAL_ORIGIN",
+   "key": false,
+   "rollname": "WRF_ANIMAL_ORIGIN_FLAG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：包含动物源的非纺织部分"
+  },
+  {
+   "name": "TEXTILE_COMP_IND",
+   "key": false,
+   "rollname": "WRF_TEXTL_COMP_IND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：新纺织组分功能"
+  },
+  {
+   "name": "LAST_CHANGED_TIME",
+   "key": false,
+   "rollname": "LAST_CHANGED_TIME",
+   "type": "TIMS",
+   "length": 6,
+   "decimals": 0,
+   "text": "最后更改时间"
+  },
+  {
+   "name": "MATNR_EXTERNAL",
+   "key": false,
+   "rollname": "MATNR_EXTERNAL",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "物料编号的外部表示"
+  },
+  {
+   "name": "CHML_CMPLNC_RLVNCE_IND",
+   "key": false,
+   "rollname": "CHML_CMPLNC_RLVNCE_IND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "化学合规性相关性标识"
+  },
+  {
+   "name": "LOGISTICAL_MAT_CATEGORY",
+   "key": false,
+   "rollname": "DE_LOGISTICAL_MAT_CATEGORY",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "物流物料类别"
+  },
+  {
+   "name": "SALES_MATERIAL",
+   "key": false,
+   "rollname": "DE_SALES_MATERIAL",
+   "checktable": "MARA",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "销售物料的物料编号"
+  },
+  {
+   "name": "IDENTIFICATION_TAG_TYPE",
+   "key": false,
+   "rollname": "IDENTIFICATIONTAGTYPE",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "标识标记类型"
+  },
+  {
+   "name": "SGT_CSGR",
+   "key": false,
+   "rollname": "SGT_CSGR",
+   "checktable": "SGT_CSGR_T",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "细分结构"
+  },
+  {
+   "name": "SGT_COVSA",
+   "key": false,
+   "rollname": "SGT_COVSA",
+   "checktable": "SGT_COVS_T",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "细分策略"
+  },
+  {
+   "name": "SGT_STAT",
+   "key": false,
+   "rollname": "SGT_STATD",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "分段物料主数据状态"
+  },
+  {
+   "name": "SGT_SCOPE",
+   "key": false,
+   "rollname": "SGT_SCOPE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "分段策略范围"
+  },
+  {
+   "name": "SGT_REL",
+   "key": false,
+   "rollname": "SGT_REL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "细分相关"
+  },
+  {
+   "name": "ANP",
+   "key": false,
+   "rollname": "J_1BANP",
+   "checktable": "J_1BTANP",
+   "type": "NUMC",
+   "length": 9,
+   "decimals": 0,
+   "text": "ANP Code"
+  },
+  {
+   "name": "PSM_CODE",
+   "key": false,
+   "rollname": "WRF_PSM_CODE",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "受保护种类管理代码"
+  },
+  {
+   "name": "FSH_MG_AT1",
+   "key": false,
+   "rollname": "FSH_MG_ATTRIBUTE1",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "Fashion 信息字段：1"
+  },
+  {
+   "name": "FSH_MG_AT2",
+   "key": false,
+   "rollname": "FSH_MG_ATTRIBUTE2",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "Fashion 信息字段：2"
+  },
+  {
+   "name": "FSH_MG_AT3",
+   "key": false,
+   "rollname": "FSH_MG_ATTRIBUTE3",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "Fashion 信息字段：3"
+  },
+  {
+   "name": "FSH_SEALV",
+   "key": false,
+   "rollname": "FSH_SEALV",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：季节使用"
+  },
+  {
+   "name": "FSH_SEAIM",
+   "key": false,
+   "rollname": "FSH_SEAIM",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "标识：在库存管理中激活季节"
+  },
+  {
+   "name": "FSH_SC_MID",
+   "key": false,
+   "rollname": "FSH_SC_MID",
+   "checktable": "FSH_SC_VCIDS",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "特征值转换的物料转换标识"
+  },
+  {
+   "name": "DUMMY_PRD_INCL_EEW_PS",
+   "key": false,
+   "rollname": "PRD_INCL_EEW",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "虚拟字段"
+  },
+  {
+   "name": "SCM_MATID_GUID16",
+   "key": false,
+   "rollname": "/SCMB/MDL_MATID",
+   "type": "RAW",
+   "length": 16,
+   "decimals": 0,
+   "text": "产品的内部代码"
+  },
+  {
+   "name": "SCM_MATID_GUID22",
+   "key": false,
+   "rollname": "/SAPAPO/MATID",
+   "type": "CHAR",
+   "length": 22,
+   "decimals": 0,
+   "text": "内部产品编号(UID)"
+  },
+  {
+   "name": "SCM_MATURITY_DUR",
+   "key": false,
+   "rollname": "/SAPAPO/MATURITY_DUR",
+   "type": "DEC",
+   "length": 11,
+   "decimals": 0,
+   "text": "成熟时间"
+  },
+  {
+   "name": "SCM_SHLF_LFE_REQ_MIN",
+   "key": false,
+   "rollname": "PRD_SCM_SHELF_LIFE_REQ_MIN",
+   "type": "DEC",
+   "length": 11,
+   "decimals": 0,
+   "text": "已作废。请使用 /SAPAPO/MATKEY-/SAPAPO/SHELF_LIFE_REQ_MIN。"
+  },
+  {
+   "name": "SCM_SHLF_LFE_REQ_MAX",
+   "key": false,
+   "rollname": "/SAPAPO/SHELF_LIFE_REQ_MAX",
+   "type": "DEC",
+   "length": 11,
+   "decimals": 0,
+   "text": "要求的最长货架存放期"
+  },
+  {
+   "name": "SCM_PUOM",
+   "key": false,
+   "rollname": "/SCWM/DE_PUOM",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "用于仓库操作的首选备选计量单位"
+  },
+  {
+   "name": "RMATP_PB",
+   "key": false,
+   "rollname": "/SAPAPO/MATNR_RMATP_PB",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "包装构建的参考产品"
+  },
+  {
+   "name": "PROD_SHAPE",
+   "key": false,
+   "rollname": "/SAPAPO/PROD_SHAPE",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "产品形状"
+  },
+  {
+   "name": "MO_PROFILE_ID",
+   "key": false,
+   "rollname": "/SCMB/MO_PROFILE_ID",
+   "type": "CHAR",
+   "length": 20,
+   "decimals": 0,
+   "text": "产品方向参数文件"
+  },
+  {
+   "name": "OVERHANG_TRESH",
+   "key": false,
+   "rollname": "/SAPAPO/OVERHANG_TRESH",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 2,
+   "text": "垂悬阈值 [%]"
+  },
+  {
+   "name": "BRIDGE_TRESH",
+   "key": false,
+   "rollname": "/SAPAPO/BRIDGE_TRESH",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 2,
+   "text": "桥梁阈值 [%]"
+  },
+  {
+   "name": "BRIDGE_MAX_SLOPE",
+   "key": false,
+   "rollname": "/SAPAPO/BRIDGE_MAX_SLOPE",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 2,
+   "text": "桥梁最大斜度 [°]"
+  },
+  {
+   "name": "HEIGHT_NONFLAT",
+   "key": false,
+   "rollname": "/SAPAPO/HEIGHT_NONFLAT",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "不平坦表面堆叠的绝对高度阈值"
+  },
+  {
+   "name": "HEIGHT_NONFLAT_UOM",
+   "key": false,
+   "rollname": "/SAPAPO/HEIGHT_NONFLAT_UOM",
+   "checktable": "*",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "绝对高度阈值计量单位（不平坦表面堆叠）"
+  },
+  {
+   "name": "SCM_KITCOMP",
+   "key": false,
+   "rollname": "/SAPAPO/CMPKIT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "组装订购的产品"
+  },
+  {
+   "name": "SCM_PROD_PAOOPT",
+   "key": false,
+   "rollname": "/SAPAPO/PAOOPT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "产品可用于按订单采购"
+  },
+  {
+   "name": "SCM_BOD_DEPLVL",
+   "key": false,
+   "rollname": "/SAPAPO/BODDEPLVL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "执行供应商的推式调配"
+  },
+  {
+   "name": "SCM_RESTRICT_INVBAL",
+   "key": false,
+   "rollname": "/SAPAPO/RESTRICT_INVBAL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "库存余额不允许"
+  },
+  {
+   "name": "SCM_DRP_GL_STOCK",
+   "key": false,
+   "rollname": "/SAPAPO/DRP_GL_STOCK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "录入位置 DRP 的全局库存"
+  },
+  {
+   "name": "SCM_EXCL_EXPEDITE",
+   "key": false,
+   "rollname": "/SAPAPO/EXCLEXP",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "从快速发运中排除"
+  },
+  {
+   "name": "/CWM/XCWMAT",
+   "key": false,
+   "rollname": "/CWM/XCWMAT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "物料已针对称重激活"
+  },
+  {
+   "name": "/CWM/VALUM",
+   "key": false,
+   "rollname": "/CWM/VALUM",
+   "checktable": "*",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "评估计量单位"
+  },
+  {
+   "name": "/CWM/TOLGR",
+   "key": false,
+   "rollname": "/CWM/TOLGR",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 9,
+   "decimals": 0,
+   "text": "CWM 的容差组"
+  },
+  {
+   "name": "/CWM/TARA",
+   "key": false,
+   "rollname": "/CWM/TARA",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "考虑每个参考计量单位的总皮重"
+  },
+  {
+   "name": "/CWM/TARUM",
+   "key": false,
+   "rollname": "/CWM/TARUM",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "“包装重量”计算的参考计量单位"
+  },
+  {
+   "name": "/BEV1/LULEINH",
+   "key": false,
+   "rollname": "/BEV1/LULEINH",
+   "type": "NUMC",
+   "length": 8,
+   "decimals": 0,
+   "text": "装载单位"
+  },
+  {
+   "name": "/BEV1/LULDEGRP",
+   "key": false,
+   "rollname": "/BEV1/LULDEGRP",
+   "checktable": "/BEV1/LUT906",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "装载单位组：IS 饮料"
+  },
+  {
+   "name": "/BEV1/NESTRUCCAT",
+   "key": false,
+   "rollname": "/BEV1/NESTRUC_CAT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "物料关系的结构类别"
+  },
+  {
+   "name": "/DSD/SL_TOLTYP",
+   "key": false,
+   "rollname": "/DSD/SL_TOLTYP_ID",
+   "checktable": "/DSD/SL_TGTYP",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "容差类型标识"
+  },
+  {
+   "name": "/DSD/SV_CNT_GRP",
+   "key": false,
+   "rollname": "/DSD/SV_COUNT_GROUP",
+   "checktable": "/DSD/SV_CNTGR",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "计算组"
+  },
+  {
+   "name": "/DSD/VC_GROUP",
+   "key": false,
+   "rollname": "/DSD/VC_GROUP",
+   "checktable": "/DSD/VC_GRP",
+   "type": "CHAR",
+   "length": 6,
+   "decimals": 0,
+   "text": "DSD 分组"
+  },
+  {
+   "name": "/SAPMP/KADU",
+   "key": false,
+   "rollname": "/SAPMP/KADU",
+   "type": "DEC",
+   "length": 7,
+   "decimals": 2,
+   "text": "电缆直径"
+  },
+  {
+   "name": "/SAPMP/ABMEIN",
+   "key": false,
+   "rollname": "/SAPMP/ABMEIN",
+   "checktable": "*",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "维度单位"
+  },
+  {
+   "name": "/SAPMP/KADP",
+   "key": false,
+   "rollname": "/SAPMP/KADP",
+   "type": "DEC",
+   "length": 5,
+   "decimals": 2,
+   "text": "电缆直径允许的百分比"
+  },
+  {
+   "name": "/SAPMP/BRAD",
+   "key": false,
+   "rollname": "/SAPMP/BRAD",
+   "type": "DEC",
+   "length": 4,
+   "decimals": 0,
+   "text": "弯曲因子"
+  },
+  {
+   "name": "/SAPMP/SPBI",
+   "key": false,
+   "rollname": "/SAPMP/SPBI",
+   "type": "DEC",
+   "length": 7,
+   "decimals": 2,
+   "text": "内部宽度"
+  },
+  {
+   "name": "/SAPMP/TRAD",
+   "key": false,
+   "rollname": "/SAPMP/TRAD",
+   "type": "DEC",
+   "length": 7,
+   "decimals": 2,
+   "text": "外径"
+  },
+  {
+   "name": "/SAPMP/KEDU",
+   "key": false,
+   "rollname": "/SAPMP/KEDU",
+   "type": "DEC",
+   "length": 7,
+   "decimals": 2,
+   "text": "芯直径"
+  },
+  {
+   "name": "/SAPMP/SPTR",
+   "key": false,
+   "rollname": "/SAPMP/SPTR",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "装载能力"
+  },
+  {
+   "name": "/SAPMP/FBDK",
+   "key": false,
+   "rollname": "/SAPMP/FBDK",
+   "type": "DEC",
+   "length": 7,
+   "decimals": 2,
+   "text": "转出法兰厚度"
+  },
+  {
+   "name": "/SAPMP/FBHK",
+   "key": false,
+   "rollname": "/SAPMP/FBHK",
+   "type": "DEC",
+   "length": 7,
+   "decimals": 2,
+   "text": "转出法兰高度"
+  },
+  {
+   "name": "/SAPMP/RILI",
+   "key": false,
+   "rollname": "/SAPMP/RILI",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "卷交货"
+  },
+  {
+   "name": "/SAPMP/FBAK",
+   "key": false,
+   "rollname": "/SAPMP/FBAK",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "转出法兰"
+  },
+  {
+   "name": "/SAPMP/AHO",
+   "key": false,
+   "rollname": "/SAPMP/AHO",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "最大垂直层数"
+  },
+  {
+   "name": "/SAPMP/MIFRR",
+   "key": false,
+   "rollname": "/SAPMP/MIFRR",
+   "type": "DEC",
+   "length": 7,
+   "decimals": 2,
+   "text": "电缆允许的最小盘料清除"
+  },
+  {
+   "name": "/STTPEC/SERTYPE",
+   "key": false,
+   "rollname": "/STTPEC/E_SERTYPE",
+   "type": "INT1",
+   "length": 3,
+   "decimals": 0,
+   "text": "序列化类型"
+  },
+  {
+   "name": "/STTPEC/SYNCACT",
+   "key": false,
+   "rollname": "/STTPEC/E_SYNCACTIVE",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "同步处于活动状态"
+  },
+  {
+   "name": "/STTPEC/SYNCTIME",
+   "key": false,
+   "rollname": "/STTPEC/E_SYNCTIME",
+   "type": "DEC",
+   "length": 15,
+   "decimals": 0,
+   "text": "同步时戳"
+  },
+  {
+   "name": "/STTPEC/SYNCCHG",
+   "key": false,
+   "rollname": "/STTPEC/E_SERCHG",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "自集成起已更改标识"
+  },
+  {
+   "name": "/STTPEC/COUNTRY_REF",
+   "key": false,
+   "rollname": "/STTPEC/E_PR_REL_COUNTRY",
+   "checktable": "T005",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "参数文件相关国家"
+  },
+  {
+   "name": "/STTPEC/PRDCAT",
+   "key": false,
+   "rollname": "/STTPEC/E_PRDCAT",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "产品类别"
+  },
+  {
+   "name": "/VSO/R_TILT_IND",
+   "key": false,
+   "rollname": "/VSO/M_TILT_IND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "可以倾斜物料 (车辆空间优化)"
+  },
+  {
+   "name": "/VSO/R_STACK_IND",
+   "key": false,
+   "rollname": "/VSO/M_STACK_IND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "不允许堆栈 (VSO)"
+  },
+  {
+   "name": "/VSO/R_BOT_IND",
+   "key": false,
+   "rollname": "/VSO/M_BOTTOM_IND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "底层 (车辆空间最优化)"
+  },
+  {
+   "name": "/VSO/R_TOP_IND",
+   "key": false,
+   "rollname": "/VSO/M_TOP_IND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "顶层 (VSO)"
+  },
+  {
+   "name": "/VSO/R_STACK_NO",
+   "key": false,
+   "rollname": "/VSO/M_STACK_NO",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "堆叠系数 (车辆空间优化)"
+  },
+  {
+   "name": "/VSO/R_PAL_IND",
+   "key": false,
+   "rollname": "/VSO/M_PALLET_IND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "无包装物料的装载 (VSO)"
+  },
+  {
+   "name": "/VSO/R_PAL_OVR_D",
+   "key": false,
+   "rollname": "/VSO/R_PAL_OVR_D",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "包装物料的允许悬挂深度 (VSO)"
+  },
+  {
+   "name": "/VSO/R_PAL_OVR_W",
+   "key": false,
+   "rollname": "/VSO/R_PAL_OVR_W",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "装运物料的允许悬挂宽度 (VSO)"
+  },
+  {
+   "name": "/VSO/R_PAL_B_HT",
+   "key": false,
+   "rollname": "/VSO/R_PAL_BIN_HGT",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "包装物料的最大叠放高度 (VSO)"
+  },
+  {
+   "name": "/VSO/R_PAL_MIN_H",
+   "key": false,
+   "rollname": "/VSO/R_PAL_MIN_HT",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "包装物料的最小叠放高度 (VSO)"
+  },
+  {
+   "name": "/VSO/R_TOL_B_HT",
+   "key": false,
+   "rollname": "/VSO/R_TOL_BIN_HT",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "超出最大叠放高度的容差 (VSO)"
+  },
+  {
+   "name": "/VSO/R_NO_P_GVH",
+   "key": false,
+   "rollname": "/VSO/M_ANZ_PER_GVH",
+   "type": "NUMC",
+   "length": 2,
+   "decimals": 0,
+   "text": "每个已结清 PKM 的物料编号(VSO)"
+  },
+  {
+   "name": "/VSO/R_QUAN_UNIT",
+   "key": false,
+   "rollname": "/VSO/R_QUAN_UNIT",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "计量单位车辆空间优化"
+  },
+  {
+   "name": "/VSO/R_KZGVH_IND",
+   "key": false,
+   "rollname": "/VSO/M_KZGVH_IND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "请求的已清包装物料 (VSO)"
+  },
+  {
+   "name": "PACKCODE",
+   "key": false,
+   "rollname": "CBUNE_PACODE",
+   "checktable": "CCUNC121",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "包装代码"
+  },
+  {
+   "name": "DG_PACK_STATUS",
+   "key": false,
+   "rollname": "ADGE_DG_PACK_STATUS",
+   "checktable": "TDG101",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "危险品的包装状态"
+  },
+  {
+   "name": "SRV_DURA",
+   "key": false,
+   "rollname": "CRMT_PR_DURATION",
+   "type": "QUAN",
+   "length": 13,
+   "decimals": 3,
+   "text": "工作持续时间"
+  },
+  {
+   "name": "SRV_DURA_UOM",
+   "key": false,
+   "rollname": "CRMT_PR_DURATION_UOM",
+   "checktable": "T006",
+   "type": "UNIT",
+   "length": 3,
+   "decimals": 0,
+   "text": "工作的持续期间单位"
+  },
+  {
+   "name": "SRV_SERWI",
+   "key": false,
+   "rollname": "SRV_SERWI",
+   "checktable": "CRMD_SERWI",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "服务参数文件"
+  },
+  {
+   "name": "SRV_ESCAL",
+   "key": false,
+   "rollname": "SRV_ESCAL",
+   "checktable": "CRMD_ESCAL",
+   "type": "CHAR",
+   "length": 10,
+   "decimals": 0,
+   "text": "响应参数文件"
+  },
+  {
+   "name": "SOM_CYCLE",
+   "key": false,
+   "rollname": "CYCLE_KK",
+   "checktable": "TFK2607",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "开票周期"
+  },
+  {
+   "name": "SOM_CYCLE_RULE",
+   "key": false,
+   "rollname": "CRM_ISX_CYCLE_RULE",
+   "checktable": "CRMC_ISX_BCDETR",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "开票周期确定规则标识"
+  },
+  {
+   "name": "SOM_TC_SCHEMA",
+   "key": false,
+   "rollname": "CRMT_TC_SCHEMA",
+   "checktable": "CRMS4C_SOM_TRAS",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "分配方案"
+  },
+  {
+   "name": "SOM_CTR_AUTORENEWAL",
+   "key": false,
+   "rollname": "CRMS4_SOM_CTR_AUTORENEWAL",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "合同自动续签标识"
+  },
+  {
+   "name": "MCOND",
+   "key": false,
+   "rollname": "DFPS_MCOND",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "物料条件管理"
+  },
+  {
+   "name": "RETDELC",
+   "key": false,
+   "rollname": "DFPS_RETDELC",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "返回代码"
+  },
+  {
+   "name": "LOGLEV_RETO",
+   "key": false,
+   "rollname": "DFPS_LOGLEV_RETO",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "后勤等级退货"
+  },
+  {
+   "name": "NSNID",
+   "key": false,
+   "rollname": "DFPS_NSNID",
+   "type": "CHAR",
+   "length": 9,
+   "decimals": 0,
+   "text": "NATO 库存编号"
+  },
+  {
+   "name": "ICFA",
+   "key": false,
+   "rollname": "DFS_ICFA",
+   "type": "CHAR",
+   "length": 8,
+   "decimals": 0,
+   "text": "Interchangeability Code for Ammunition"
+  },
+  {
+   "name": "RIC_ID",
+   "key": false,
+   "rollname": "/ISDFPS/RIC_ID",
+   "type": "INT8",
+   "length": 19,
+   "decimals": 0,
+   "text": "Reportable Item Code - Numerical ID"
+  },
+  {
+   "name": "DFS_SENSITIVITY_KEY",
+   "key": false,
+   "rollname": "DFS_SENSITIVITY_KEY",
+   "checktable": "*",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "Sensitivity for Characteristics"
+  },
+  {
+   "name": "OVLPN",
+   "key": false,
+   "rollname": "ADSPC_OPN",
+   "type": "CHAR",
+   "length": 32,
+   "decimals": 0,
+   "text": "过长部分号码"
+  },
+  {
+   "name": "ADSPC_SPC",
+   "key": false,
+   "rollname": "ADSPC_SPC",
+   "type": "NUMC",
+   "length": 1,
+   "decimals": 0,
+   "text": "备件类代码"
+  },
+  {
+   "name": "VARID",
+   "key": false,
+   "rollname": "DI_VARID",
+   "type": "RAW",
+   "length": 16,
+   "decimals": 0,
+   "text": "GUID变量对象标识"
+  },
+  {
+   "name": "MSBOOKPARTNO",
+   "key": false,
+   "rollname": "DIMP_DRM_MSBOOKPART",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "制造商登记部分编号"
+  },
+  {
+   "name": "DPCBT",
+   "key": false,
+   "rollname": "MILL_DPCBT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "单一单位批次缺省值"
+  },
+  {
+   "name": "XGRDT",
+   "key": false,
+   "rollname": "MILL_XGRDT",
+   "type": "CHAR",
+   "length": 1,
+   "decimals": 0,
+   "text": "允许的过帐单一单位批次的收货"
+  },
+  {
+   "name": "IMATN",
+   "key": false,
+   "rollname": "IMATN",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "完全互换组"
+  },
+  {
+   "name": "PICNUM",
+   "key": false,
+   "rollname": "PIC_PICNUM_SUS",
+   "type": "CHAR",
+   "length": 40,
+   "decimals": 0,
+   "text": "替换链编号"
+  },
+  {
+   "name": "BSTAT",
+   "key": false,
+   "rollname": "WRFBSTAT",
+   "checktable": "WRFMATBSTAT",
+   "type": "CHAR",
+   "length": 2,
+   "decimals": 0,
+   "text": "创建状态 - 季节性采购"
+  },
+  {
+   "name": "COLOR_ATINN",
+   "key": false,
+   "rollname": "WRF_COLOR_ATINN",
+   "checktable": "*",
+   "type": "NUMC",
+   "length": 10,
+   "decimals": 0,
+   "text": "颜色特性的内部特性编号"
+  },
+  {
+   "name": "SIZE1_ATINN",
+   "key": false,
+   "rollname": "WRF_SIZE1_ATINN",
+   "checktable": "*",
+   "type": "NUMC",
+   "length": 10,
+   "decimals": 0,
+   "text": "主尺寸的特性的内部特性编号"
+  },
+  {
+   "name": "SIZE2_ATINN",
+   "key": false,
+   "rollname": "WRF_SIZE2_ATINN",
+   "checktable": "*",
+   "type": "NUMC",
+   "length": 10,
+   "decimals": 0,
+   "text": "次尺寸的特性的内部特性编号"
+  },
+  {
+   "name": "COLOR",
+   "key": false,
+   "rollname": "WRF_COLOR",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "变式颜色的特性值"
+  },
+  {
+   "name": "SIZE1",
+   "key": false,
+   "rollname": "WRF_SIZE1",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "变式主尺寸的特性值"
+  },
+  {
+   "name": "SIZE2",
+   "key": false,
+   "rollname": "WRF_SIZE2",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "变式的次尺寸的特性值"
+  },
+  {
+   "name": "FREE_CHAR",
+   "key": false,
+   "rollname": "WRF_FREE_CHAR",
+   "type": "CHAR",
+   "length": 18,
+   "decimals": 0,
+   "text": "评估目的的特性值"
+  },
+  {
+   "name": "CARE_CODE",
+   "key": false,
+   "rollname": "WRF_CARE_CODE",
+   "type": "CHAR",
+   "length": 16,
+   "decimals": 0,
+   "text": "护理代码（例如洗涤代码, 烫平衣服代码, 等等)"
+  },
+  {
+   "name": "BRAND_ID",
+   "key": false,
+   "rollname": "WRF_BRAND_ID",
+   "checktable": "WRF_BRANDS",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "商标"
+  },
+  {
+   "name": "FIBER_CODE1",
+   "key": false,
+   "rollname": "WRF_FIBER_CODE_1",
+   "checktable": "WRF_FIBER_CODES",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "纺织品的光纤代码（组件1）"
+  },
+  {
+   "name": "FIBER_PART1",
+   "key": false,
+   "rollname": "WRF_FIBER_PART_1",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "光纤的百分比共享（组件1）"
+  },
+  {
+   "name": "FIBER_CODE2",
+   "key": false,
+   "rollname": "WRF_FIBER_CODE_2",
+   "checktable": "WRF_FIBER_CODES",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "纺织品的光纤代码（组件2）"
+  },
+  {
+   "name": "FIBER_PART2",
+   "key": false,
+   "rollname": "WRF_FIBER_PART_2",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "光纤的百分比共享（组件2）"
+  },
+  {
+   "name": "FIBER_CODE3",
+   "key": false,
+   "rollname": "WRF_FIBER_CODE_3",
+   "checktable": "WRF_FIBER_CODES",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "纺织品的光纤代码（组件3）"
+  },
+  {
+   "name": "FIBER_PART3",
+   "key": false,
+   "rollname": "WRF_FIBER_PART_3",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "光纤的百分比共享（组件3）"
+  },
+  {
+   "name": "FIBER_CODE4",
+   "key": false,
+   "rollname": "WRF_FIBER_CODE_4",
+   "checktable": "WRF_FIBER_CODES",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "纺织品的光纤代码（组件4）"
+  },
+  {
+   "name": "FIBER_PART4",
+   "key": false,
+   "rollname": "WRF_FIBER_PART_4",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "光纤的百分比共享（组件4）"
+  },
+  {
+   "name": "FIBER_CODE5",
+   "key": false,
+   "rollname": "WRF_FIBER_CODE_5",
+   "checktable": "WRF_FIBER_CODES",
+   "type": "CHAR",
+   "length": 3,
+   "decimals": 0,
+   "text": "纺织品的光纤代码（组件5）"
+  },
+  {
+   "name": "FIBER_PART5",
+   "key": false,
+   "rollname": "WRF_FIBER_PART_5",
+   "type": "NUMC",
+   "length": 3,
+   "decimals": 0,
+   "text": "光纤的百分比共享（组件5）"
+  },
+  {
+   "name": "FASHGRD",
+   "key": false,
+   "rollname": "FASHGRD",
+   "checktable": "T6WFG",
+   "type": "CHAR",
+   "length": 4,
+   "decimals": 0,
+   "text": "时装等级"
+  }
+ ]
+}
