@@ -44,3 +44,48 @@ test('error cases', () => {
   assert.ok(hasErr(r, /obj-prereq\.md$/, /related.*obj-ghost2/), 'related ref');
   assert.ok(r.errors.some(e => /重复/.test(e.message) && /obj-ok/.test(e.message)), 'dup id');
 });
+
+// ---- id collisions and glossary validation (temp content dirs) ----
+import fs from 'node:fs';
+import os from 'node:os';
+
+function tmpContent(files) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kb-load-'));
+  for (const [rel, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    fs.writeFileSync(path.join(dir, rel), text);
+  }
+  return dir;
+}
+const page = (id, type = 'concept') => `---\nid: ${id}\ntype: ${type}\ntitle: T ${id}\nsummary: S\n---\n正文\n`;
+
+test('reserved output names are rejected as page ids', () => {
+  for (const id of ['index', 'search-index', 'dia-foo']) {
+    const r = loadContent(tmpContent({ [`concept/${id}.md`]: page(id) }));
+    assert.ok(hasErr(r, new RegExp(`${id}\\.md$`), /保留|冲突/), id);
+  }
+});
+
+test('ids equal after lowercasing are rejected', () => {
+  const r = loadContent(tmpContent({
+    'table/table-EKBE.md': page('table-EKBE', 'table').replace('summary: S', 'summary: S\nfields:\n  - {name: A, desc: b}'),
+    'concept/table-ekbe.md': page('table-ekbe'),
+  }));
+  assert.ok(r.errors.some(e => /大小写/.test(e.message)));
+});
+
+const glossFiles = (yaml) => ({ 'concept/concept-a.md': page('concept-a'), 'glossary.yaml': yaml });
+
+test('glossary link must be an existing page id', () => {
+  const r = loadContent(tmpContent(glossFiles('- { term: X, def: d, link: nope }\n')));
+  assert.ok(hasErr(r, /glossary\.yaml$/, /link.*nope/));
+  const ok = loadContent(tmpContent(glossFiles('- { term: X, def: d, link: concept-a }\n')));
+  assert.deepEqual(ok.errors, []);
+});
+
+test('glossary term or alias defined twice is rejected', () => {
+  const r = loadContent(tmpContent(glossFiles(
+    '- { term: X, aliases: [Y], def: d }\n- { term: Z, aliases: [Y], def: d }\n- { term: X, def: d }\n')));
+  assert.ok(hasErr(r, /glossary\.yaml$/, /"Y".*重复/));
+  assert.ok(hasErr(r, /glossary\.yaml$/, /"X".*重复/));
+});

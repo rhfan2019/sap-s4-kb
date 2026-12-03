@@ -8,11 +8,11 @@
 
 | 建议 id | 主题 | 状态 |
 |---|---|---|
-| `basics-sap-client` | SAP 是什么 / Client（集团） | 待建 |
-| `basics-org-structure` | 组织结构：公司代码、工厂、库存地点、采购组织（采购组） | 待建 |
+| `basics-sap-client` | SAP 是什么 / Client（集团） | 已有 |
+| `basics-org-structure` | 组织结构：公司代码、工厂、库存地点、采购组织（采购组） | 已有 |
 | `basics-documents` | 主数据 vs 业务单据，“凭证”是什么 | **已有（样板）** |
-| `basics-tcode-table` | 事务码与表的关系（界面 → 程序 → 表） | 待建 |
-| `basics-double-entry` | 复式记账入门：借贷、科目、清账 | 待建 |
+| `basics-tcode-table` | 事务码与表的关系（界面 → 程序 → 表） | 已有 |
+| `basics-double-entry` | 复式记账入门：借贷、科目、清账 | 已有 |
 
 以上 5 页覆盖 spec 列出的 L0 主题；如复式记账内容过多，可拆出 `basics-clearing`（清账）作第 6 页。
 
@@ -42,8 +42,8 @@
 |---|---|---|
 | `concept-grir` | GR/IR | **已有（样板）** |
 | `concept-three-way-match` | 三单匹配（订单 / 收货 / 发票） | 已有 |
-| `concept-price-variance-block` | 价格差异与发票冻结 | 待建 |
-| `concept-po-history` | 采购订单历史 | 待建（表层面见已有 `table-EKBE`） |
+| `concept-price-variance-block` | 价格差异与发票冻结 | 已有 |
+| `concept-po-history` | 采购订单历史 | 已有（表层面见已有 `table-EKBE`） |
 
 ### 概念页分工（避免重复）
 

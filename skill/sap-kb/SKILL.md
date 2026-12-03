@@ -71,6 +71,8 @@ description: "生成和补充 SAP S/4HANA 业务知识库（SAP 业务知识库 
 node build/src/cli.mjs build
 ```
 
+新克隆的仓库先在 `build/` 下运行 `npm install`，再构建。
+
 **必须退出码 0。** 失败时按报错的“文件:行号”修正后重跑，直到通过。图未生成的警告不算失败，但要在收尾时报告。只想快速检查标记时可先跑 `node build/src/cli.mjs check`。
 
 ### 5. 收尾输出（对话中）
