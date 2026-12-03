@@ -45,7 +45,7 @@ test('renders via runner, copies with <base target="_top">, returns iframe embed
   assert.ok(runner.calls[0].outHtml.startsWith(env.cacheDir + path.sep));
 
   const out = fs.readFileSync(path.join(env.outDir, 'dia-d-p2p.html'), 'utf8');
-  assert.match(out, /<head>\n?<base target="_top">/);
+  assert.match(out, /<meta charset="UTF-8"><base target="_top"><script data-kb="top-nav">/, 'injected after <meta charset>');
   assert.equal((out.match(/<base /g) || []).length, 1);
 
   const embed = r.embeds.get('d-p2p');
@@ -245,4 +245,31 @@ test('copied diagram gets a top-navigation click script for drilldown links (aft
   assert.match(script, /window\.top/);
   assert.match(script, /addEventListener\('click'/);
   assert.match(script, /true\)/, 'capture phase');
+});
+
+test('injection without <meta charset> goes right after <head…>', async () => {
+  const { injectBaseTop } = await import('../src/diagrams.mjs');
+  assert.match(injectBaseTop('<html><head lang="x"><title>t</title></head></html>'), /^<html><head lang="x"><base target="_top"><script/);
+  assert.match(injectBaseTop('<head>\n  <meta charset="UTF-8">\n  <title>'), /<meta charset="UTF-8"><base target="_top">/);
+});
+
+test('malformed node/drilldown hrefs are BuildErrors, not silently dropped; http(s) links are ignored', () => {
+  const json = JSON.stringify({ nodes: [
+    { label: 'ok', href: 'obj-po.html#x' },
+    { label: 'no ext', href: 'obj-po' },
+    { label: 'htm', href: 'obj-po.htm' },
+    { label: 'dir', href: 'process/proc-p2p.html' },
+    { label: 'up', drilldowns: [{ label: 'up', href: '../x.html' }] },
+    { label: 'web', href: 'https://help.sap.com/a.html' },
+  ] }, null, 2);
+  const env = setup({ 'd-p2p.workflow.json': json });
+  const pages = [page('proc-p2p', 'd-p2p', env.contentDir), page('obj-po', undefined, env.contentDir)];
+  const r = renderDiagrams(pages, { ...env, runner: fakeRunner() });
+  const bad = r.errors.map(e => e.message);
+  assert.equal(r.errors.length, 4, bad.join('\n'));
+  for (const h of ['obj-po', 'obj-po.htm', 'process/proc-p2p.html', '../x.html'])
+    assert.ok(bad.some(m => m.includes(` ${h} `)), h);
+  assert.ok(r.errors.every(e => e.file === path.join('diagrams', 'd-p2p.workflow.json') && e.line > 0));
+  const embed = r.embeds.get('d-p2p');
+  assert.ok(embed.includes('href="obj-po.html#x"') && !embed.includes('htm"') && !embed.includes('help.sap.com'));
 });

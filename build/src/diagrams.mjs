@@ -34,6 +34,8 @@ export function archifyFailure(stdout = '', stderr = '') {
 
 /** Default runner: archify finalize (validation + real-browser check; needs Chrome). Throws on failure. */
 export function archifyRunner({ type, jsonPath, outHtml }) {
+  jsonPath = path.resolve(jsonPath); // cwd below is the cache entry, so relative paths would break
+  outHtml = path.resolve(outHtml);
   if (!fs.existsSync(ARCHIFY_BIN)) throw new Error(`未找到 archify：${ARCHIFY_BIN}`);
   const p = spawnSync(process.execPath,
     [ARCHIFY_BIN, 'finalize', type, jsonPath, outHtml, '--quality', 'showcase', '--json'],
@@ -65,10 +67,10 @@ export const TOP_NAV_SCRIPT = `<script data-kb="top-nav">(function () {
   }, true);
 })();</script>`;
 
-/** Insert <base target="_top"> + TOP_NAV_SCRIPT right after the opening <head> (our copy only, never archify's files). */
+/** Insert <base target="_top"> + TOP_NAV_SCRIPT after <meta charset> (else after <head…>); our copy only, never archify's files. */
 export function injectBaseTop(html) {
   const inject = `<base target="_top">${TOP_NAV_SCRIPT}`;
-  const m = /<head(\s[^>]*)?>/i.exec(html);
+  const m = /<meta\s+charset\s*=[^>]*>/i.exec(html) ?? /<head(\s[^>]*)?>/i.exec(html);
   return m ? html.slice(0, m.index + m[0].length) + inject + html.slice(m.index + m[0].length) : inject + html;
 }
 
@@ -76,21 +78,32 @@ const SAFE_HREF = /^[A-Za-z0-9][A-Za-z0-9._-]*\.html(?:[?#][^\s"'<>]*)?$/; // ar
 
 /** [{href, label}] of node links in an archify JSON (node href / drilldowns), document order, deduped by href. */
 export function diagramLinks(json) {
-  const out = [];
   const seen = new Set();
-  const add = (href, label) => {
-    if (typeof href !== 'string' || !SAFE_HREF.test(href) || seen.has(href)) return;
-    seen.add(href);
-    out.push({ href, label: String(label ?? href) });
-  };
+  return allHrefs(json).filter(l => SAFE_HREF.test(l.href) && !seen.has(l.href) && seen.add(l.href));
+}
+
+/** Every string href of a node or drilldown entry (unfiltered, for validation), with node-href-vs-drilldowns rule. */
+function allHrefs(json) {
+  const out = [];
   const walk = v => {
     if (Array.isArray(v)) return v.forEach(walk);
     if (!v || typeof v !== 'object') return;
-    if (!Array.isArray(v.drilldowns)) add(v.href, v.label); // drilldowns wins over href (archify rule)
+    if (!Array.isArray(v.drilldowns) && typeof v.href === 'string') // drilldowns wins over href (archify rule)
+      out.push({ href: v.href, label: String(v.label ?? v.href) });
     for (const k of Object.keys(v)) if (k !== 'meta') walk(v[k]);
   };
   walk(json);
   return out;
+}
+
+const PAGE_HREF = /^([A-Za-z0-9][A-Za-z0-9._-]*)\.html(?:[?#].*)?$/;
+
+/** null if href is an external http(s) link or a same-directory <existing-page-id>.html[?#…]; else the problem. */
+function hrefProblem(href, pageIds) {
+  if (/^https?:/i.test(href)) return null;
+  const m = PAGE_HREF.exec(href);
+  if (!m) return '格式不对（应为同目录的 <页面id>.html）';
+  return pageIds.has(m[1]) ? null : '指向不存在的页面';
 }
 
 /** Figure + accessible fallback: a "图中对象" list of plain top-level links to every linked node. */
@@ -102,12 +115,12 @@ function embedHtml(id, title, links) {
     + links.map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('') + '</nav>';
 }
 
-/** BuildErrors for node hrefs whose page id does not exist: { file: content-relative JSON path, line?, message }. */
-function deadLinkErrors(relJson, text, deadLinks) {
+/** BuildErrors for malformed or dead node hrefs: { file: content-relative JSON path, line?, message }. */
+function badLinkErrors(relJson, text, bad) {
   const lines = text.split(/\r?\n/);
-  return deadLinks.map(l => {
-    const i = lines.findIndex(x => x.includes(JSON.stringify(l.href)));
-    const message = `图中节点链接 ${l.href} 指向不存在的页面`;
+  return bad.map(({ href, problem }) => {
+    const i = lines.findIndex(x => x.includes(JSON.stringify(href)));
+    const message = `图中节点链接 ${href} ${problem}`;
     return i >= 0 ? { file: relJson, line: i + 1, message } : { file: relJson, message };
   });
 }
@@ -139,11 +152,16 @@ function scan(pages, contentDir) {
     d.type = matches[0].slice(id.length + 1, -'.json'.length);
     d.bytes = fs.readFileSync(d.jsonPath);
     const text = d.bytes.toString('utf8');
-    let links = [];
-    try { links = diagramLinks(JSON.parse(text)); } catch { /* invalid JSON: archify reports it */ }
-    const exists = l => pageIds.has(l.href.replace(/[?#].*$/, '').slice(0, -'.html'.length));
-    d.links = links.filter(exists);
-    d.errors = deadLinkErrors(d.file, text, links.filter(l => !exists(l)));
+    let json;
+    try { json = JSON.parse(text); } catch { /* invalid JSON: archify reports it */ }
+    const bad = [];
+    const seenBad = new Set();
+    for (const { href } of allHrefs(json)) {
+      const problem = hrefProblem(href, pageIds);
+      if (problem && !seenBad.has(href)) { seenBad.add(href); bad.push({ href, problem }); }
+    }
+    d.links = diagramLinks(json).filter(l => !hrefProblem(l.href, pageIds));
+    d.errors = badLinkErrors(d.file, text, bad);
     return d;
   });
 }
