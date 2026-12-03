@@ -99,21 +99,52 @@ export function placeDiagram(bodyHtml, diagramSection, diagramSlot) {
 /** Drop body cards with nothing in them (a diagram marker at the very start or end of the body). */
 export const dropEmptyCards = html => html.replace(/<article class="card body">\s*<\/article>\s*/g, '');
 
-/** "关键字段" section for table pages; check tables link to table-<check> when that page exists. */
+const typeText = f => `${f.type} ${f.length}${f.decimals ? `,${f.decimals}` : ''}`;
+
+/** Check-table cell: links to table-<check> when that page exists. */
+function checkCell(check, lower) {
+  if (!check || check === '*') return '';
+  const target = lower.get(`table-${check}`.toLowerCase());
+  return target ? `<a href="${esc(target)}.html">${esc(check)}</a>` : esc(check);
+}
+
+/** "重点字段" section for table pages: the hand-written fields (plain-language desc), plus the system text when known. */
 export function fieldsSection(page, pagesById) {
   if (page.type !== 'table' || !page.fields.length) return '';
   const lower = new Map([...pagesById.keys()].map(id => [id.toLowerCase(), id]));
+  const sys = new Map((page.allFields?.fields ?? []).map(f => [f.name.toLowerCase(), f]));
   const rows = page.fields.map(f => {
-    let check = '';
-    if (f.check) {
-      const target = lower.get(`table-${f.check}`.toLowerCase());
-      check = target ? `<a href="${esc(target)}.html">${esc(f.check)}</a>` : esc(f.check);
-    }
-    const key = f.key === true ? ' <span class="chip chip-key">主键</span>' : '';
-    return `<tr id="f-${esc(f.name)}"><td><code>${esc(f.name)}</code>${key}</td><td>${esc(f.desc)}</td><td>${check}</td></tr>`;
+    const s = sys.get(f.name.toLowerCase());
+    const isKey = f.key === true || s?.key === true;
+    const key = isKey ? ' <span class="chip chip-key">主键</span>' : '';
+    const sysText = s?.text ? `<div class="field-systext">系统说明：${esc(s.text)}</div>` : '';
+    return `<tr id="f-${esc(f.name)}"><td><code>${esc(f.name)}</code>${key}</td><td>${esc(f.desc)}${sysText}</td><td>${checkCell(f.check ?? s?.checktable, lower)}</td></tr>`;
   }).join('');
-  return section('fields', '关键字段', `<div class="table-scroll"><table class="field-table">
+  return section('fields', '重点字段', `<div class="table-scroll"><table class="field-table">
 <thead><tr><th>字段</th><th>说明</th><th>检查表</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+}
+
+/** "全部字段" section: every standard field read from the system (DD03L/DD04T), filterable, key fields marked. */
+export function allFieldsSection(page, pagesById) {
+  const all = page.type === 'table' ? page.allFields : null;
+  if (!all) return '';
+  const lower = new Map([...pagesById.keys()].map(id => [id.toLowerCase(), id]));
+  const picked = new Set(page.fields.map(f => f.name.toLowerCase()));
+  const rows = all.fields.map(f => {
+    const isPicked = picked.has(f.name.toLowerCase());
+    const chips = (f.key ? ' <span class="chip chip-key">主键</span>' : '')
+      + (isPicked ? ` <a class="chip chip-pick" href="#f-${esc(f.name)}">重点</a>` : '');
+    return `<tr id="af-${esc(f.name)}"${isPicked ? ' class="is-picked"' : ''}><td><code>${esc(f.name)}</code>${chips}</td>`
+      + `<td>${esc(f.text ?? '')}</td><td><code>${esc(f.rollname ?? '')}</code></td><td>${esc(typeText(f))}</td>`
+      + `<td>${checkCell(f.checktable, lower)}</td></tr>`;
+  }).join('');
+  const meta = [all.release && `${esc(all.release)}`, all.date && `读取于 ${esc(all.date)}`].filter(Boolean).join('，');
+  return section('all-fields', `全部字段（${all.fields.length} 个）`, `<p class="all-fields-note">从系统字典读出的全部标准字段（${meta}；来源 ${esc(all.source ?? 'DD03L/DD04T')}）。说明是系统里数据元素的短文本，客户自己加的增强字段不列出。标“重点”的字段在上面有详细解释。</p>
+<details class="all-fields"><summary>展开全部 ${all.fields.length} 个字段</summary>
+<div class="all-fields-tools"><input type="search" class="field-filter" placeholder="过滤：字段名、说明或数据元素…" aria-label="过滤字段" autocomplete="off" spellcheck="false">
+<label><input type="checkbox" class="field-only-picked"> 只看主键和重点字段</label><span class="field-count" aria-live="polite"></span></div>
+<div class="table-scroll"><table class="field-table all-field-table">
+<thead><tr><th>字段</th><th>说明（系统）</th><th>数据元素</th><th>类型</th><th>检查表</th></tr></thead><tbody>${rows}</tbody></table></div></details>`);
 }
 
 export const borLabel = page =>

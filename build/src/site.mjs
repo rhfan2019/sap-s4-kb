@@ -7,7 +7,7 @@ import { checkReviewed } from './reviewed.mjs';
 import { renderDiagrams, checkDiagramLinks, DEFAULT_CACHE_DIR } from './diagrams.mjs';
 import {
   esc, chip, header, footer, badges, pageSections, indexGroups, fillTemplate, TYPE_LABELS,
-  fieldsSection, borLabel, placeDiagram, dropEmptyCards,
+  fieldsSection, allFieldsSection, borLabel, placeDiagram, dropEmptyCards,
 } from './html.mjs';
 
 const buildRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,6 +56,7 @@ function writeSite(dir, { pages, rendered, embeds }) {
       ...shared, ...s, diagram,
       title: esc(page.title), summary: esc(page.summary), chip: chip(page.type), bor: borLabel(page), badges: badges(page),
       fields: fieldsSection(page, pagesById),
+      allFields: allFieldsSection(page, pagesById),
       body,
     }));
     fs.writeFileSync(path.join(dir, `${page.id}.html`), html);

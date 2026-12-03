@@ -89,3 +89,27 @@ test('glossary term or alias defined twice is rejected', () => {
   assert.ok(hasErr(r, /glossary\.yaml$/, /"Y".*重复/));
   assert.ok(hasErr(r, /glossary\.yaml$/, /"X".*重复/));
 });
+
+const sysFields = (table, names) => JSON.stringify({ table, release: 'r', date: 'd', source: 'DD03L/DD04T',
+  fields: names.map(n => ({ name: n, key: false, rollname: n, type: 'CHAR', length: 1, decimals: 0, text: 't' })) });
+const tablePage = (id, fields) => `---\nid: ${id}\ntype: table\ntitle: T\nsummary: S\nfields:\n${fields.map(f => `  - {name: ${f}, desc: d}`).join('\n')}\n---\n正文\n`;
+
+test('table-fields: attached to the matching table page', () => {
+  const r = loadContent(tmpContent({ 'table/table-EKBE.md': tablePage('table-EKBE', ['VGABE']), 'table-fields/EKBE.json': sysFields('EKBE', ['VGABE', 'BELNR']) }));
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.pages[0].allFields.fields.length, 2);
+});
+
+test('table-fields: a 重点字段 missing from the system list is an error', () => {
+  const r = loadContent(tmpContent({ 'table/table-EKBE.md': tablePage('table-EKBE', ['VGABE', 'GHOST']), 'table-fields/EKBE.json': sysFields('EKBE', ['VGABE']) }));
+  assert.ok(hasErr(r, /table-EKBE\.md$/, /GHOST.*系统字段清单/));
+});
+
+test('table-fields: file without a page, bad shape, duplicate field are errors', () => {
+  const r1 = loadContent(tmpContent({ 'concept/concept-a.md': page('concept-a'), 'table-fields/MARA.json': sysFields('MARA', ['MATNR']) }));
+  assert.ok(hasErr(r1, /MARA\.json$/, /table-MARA/));
+  const r2 = loadContent(tmpContent({ 'table/table-EKBE.md': tablePage('table-EKBE', ['A']), 'table-fields/EKBE.json': '{"table":"EKBE","fields":[{"name":"A"}]}' }));
+  assert.ok(hasErr(r2, /EKBE\.json$/, /key/));
+  const r3 = loadContent(tmpContent({ 'table/table-EKBE.md': tablePage('table-EKBE', ['A']), 'table-fields/EKBE.json': sysFields('EKBE', ['A', 'a']) }));
+  assert.ok(hasErr(r3, /EKBE\.json$/, /重复/));
+});

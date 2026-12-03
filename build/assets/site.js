@@ -180,7 +180,39 @@
     });
   }
 
-  function init() { initSearch(); initTerms(); initDiagramOverlays(); }
+  // ---------- full field list (table pages) ----------
+  // Text filter + "only key / picked fields" toggle; a #af-<FIELD> link opens the collapsed list first.
+  function initFieldFilters() {
+    Array.prototype.forEach.call(document.querySelectorAll('details.all-fields'), function (box) {
+      var input = box.querySelector('.field-filter');
+      var only = box.querySelector('.field-only-picked');
+      var count = box.querySelector('.field-count');
+      var rows = box.querySelectorAll('tbody tr');
+      function apply() {
+        var q = (input.value || '').trim().toLowerCase();
+        var shown = 0;
+        Array.prototype.forEach.call(rows, function (tr) {
+          var ok = (!q || tr.textContent.toLowerCase().indexOf(q) >= 0)
+            && (!only.checked || tr.classList.contains('is-picked') || !!tr.querySelector('.chip-key'));
+          tr.hidden = !ok;
+          if (ok) shown++;
+        });
+        count.textContent = shown === rows.length ? '' : '显示 ' + shown + ' / ' + rows.length;
+      }
+      input.addEventListener('input', apply);
+      only.addEventListener('change', apply);
+    });
+    function openTarget() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var t = id && document.getElementById(id);
+      var box = t && t.closest && t.closest('details.all-fields');
+      if (box && !box.open) { box.open = true; t.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', openTarget);
+    openTarget();
+  }
+
+  function init() { initSearch(); initTerms(); initDiagramOverlays(); initFieldFilters(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })(window, typeof document === 'undefined' ? undefined : document);

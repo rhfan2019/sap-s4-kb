@@ -1,0 +1,12 @@
+{
+  "table": "EKBE",
+  "release": "S/4HANA 2020 (S4CORE 105)",
+  "date": "2026-12-03",
+  "source": "DD03L/DD04T",
+  "fields": [
+    { "name": "EBELN", "key": true, "rollname": "EBELN", "checktable": "EKKO", "type": "CHAR", "length": 10, "decimals": 0, "text": "采购凭证编号" },
+    { "name": "VGABE", "key": true, "rollname": "VGABE", "type": "CHAR", "length": 1, "decimals": 0, "text": "交易/事件类型，采购订单历史" },
+    { "name": "BELNR", "key": true, "rollname": "MBLNR", "type": "CHAR", "length": 10, "decimals": 0, "text": "物料凭证编号" },
+    { "name": "DMBTR", "key": false, "rollname": "DMBTR_CS", "type": "CURR", "length": 13, "decimals": 2, "text": "本币金额" }
+  ]
+}

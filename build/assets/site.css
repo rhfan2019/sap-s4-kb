@@ -264,3 +264,14 @@ sup a { font-size: 0.75em; padding: 0 0.1em; }
   .site-header-inner { gap: 0.5rem; }
   .search { flex-basis: 100%; }
 }
+
+/* ---------- full field list ---------- */
+.field-systext { margin-top: 0.25rem; font-size: 0.82rem; color: var(--text-muted); }
+.all-fields-note { margin: 0 0 0.6rem; color: var(--text-muted); font-size: 0.9rem; }
+details.all-fields > summary { cursor: pointer; font-weight: 600; padding: 0.3rem 0; }
+.all-fields-tools { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; margin: 0.6rem 0; font-size: 0.9rem; }
+.field-filter { flex: 1 1 16rem; padding: 0.4rem 0.6rem; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--panel); color: inherit; font: inherit; }
+.field-count { color: var(--text-muted); }
+.all-field-table td:nth-child(2) { white-space: normal; }
+.all-field-table tr.is-picked { background: var(--amber-soft); }
+.chip-pick { color: var(--amber, #b45309); background: var(--amber-soft); margin-left: 0.35rem; text-decoration: none; }

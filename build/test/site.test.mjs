@@ -176,10 +176,10 @@ test('reviewed.json mismatch fails the build', () => {
   assert.ok(!fs.existsSync(out));
 });
 
-test('table pages render key fields after the summary card', () => {
+test('table pages render 重点字段 after the summary card', () => {
   const { out } = buildOnce();
   const ekbe = read(out, 'table-ekbe.html');
-  const i = ekbe.indexOf('关键字段');
+  const i = ekbe.indexOf('重点字段');
   assert.ok(i > ekbe.indexOf('记录收货与发票') && i < ekbe.indexOf('<article'), 'after summary, before body');
   const sec = ekbe.slice(i, ekbe.indexOf('<article'));
   assert.match(sec, /class="table-scroll"/);
@@ -187,10 +187,26 @@ test('table pages render key fields after the summary card', () => {
   assert.match(sec, /<tr id="f-VGABE">.*<code>VGABE<\/code>.*主键/s);
   assert.match(sec, /<tr id="f-EBELN">.*采购凭证号.*<a href="table-ekpo\.html">EKPO<\/a>/s);
   const ekpo = read(out, 'table-ekpo.html');
-  const s2 = ekpo.slice(ekpo.indexOf('关键字段'));
+  const s2 = ekpo.slice(ekpo.indexOf('重点字段'));
   assert.match(s2, /<td>MARA<\/td>/);
   assert.doesNotMatch(s2.slice(s2.indexOf('f-EBELN'), s2.indexOf('</tr>', s2.indexOf('f-EBELN'))), /<a /);
-  assert.ok(!read(out, 'obj-po.html').includes('关键字段'));
+  assert.ok(!read(out, 'obj-po.html').includes('重点字段'));
+});
+
+test('table pages with a system field list render 全部字段 after the body', () => {
+  const { out } = buildOnce();
+  const ekbe = read(out, 'table-ekbe.html');
+  assert.match(ekbe, /<tr id="f-VGABE">.*系统说明：交易\/事件类型/s, 'system text under the plain-language desc');
+  const i = ekbe.indexOf('全部字段（4 个）');
+  assert.ok(i > ekbe.indexOf('</article>'), 'after body');
+  const sec = ekbe.slice(i);
+  assert.match(sec, /<details class="all-fields">/);
+  assert.match(sec, /<tr id="af-VGABE" class="is-picked">.*重点/s);
+  assert.match(sec, /<tr id="af-BELNR"><td><code>BELNR<\/code> <span class="chip chip-key">主键<\/span><\/td><td>物料凭证编号<\/td><td><code>MBLNR<\/code><\/td><td>CHAR 10<\/td>/);
+  assert.match(sec, /<tr id="af-DMBTR">.*CURR 13,2/s);
+  assert.match(sec, /<tr id="af-EBELN".*<a href="table-ekko\.html">EKKO<\/a>|<tr id="af-EBELN".*<td>EKKO<\/td>/s);
+  assert.match(ekbe, /<span class="term" tabindex="0" data-def="物料凭证编号（系统字段说明）">EKBE-BELNR<\/span>/);
+  assert.ok(!read(out, 'table-ekpo.html').includes('全部字段'), 'no list without a table-fields file');
 });
 
 test('object pages show BOR next to the type chip', () => {

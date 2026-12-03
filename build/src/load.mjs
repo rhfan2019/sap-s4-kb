@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
+import { attachTableFields } from './tablefields.mjs';
 import { TYPES, validateMeta, validateGlossaryEntry } from './schema.mjs';
 
 /** Split "---\n<yaml>\n---\n<body>"; bodyStartLine is 1-based line of first body line. */
@@ -90,5 +91,6 @@ export function loadContent(contentDir) {
       glossary.push({ term: e.term, aliases: e.aliases ?? [], def: e.def, link: e.link });
     }
   }
+  if (!errors.length) errors.push(...attachTableFields(contentDir, pages));
   return { pages, glossary, errors };
 }

@@ -7,4 +7,4 @@ fields:
   - { name: VGABE, desc: 事务/事件类型, key: true }
   - { name: EBELN, desc: 采购凭证号, check: EKPO }
 ---
-表正文。
+表正文，见 {{EKBE-BELNR}}。

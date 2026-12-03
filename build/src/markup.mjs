@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { systemField } from './tablefields.mjs';
 
 /** Block-level placeholder left in renderBody's html where `<!-- diagram -->` stood (see diagramSlot). */
 export const DIAGRAM_SLOT = '<!--\uE000diagram-slot\uE001-->';
@@ -77,6 +78,11 @@ export function renderBody(page, ctx) {
         const tp = lowerPages.get(`table-${fm[1]}`.toLowerCase());
         const f = tp?.fields?.find(f => f.name.toLowerCase() === fm[2].toLowerCase());
         if (f) return place(`<span class="term" tabindex="0" data-def="${esc(f.desc)}">${esc(x)}</span>`);
+        const sf = systemField(tp, fm[2]);
+        if (sf) {
+          const def = `${sf.text || sf.rollname || sf.name}（系统字段说明）`;
+          return place(`<span class="term" tabindex="0" data-def="${esc(def)}">${esc(x)}</span>`);
+        }
       }
       return fail(`术语 {{${x}}} 在术语表和表字段中都找不到`);
     }
