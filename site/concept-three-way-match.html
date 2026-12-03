@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>三单匹配 (Three-Way Match) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-concept">概念</span></div>
+    <h1>三单匹配 (Three-Way Match)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>三单匹配就是付钱前把“订了什么价”（采购订单）、“到了多少”（收货）、“要收多少钱”（发票）三样东西放在一起核对；对得上就正常记账等付款，差得太多就记账但先冻结付款。</p></div>
+  
+  <article class="card body">
+<h2>生活类比</h2>
+<p>社团买 100 件文化衫，每件 10 元，你负责报销。付钱给商家之前，你会掏出三样东西对一对：</p>
+<ol>
+<li><strong>订单截图</strong>：当初说好 100 件、每件 10 元；</li>
+<li><strong>签收记录</strong>：实际只到了 80 件；</li>
+<li><strong>商家的收款单</strong>：写着 100 件、每件 10.5 元，共 1050 元。</li>
+</ol>
+<p>一对就发现两个问题：件数多收了 20 件的钱，单价也比说好的贵了 0.5 元。你不会直接付 1050 元，而是先把这张收款单“压着”，问清楚再说。</p>
+<p>这三样东西放一起核对，就是 <span class="term" tabindex="0" data-def="付钱给供应商之前，把采购订单（订了什么价）、收货（到了多少）、发票（要收多少钱）三样东西放在一起核对，对得上才放心付款。"><a href="concept-three-way-match.html">三单匹配</a></span>（Three-Way Match）：订单 = <span class="term" tabindex="0" data-def="公司发给供应商的正式订货单：买什么、买多少、什么价、什么时候送到。"><a href="obj-purchase-order.html">采购订单</a></span>，签收记录 = <span class="term" tabindex="0" data-def="仓库确认供应商的货已经到了，并在系统里登记入库。"><a href="obj-goods-receipt.html">收货</a></span>，收款单 = 供应商发票。</p>
+<h2>为什么需要它</h2>
+<p>公司每天收到大量发票。如果只看发票就付钱，多收、错价、货没到就收钱的情况都可能漏过去。三单匹配是 SAP 里记采购业务的标准做法，用来保证每张发票都有对应的收货、每批收到的货都有发票 <sup><a href="#src-1">[1]</a></sup>。在 SAP 里，这个核对发生在 <span class="term" tabindex="0" data-def="收到供应商发票后，在系统里登记并核对它与采购订单、收货是否一致；登记成功后，这笔钱正式记到应付供应商的账上。"><a href="obj-supplier-invoice.html">发票校验</a></span>（Invoice Verification）这一步，界面是 <a href="tcode-MIRO.html">MIRO 输入供应商发票 (Enter Incoming Invoice)</a>。</p>
+<h2>在 SAP 里怎么体现</h2>
+<p>还是用上面的例子：订单 100 件 × 10 元，已收货 80 件，发票 100 件 × 10.5 元。（为便于理解，这里不算税。）</p>
+<p><strong>系统比什么</strong> <sup><a href="#src-2">[2]</a></sup>：</p>
+<table>
+<thead>
+<tr>
+<th>比较项</th>
+<th>怎么比</th>
+<th>例子里的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数量差异</td>
+<td>发票数量 vs “还可以开票的数量”（已收货数量 − 已开票数量）</td>
+<td>发票 100 件，可开票只有 80 件 → 有差异</td>
+</tr>
+<tr>
+<td>价格差异</td>
+<td>发票单价（发票金额 ÷ 发票数量） vs 采购订单净价</td>
+<td>10.5 元 vs 10 元 → 有差异</td>
+</tr>
+</tbody></table>
+<p>已收货多少、已开票多少，都按订单行记在采购订单历史里（<a href="table-EKBE.html">EKBE 采购订单历史 (History per Purchasing Document)</a>）。</p>
+<p><strong>差异多大算“对上了”</strong>：公司会预先设好 <span class="term" tabindex="0" data-def="允许的“误差范围”：差异在这个范围内，系统就当作对上了；超出范围，系统就会提醒或拦住。">容差</span>。系统按差异大小分三种结果 <sup><a href="#src-2">[2]</a></sup>：</p>
+<ul>
+<li>差异在容差内：直接接受，不提示、不冻结；</li>
+<li>超过下限：给提示，但发票可以过账，也不冻结；</li>
+<li>超过上限：给提示，发票<strong>仍然可以过账</strong>，但会被自动 <span class="term" tabindex="0" data-def="给一笔应付款打上“先别付”的标记。发票照样记账，但自动付款时会跳过它，直到有人解除冻结。"><a href="concept-price-variance-block.html">冻结付款</a></span>。</li>
+</ul>
+<p>注意冻结是整张发票的事：哪怕只有一行有差异，整张发票都不能付款 <sup><a href="#src-2">[2]</a></sup>。</p>
+<p><strong>冻结之后</strong> —— 发票过账、该记的账照常记（记账方式见 <a href="concept-grir.html">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</a>），只是到付款时会被跳过 <sup><a href="#src-3">[3]</a></sup>。采购员和供应商把差异弄清楚后，在 <a href="tcode-MRBR.html">MRBR 解除冻结的发票 (Release Blocked Invoices)</a> 里解除冻结 <sup><a href="#src-3">[3]</a></sup>；如果后来补收了货、或者改了订单价格，让原来的差异不再成立，MRBR 的自动解除功能能把它放行 <sup><a href="#src-3">[3]</a></sup>。解除后，系统去掉的是财务凭证里供应商那一行上的付款冻结 <sup><a href="#src-3">[3]</a></sup>。</p>
+<h3>收货在前，还是发票在前？</h3>
+<p>有些订单行设置了“基于收货的发票校验”（Goods-Receipt-Based Invoice Verification）：采购员在订单行上决定开不开 <sup><a href="#src-4">[4]</a></sup>。开了以后，发票的每一行都能一一对到某一次收货 <sup><a href="#src-4">[4]</a></sup>——分几批送货时尤其有用。<mark class="unverified" title="待核实">不开这个设置时，发票也可能先于收货登记；这时发票金额先记到 GR/IR，等货到了再对平。</mark></p>
+<h3>除了数量和价格</h3>
+<p>价格和数量是最常见的冻结原因。除此之外，财务也可以在发票抬头上手工选一个付款冻结码（例如 R = Invoice Verification），或按金额、随机抽查来冻结 <sup><a href="#src-5">[5]</a></sup>。这些不属于三单匹配本身，入门知道“冻结原因不止一种”即可。冻结原因记在哪里、怎么解冻，见 <a href="concept-price-variance-block.html">价格差异与发票冻结 (Price Variance and Invoice Blocking)</a>。</p>
+</article>
+  <section class="section diagram"><h2>流程图</h2><figure class="diagram" data-diagram-type="workflow"><div class="diagram-stage"><iframe class="diagram-frame" src="dia-three-way-match.html" title="三单匹配 (Three-Way Match) 流程图" loading="lazy"></iframe><button type="button" class="diagram-overlay" hidden><span class="diagram-overlay-hint">点击以操作图</span></button></div><figcaption><a href="dia-three-way-match.html">全屏打开</a></figcaption></figure><nav class="diagram-links" aria-label="图中对象"><span class="diagram-links-label">图中对象</span><a href="tcode-MIRO.html">MIRO 核对</a><a href="tcode-MRBR.html">MRBR 解除冻结</a></nav></section>
+  <article class="card body">
+
+<h2>技术细节</h2>
+<ul>
+<li>登记发票并做匹配：<a href="tcode-MIRO.html">MIRO 输入供应商发票 (Enter Incoming Invoice)</a>（Enter Incoming Invoice）。</li>
+<li>解除冻结：<a href="tcode-MRBR.html">MRBR 解除冻结的发票 (Release Blocked Invoices)</a>（Release Blocked Invoices）。</li>
+<li>已收货 / 已开票的历史：<a href="table-EKBE.html">EKBE 采购订单历史 (History per Purchasing Document)</a>（VGABE = 1 收货，2 发票）。</li>
+<li>“基于收货的发票校验”开关是采购订单行表 EKPO 的字段 WEBRE（数据元素描述：Indicator: GR-Based Invoice Verification，已在系统核对）。</li>
+<li>发票抬头存于 RBKP，行项目存于 RSEG。RBKP 上有付款冻结字段 ZLSPR（已在系统核对存在）；<mark class="unverified" title="待核实">MIRO 抬头上手工选的付款冻结码就存在这个字段里。</mark></li>
+</ul>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/understanding-purchasing-mm-integration" target="_blank" rel="noopener noreferrer">SAP Learning – Understanding Purchasing (MM Integration)（S/4HANA Financial Accounting 课程）</a></li><li id="src-2"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/entering-invoices-with-variances-1" target="_blank" rel="noopener noreferrer">SAP Learning – Entering Invoices with Variances（Invoice Verification in SAP S/4HANA 课程）</a></li><li id="src-3"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/releasing-blocked-invoices-1" target="_blank" rel="noopener noreferrer">SAP Learning – Releasing Blocked Invoices（Invoice Verification in SAP S/4HANA 课程）</a></li><li id="src-4"><a href="https://help.sap.com/doc/ea71b6531de6b64ce10000000a174cb4/1610%20002/en-US/c76fb6531de6b64ce10000000a174cb4.html" target="_blank" rel="noopener noreferrer">SAP Help – Goods-Receipt-Based Invoice Verification（S/4HANA 1610）</a></li><li id="src-5"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/use-further-blocking-reasons" target="_blank" rel="noopener noreferrer">SAP Learning – Use Further Blocking Reasons（Invoice Verification in SAP S/4HANA 课程）</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li><li><a class="link-card" href="table-EKBE.html">
+    <span class="link-title">EKBE 采购订单历史 (History per Purchasing Document)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKBE 是采购订单的“流水账”：这张订单的每一行后来收了几次货、来了几张发票，每发生一次就记一行，并写明对应的是哪张凭证。</span></a></li><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li><li><a class="link-card" href="tcode-MRBR.html">
+    <span class="link-title">MRBR 解除冻结的发票 (Release Blocked Invoices)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MRBR 用来给“被冻结付款”的发票解冻：差异核实清楚后，在这里放行，发票才能被付款。</span></a></li><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li><li><a class="link-card" href="concept-price-variance-block.html">
+    <span class="link-title">价格差异与发票冻结 (Price Variance and Invoice Blocking)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">发票单价比订单贵太多（或数量、日期等对不上）时，SAP 照样让发票过账，但把它冻结付款：冻结原因记在发票行上，真正挡住付款的冻结记在财务凭证的供应商行上；差异弄清楚后，在 MRBR 里解冻，付款运行才会付它。</span></a></li><li><a class="link-card" href="concept-po-history.html">
+    <span class="link-title">采购订单历史 (Purchase Order History)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">采购订单历史是挂在每个订单行下面的“后续流水账”：每收一次货、每来一张发票，系统都自动记一笔。看它就知道这一行订了多少、到了多少、开票多少、还差多少；发票校验也靠它来建议数量和金额。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="obj-purchase-order.html">
+    <span class="link-title">采购订单 (Purchase Order)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购订单是公司正式发给供应商的“我要买”的单子：向谁买、买什么、多少、什么价、哪天送到哪个工厂。它保存后发给供应商，之后的收货和发票都对着它来核对。</span></a></li><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li><li><a class="link-card" href="concept-po-history.html">
+    <span class="link-title">采购订单历史 (Purchase Order History)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">采购订单历史是挂在每个订单行下面的“后续流水账”：每收一次货、每来一张发票，系统都自动记一笔。看它就知道这一行订了多少、到了多少、开票多少、还差多少；发票校验也靠它来建议数量和金额。</span></a></li><li><a class="link-card" href="concept-price-variance-block.html">
+    <span class="link-title">价格差异与发票冻结 (Price Variance and Invoice Blocking)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">发票单价比订单贵太多（或数量、日期等对不上）时，SAP 照样让发票过账，但把它冻结付款：冻结原因记在发票行上，真正挡住付款的冻结记在财务凭证的供应商行上；差异弄清楚后，在 MRBR 里解冻，付款运行才会付它。</span></a></li><li><a class="link-card" href="table-EKBE.html">
+    <span class="link-title">EKBE 采购订单历史 (History per Purchasing Document)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKBE 是采购订单的“流水账”：这张订单的每一行后来收了几次货、来了几张发票，每发生一次就记一行，并写明对应的是哪张凭证。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li><li><a class="link-card" href="tcode-MRBR.html">
+    <span class="link-title">MRBR 解除冻结的发票 (Release Blocked Invoices)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MRBR 用来给“被冻结付款”的发票解冻：差异核实清楚后，在这里放行，发票才能被付款。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

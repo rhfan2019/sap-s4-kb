@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>BAPI_INCOMINGINVOICE_CREATE1 创建供应商发票 (Hold/Park/Post Incoming Invoice) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-bapi">BAPI</span></div>
+    <h1>BAPI_INCOMINGINVOICE_CREATE1 创建供应商发票 (Hold/Park/Post Incoming Invoice)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>程序里登记供应商发票用的 BAPI：传入发票抬头和发票行（对应哪张订单的哪一行、多少钱），可以选择保留、暂存或直接过账，返回发票凭证号和年度；相当于在程序里做 MIRO。</p></div>
+  
+  <article class="card body">
+<h2>用途</h2>
+<p>BAPI_INCOMINGINVOICE_CREATE1 在系统中的描述是 “Invoice Verification: Hold/ Park/ Park As Complete/ Post Incoming Invoice”。外部系统（例如发票扫描识别系统）要把 <span class="term" tabindex="0" data-def="供应商开来的“请付款”的单据。公司在 SAP 里对照采购订单登记它，过账后这笔钱就记到欠供应商的账上。"><a href="obj-supplier-invoice.html">供应商发票</a></span> 录进 SAP 时，调用这个 <span class="term" tabindex="0" data-def="SAP 提供给程序调用的标准接口（一种功能模块）。写程序时调用它来创建、修改或读取业务数据，不用在界面上一步步手工操作。">BAPI</span>；效果相当于在 <a href="tcode-MIRO.html">MIRO 输入供应商发票 (Enter Incoming Invoice)</a> 里登记发票，结果存于 <a href="table-RBKP.html">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</a>（抬头）和 <a href="table-RSEG.html">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</a>（行项目）。</p>
+<p>从描述可以看出，它不只能直接过账，还能把发票“保留”（Hold）、“<span class="term" tabindex="0" data-def="先把发票存进系统、暂不正式过账：内容可以反复修改补充，核对完再过账。SAP 中文界面常把它译作“预制”。">暂存</span>”（Park）或“暂存并标记为已录完”（Park As Complete）。</p>
+<p>相关的还有：BAPI_INCOMINGINVOICE_CREATE（系统描述 “Invoice Verification: Post Incoming Invoice”）、BAPI_INCOMINGINVOICE_PARK（系统描述 “Invoice Verification: Park Incoming Invoice”）、BAPI_INCOMINGINVOICE_POST（把暂存的发票过账，描述 “Post Provisional Invoice”）、BAPI_INCOMINGINVOICE_CANCEL（冲销发票）、BAPI_INCOMINGINVOICE_GETDETAIL（显示发票）。<mark class="unverified" title="待核实">BAPI_INCOMINGINVOICE_CREATE 只能直接过账；新开发用 CREATE1。</mark></p>
+<h2>关键参数</h2>
+<p>参数名与结构取自系统中的签名（只列入门需要的）：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>方向</th>
+<th>结构</th>
+<th>人话说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HEADERDATA</td>
+<td>import</td>
+<td>BAPI_INCINV_CREATE_HEADER</td>
+<td>抬头：发票/贷项标识（INVOICE_IND）、凭证日期（DOC_DATE）、过账日期（PSTNG_DATE）、参考号（REF_DOC_NO）、公司代码（COMP_CODE）、币种（CURRENCY）、发票总额（GROSS_AMOUNT）、是否自动算税（CALC_TAX_IND）等</td>
+</tr>
+<tr>
+<td>INVOICESTATUS</td>
+<td>import（默认 &#39;5&#39;）</td>
+<td>BAPI_INCINV_CREATE_STATUS-RBSTAT</td>
+<td>发票保存成什么状态，见下文</td>
+</tr>
+<tr>
+<td>INVOICEDOCNUMBER</td>
+<td>export</td>
+<td>BAPI_INCINV_FLD-INV_DOC_NO</td>
+<td>新的发票凭证号</td>
+</tr>
+<tr>
+<td>FISCALYEAR</td>
+<td>export</td>
+<td>BAPI_INCINV_FLD-FISC_YEAR</td>
+<td>年度</td>
+</tr>
+<tr>
+<td>ITEMDATA</td>
+<td>tables（<strong>必填</strong>）</td>
+<td>BAPI_INCINV_CREATE_ITEM</td>
+<td>发票行：行号（INVOICE_DOC_ITEM）、采购订单号与行号（PO_NUMBER / PO_ITEM）、金额（ITEM_AMOUNT）、数量与单位（QUANTITY / PO_UNIT）、税码（TAX_CODE）、参考凭证（REF_DOC / REF_DOC_YEAR / REF_DOC_IT）</td>
+</tr>
+<tr>
+<td>ACCOUNTINGDATA</td>
+<td>tables（可选）</td>
+<td>BAPI_INCINV_CREATE_ACCOUNT</td>
+<td>有账户分配的订单行的分配数据</td>
+</tr>
+<tr>
+<td>GLACCOUNTDATA</td>
+<td>tables（可选）</td>
+<td>BAPI_INCINV_CREATE_GL_ACCOUNT</td>
+<td>直接记到总账科目的行</td>
+</tr>
+<tr>
+<td>TAXDATA</td>
+<td>tables（可选）</td>
+<td>BAPI_INCINV_CREATE_TAX</td>
+<td>税额数据</td>
+</tr>
+<tr>
+<td>RETURN</td>
+<td>tables（<strong>必填</strong>）</td>
+<td>BAPIRET2</td>
+<td>处理结果消息</td>
+</tr>
+<tr>
+<td>EXTENSIONIN / EXTENSIONOUT</td>
+<td>tables（可选）</td>
+<td>BAPIPAREX</td>
+<td>客户扩展字段</td>
+</tr>
+</tbody></table>
+<p><strong>INVOICESTATUS 取什么值</strong>：它的类型来自发票状态字段 RBSTAT，取值写在 SAP 标准域 RBSTAT 里（已在系统核对）。系统中域值的描述：&#39;5&#39; = Posted，&#39;A&#39; = Parked，&#39;B&#39; = Parked and completed，&#39;D&#39; = Entered and held；签名里的默认值是 &#39;5&#39;。<mark class="unverified" title="待核实">传 '5' 即直接过账，'A' 暂存，'B' 暂存并录完，'D' 保留。</mark>暂存的发票会更新采购订单历史，保留的发票则不会 <sup><a href="#src-1">[1]</a></sup>。</p>
+<p>用本知识库的例子：对那张 100 个 × 10 元的订单开票 1000 元（不算税），HEADERDATA-GROSS_AMOUNT = 1000，ITEMDATA 一行：PO_NUMBER / PO_ITEM 指向订单行，QUANTITY = 100，ITEM_AMOUNT = 1000。</p>
+<h2>调用注意</h2>
+<ul>
+<li><mark class="unverified" title="待核实">HEADERDATA-INVOICE_IND 传 'X' 表示发票，传空表示贷项凭证（供应商退钱的单据）。</mark></li>
+<li><mark class="unverified" title="待核实">订单行要求按收货做发票校验时，ITEMDATA 还要用 REF_DOC / REF_DOC_YEAR / REF_DOC_IT 指明对应哪一次收货的物料凭证。</mark></li>
+<li>RETURN 是 tables 参数（一张消息表），调用后要遍历它。<mark class="unverified" title="待核实">RETURN 里有 TYPE = 'E' 或 'A' 的消息就算失败：不要提交，调用 BAPI_TRANSACTION_ROLLBACK；没有这类消息时才调用 BAPI_TRANSACTION_COMMIT（之后马上要读新凭证时传 WAIT = 'X'）；没提交之前，返回的凭证号不能当作已保存。</mark></li>
+<li>BAPI_TRANSACTION_COMMIT 和 BAPI_TRANSACTION_ROLLBACK 都是 SAP 提供的<span class="term" tabindex="0" data-def="ABAP 里可被其他程序调用的一段公共程序，有固定的输入输出参数，像编程里的“函数”。">功能模块</span>，系统描述分别为 “Execute external Commit when using BAPIs” 和 “Execute external Rollback when using BAPIs”。BAPI_TRANSACTION_COMMIT 的参数 WAIT 不为空时，它执行的是 COMMIT WORK AND WAIT（等数据库更新完成再返回）。</li>
+<li><mark class="unverified" title="待核实">过账时同样会做数量、价格检查；差异超出容差时通常仍可过账但被冻结付款；视消息配置，也可能作为错误无法保存，和在 MIRO 里一样。</mark></li>
+</ul>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/parking-of-documents" target="_blank" rel="noopener noreferrer">SAP Learning – Parking of Documents（Invoice Verification in SAP S/4HANA 课程）</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

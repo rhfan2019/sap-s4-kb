@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>EINA 采购信息记录一般数据 (Purchasing Info Record: General Data) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-table">表</span></div>
+    <h1>EINA 采购信息记录一般数据 (Purchasing Info Record: General Data)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="obj-info-record.html">
+    <span class="link-title">采购信息记录 (Purchasing Info Record)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购信息记录记下“某个供应商供应某个物料”的采购资料：价格条件、交货天数、容差、上一张订单号等；下采购订单时，系统把这些资料当作默认值带出来。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>EINA 是采购信息记录的“上半张”：每条信息记录一行，写明是哪个供应商、哪个物料（或物料组），以及供应商自己的物料号等不分采购组织的资料。价格等采购条件在下半张 EINE 里。</p></div>
+  <section class="section fields"><h2>重点字段</h2><div class="table-scroll"><table class="field-table">
+<thead><tr><th>字段</th><th>说明</th><th>检查表</th></tr></thead><tbody><tr id="f-MANDT"><td><code>MANDT</code> <span class="chip chip-key">主键</span></td><td>集团号<div class="field-systext">系统说明：集团</div></td><td>T000</td></tr><tr id="f-INFNR"><td><code>INFNR</code> <span class="chip chip-key">主键</span></td><td>信息记录号（10 位）：一条信息记录的编号<div class="field-systext">系统说明：采购信息记录号</div></td><td></td></tr><tr id="f-LIFNR"><td><code>LIFNR</code></td><td>供应商号<div class="field-systext">系统说明：供应商帐户号</div></td><td><a href="table-LFA1.html">LFA1</a></td></tr><tr id="f-MATNR"><td><code>MATNR</code></td><td>物料号。没有物料主数据、按物料组建的信息记录这里为空<div class="field-systext">系统说明：物料编号</div></td><td><a href="table-MARA.html">MARA</a></td></tr><tr id="f-MATKL"><td><code>MATKL</code></td><td>物料组<div class="field-systext">系统说明：物料组</div></td><td>T023</td></tr><tr id="f-TXZ01"><td><code>TXZ01</code></td><td>短文本（简短描述）<div class="field-systext">系统说明：采购信息记录的短文本</div></td><td></td></tr><tr id="f-IDNLF"><td><code>IDNLF</code></td><td>供应商自己的物料号（供应商目录里的编号）<div class="field-systext">系统说明：供应商使用的物料编号</div></td><td></td></tr><tr id="f-MEINS"><td><code>MEINS</code></td><td>采购订单单位：向这个供应商订货用的单位<div class="field-systext">系统说明：采购订单计量单位</div></td><td>T006</td></tr><tr id="f-UMREZ"><td><code>UMREZ</code></td><td>单位换算的分子：和 UMREN 一起把订单单位换算成基本计量单位<div class="field-systext">系统说明：有关订货价格单位转换为基本单位的分子</div></td><td></td></tr><tr id="f-UMREN"><td><code>UMREN</code></td><td>单位换算的分母<div class="field-systext">系统说明：订单单位到基本单位转换的分母</div></td><td></td></tr><tr id="f-LOEKZ"><td><code>LOEKZ</code></td><td>删除标记（只是标记，数据还在）<div class="field-systext">系统说明：采购信息：标记为删除的一般数据</div></td><td></td></tr><tr id="f-ERDAT"><td><code>ERDAT</code></td><td>创建日期<div class="field-systext">系统说明：记录创建日期</div></td><td></td></tr><tr id="f-ERNAM"><td><code>ERNAM</code></td><td>创建人<div class="field-systext">系统说明：创建对象的人员名称</div></td><td></td></tr></tbody></table></div></section>
+  <article class="card body">
+<h2>用途</h2>
+<p>EINA 记录“<strong>谁</strong>卖<strong>什么</strong>给我们”。它和 <a href="table-EINE.html">EINE 采购信息记录采购组织数据 (Purchasing Info Record: Purchasing Organization Data)</a> 合起来才是一条完整的 <span class="term" tabindex="0" data-def="记录“某个供应商供应某个物料”的采购资料（价格、交货天数等）的主数据。下采购订单时，系统可以从这里带出默认价格。"><a href="obj-info-record.html">采购信息记录</a></span>：</p>
+<ul>
+<li>EINA：供应商 + 物料这对关系本身，以及和采购组织无关的资料（供应商的物料号、订单单位等）；</li>
+<li>EINE：这对关系在某个采购组织（或某个工厂）下的采购条件，例如价格、计划交货天数 <sup><a href="#src-1">[1]</a></sup><sup><a href="#src-2">[2]</a></sup>。</li>
+</ul>
+<p>打个比方：EINA 是“小王的奶茶店卖珍珠奶茶”这条事实；EINE 是“对我们社团、在东校区这家分店，珍珠奶茶 12 元一杯、提前 1 天订”这些条件。</p>
+<p>信息记录不一定挂在物料号上：也可以记录某个物料组和某个供应商之间的关系 <sup><a href="#src-2">[2]</a></sup>，这时 <span class="term" tabindex="0" data-def="物料号。没有物料主数据、按物料组建的信息记录这里为空">EINA-MATNR</span> 为空、只填 <span class="term" tabindex="0" data-def="物料组">EINA-MATKL</span>。</p>
+<h2>与其他表的关系</h2>
+<ul>
+<li><strong>EINE</strong>：用 INFNR 挂在 EINA 下面。一条 EINA 可以对应<strong>多条</strong> EINE（不同采购组织、不同工厂、不同信息类别各一条），详见 <a href="table-EINE.html">EINE 采购信息记录采购组织数据 (Purchasing Info Record: Purchasing Organization Data)</a>。</li>
+<li><strong>LFA1</strong>：EINA-LIFNR 指向供应商，见 <a href="table-LFA1.html">LFA1 供应商主数据一般部分 (Supplier Master (General Section))</a>。</li>
+<li><strong>MARA</strong>：EINA-MATNR 指向物料，见 <a href="table-MARA.html">MARA 物料一般数据 (General Material Data)</a>。</li>
+</ul>
+<h2>小心</h2>
+<ul>
+<li>EINA 的主键只有 INFNR，供应商和物料不是主键字段。按“供应商 + 物料”找信息记录时，要用 LIFNR 和 MATNR 做条件查询，而不是按主键直接读。<mark class="unverified" title="待核实">标准系统中，同一个供应商 + 同一个物料通常只有一条 EINA。</mark></li>
+<li>价格<strong>不在</strong> EINA 里：EINE 里有一个净价字段，<mark class="unverified" title="待核实">但实际生效的价格以“条件”形式另外存放，带有效期，EINE 上的净价只是其中一个参考值。</mark></li>
+</ul>
+
+  </article>
+  <section class="section all-fields"><h2>全部字段（41 个）</h2><p class="all-fields-note">从系统字典读出的全部标准字段（S/4HANA 2020 (S4CORE 105)，读取于 2026-12-03；来源 DD03L/DD04T）。说明是系统里数据元素的短文本，客户自己加的增强字段不列出。标“重点”的字段在上面有详细解释。</p>
+<details class="all-fields"><summary>展开全部 41 个字段</summary>
+<div class="all-fields-tools"><input type="search" class="field-filter" placeholder="过滤：字段名、说明或数据元素…" aria-label="过滤字段" autocomplete="off" spellcheck="false">
+<label><input type="checkbox" class="field-only-picked"> 只看主键和重点字段</label><span class="field-count" aria-live="polite"></span></div>
+<div class="table-scroll"><table class="field-table all-field-table">
+<thead><tr><th>字段</th><th>说明（系统）</th><th>数据元素</th><th>类型</th><th>检查表</th></tr></thead><tbody><tr id="af-MANDT" class="is-picked"><td><code>MANDT</code> <span class="chip chip-key">主键</span> <a class="chip chip-pick" href="#f-MANDT">重点</a></td><td>集团</td><td><code>MANDT</code></td><td>CLNT 3</td><td>T000</td></tr><tr id="af-INFNR" class="is-picked"><td><code>INFNR</code> <span class="chip chip-key">主键</span> <a class="chip chip-pick" href="#f-INFNR">重点</a></td><td>采购信息记录号</td><td><code>INFNR</code></td><td>CHAR 10</td><td></td></tr><tr id="af-MATNR" class="is-picked"><td><code>MATNR</code> <a class="chip chip-pick" href="#f-MATNR">重点</a></td><td>物料编号</td><td><code>MATNR</code></td><td>CHAR 40</td><td><a href="table-MARA.html">MARA</a></td></tr><tr id="af-MATKL" class="is-picked"><td><code>MATKL</code> <a class="chip chip-pick" href="#f-MATKL">重点</a></td><td>物料组</td><td><code>MATKL</code></td><td>CHAR 9</td><td>T023</td></tr><tr id="af-LIFNR" class="is-picked"><td><code>LIFNR</code> <a class="chip chip-pick" href="#f-LIFNR">重点</a></td><td>供应商帐户号</td><td><code>ELIFN</code></td><td>CHAR 10</td><td><a href="table-LFA1.html">LFA1</a></td></tr><tr id="af-LOEKZ" class="is-picked"><td><code>LOEKZ</code> <a class="chip chip-pick" href="#f-LOEKZ">重点</a></td><td>采购信息：标记为删除的一般数据</td><td><code>ILOEA</code></td><td>CHAR 1</td><td></td></tr><tr id="af-ERDAT" class="is-picked"><td><code>ERDAT</code> <a class="chip chip-pick" href="#f-ERDAT">重点</a></td><td>记录创建日期</td><td><code>ERDAT</code></td><td>DATS 8</td><td></td></tr><tr id="af-ERNAM" class="is-picked"><td><code>ERNAM</code> <a class="chip chip-pick" href="#f-ERNAM">重点</a></td><td>创建对象的人员名称</td><td><code>ERNAM</code></td><td>CHAR 12</td><td></td></tr><tr id="af-TXZ01" class="is-picked"><td><code>TXZ01</code> <a class="chip chip-pick" href="#f-TXZ01">重点</a></td><td>采购信息记录的短文本</td><td><code>EINATX</code></td><td>CHAR 40</td><td></td></tr><tr id="af-SORTL"><td><code>SORTL</code></td><td>无库存信息记录的排序字符串</td><td><code>SORTI</code></td><td>CHAR 10</td><td></td></tr><tr id="af-MEINS" class="is-picked"><td><code>MEINS</code> <a class="chip chip-pick" href="#f-MEINS">重点</a></td><td>采购订单计量单位</td><td><code>BSTME</code></td><td>UNIT 3</td><td>T006</td></tr><tr id="af-UMREZ" class="is-picked"><td><code>UMREZ</code> <a class="chip chip-pick" href="#f-UMREZ">重点</a></td><td>有关订货价格单位转换为基本单位的分子</td><td><code>UMBSZ</code></td><td>DEC 5</td><td></td></tr><tr id="af-UMREN" class="is-picked"><td><code>UMREN</code> <a class="chip chip-pick" href="#f-UMREN">重点</a></td><td>订单单位到基本单位转换的分母</td><td><code>UMBSN</code></td><td>DEC 5</td><td></td></tr><tr id="af-IDNLF" class="is-picked"><td><code>IDNLF</code> <a class="chip chip-pick" href="#f-IDNLF">重点</a></td><td>供应商使用的物料编号</td><td><code>IDNLF</code></td><td>CHAR 35</td><td></td></tr><tr id="af-VERKF"><td><code>VERKF</code></td><td>发生质疑事件时的责任销售员</td><td><code>VERKF</code></td><td>CHAR 30</td><td></td></tr><tr id="af-TELF1"><td><code>TELF1</code></td><td>供应商电话号码</td><td><code>TELF0</code></td><td>CHAR 16</td><td></td></tr><tr id="af-MAHN1"><td><code>MAHN1</code></td><td>第一次提醒/催询的天数</td><td><code>MAHN1</code></td><td>DEC 3</td><td></td></tr><tr id="af-MAHN2"><td><code>MAHN2</code></td><td>第二次提醒/催询的天数</td><td><code>MAHN2</code></td><td>DEC 3</td><td></td></tr><tr id="af-MAHN3"><td><code>MAHN3</code></td><td>第三次提醒/催询的天数</td><td><code>MAHN3</code></td><td>DEC 3</td><td></td></tr><tr id="af-URZNR"><td><code>URZNR</code></td><td>证书号</td><td><code>URZNR</code></td><td>CHAR 10</td><td></td></tr><tr id="af-URZDT"><td><code>URZDT</code></td><td>初始证明有效至</td><td><code>URZDT</code></td><td>DATS 8</td><td></td></tr><tr id="af-URZLA"><td><code>URZLA</code></td><td>原始认证的发货国</td><td><code>ULAND</code></td><td>CHAR 3</td><td>T005</td></tr><tr id="af-URZTP"><td><code>URZTP</code></td><td>批准目录</td><td><code>URZTP</code></td><td>CHAR 1</td><td>T069</td></tr><tr id="af-URZZT"><td><code>URZZT</code></td><td>编号</td><td><code>URZZT</code></td><td>CHAR 16</td><td></td></tr><tr id="af-LMEIN"><td><code>LMEIN</code></td><td>基本计量单位</td><td><code>MEINS</code></td><td>UNIT 3</td><td>T006</td></tr><tr id="af-REGIO"><td><code>REGIO</code></td><td>地区（省/自治区/直辖市、市、县）</td><td><code>REGIO</code></td><td>CHAR 3</td><td>T005S</td></tr><tr id="af-VABME"><td><code>VABME</code></td><td>已激活变量采购订单单位</td><td><code>VABME</code></td><td>CHAR 1</td><td></td></tr><tr id="af-LTSNR"><td><code>LTSNR</code></td><td>供应商子范围</td><td><code>LTSNR</code></td><td>CHAR 6</td><td>WYT1</td></tr><tr id="af-LTSSF"><td><code>LTSSF</code></td><td>排序序号</td><td><code>LTSSF</code></td><td>NUMC 5</td><td></td></tr><tr id="af-WGLIF"><td><code>WGLIF</code></td><td>供应商物料组</td><td><code>WGLIF</code></td><td>CHAR 18</td><td></td></tr><tr id="af-RUECK"><td><code>RUECK</code></td><td>退货协议</td><td><code>W_RUECKNV</code></td><td>CHAR 2</td><td>TWRV</td></tr><tr id="af-LIFAB"><td><code>LIFAB</code></td><td>可用（可供货的）开始日期</td><td><code>LIFAB</code></td><td>DATS 8</td><td></td></tr><tr id="af-LIFBI"><td><code>LIFBI</code></td><td>可用(可供货的)截至日期</td><td><code>LIFBI</code></td><td>DATS 8</td><td></td></tr><tr id="af-KOLIF"><td><code>KOLIF</code></td><td>先前供应商</td><td><code>KOLIF</code></td><td>CHAR 10</td><td><a href="table-LFA1.html">LFA1</a></td></tr><tr id="af-ANZPU"><td><code>ANZPU</code></td><td>点数</td><td><code>ANZPU</code></td><td>QUAN 13,3</td><td></td></tr><tr id="af-PUNEI"><td><code>PUNEI</code></td><td>点单位</td><td><code>PUNEI</code></td><td>UNIT 3</td><td>T006</td></tr><tr id="af-RELIF"><td><code>RELIF</code></td><td>常规供应商</td><td><code>RELIF</code></td><td>CHAR 1</td><td></td></tr><tr id="af-MFRNR"><td><code>MFRNR</code></td><td>制造商</td><td><code>MFRNR1</code></td><td>CHAR 10</td><td></td></tr><tr id="af-DUMMY_EINA_INCL_EEW_PS"><td><code>DUMMY_EINA_INCL_EEW_PS</code></td><td>信息记录可扩展性的数据元素</td><td><code>EINA_INCL_EEW</code></td><td>CHAR 1</td><td></td></tr><tr id="af-LASTCHANGEDATETIME"><td><code>LASTCHANGEDATETIME</code></td><td>长格式的 UTC 时戳 (YYYYMMDDhhmmssmmmuuun)</td><td><code>TIMESTAMPL</code></td><td>DEC 21,7</td><td></td></tr><tr id="af-ISEOPBLOCKED"><td><code>ISEOPBLOCKED</code></td><td>业务目的已完成</td><td><code>EOPBLOCKED</code></td><td>CHAR 1</td><td></td></tr></tbody></table></div></details></section>
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://help.sap.com/saphelp_46C/helpdata/EN/75/ee102f55c811d189900000e8322d00/content.htm" target="_blank" rel="noopener noreferrer">SAP Help – Purchasing Info Record（R/3 4.6C）</a></li><li id="src-2"><a href="https://learning.sap.com/courses/purchasing-in-sap-s-4hana/working-with-purchasing-info-records-1" target="_blank" rel="noopener noreferrer">SAP Learning – Working with Purchasing Info Records（Purchasing in SAP S/4HANA 课程）</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="proc-p2p-tables.html">
+    <span class="link-title">采购到付款涉及的表和表关系</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">把采购到付款一圈里用到的 15 张表画在一张图上：每张表的主键、靠哪些字段连到别的表、一对多还是一对一。实线是系统登记了的关联，虚线是靠字段值对上的逻辑关联。</span></a></li><li><a class="link-card" href="table-EINE.html">
+    <span class="link-title">EINE 采购信息记录采购组织数据 (Purchasing Info Record: Purchasing Organization Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EINE 是采购信息记录的“下半张”：同一条信息记录在每个采购组织（以及需要时每个工厂、每种信息类别）下各一行，存净价、计划交货天数、过量/不足交货容差、上一张采购订单号等采购条件。</span></a></li><li><a class="link-card" href="tcode-ME11.html">
+    <span class="link-title">ME11 创建采购信息记录 (Create Purchasing Info Record)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME11 用来手工创建采购信息记录：输入供应商、物料（或物料组）、采购组织和工厂，再填价格、交货天数等采购条件。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="proc-p2p-tables.html">
+    <span class="link-title">采购到付款涉及的表和表关系</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">把采购到付款一圈里用到的 15 张表画在一张图上：每张表的主键、靠哪些字段连到别的表、一对多还是一对一。实线是系统登记了的关联，虚线是靠字段值对上的逻辑关联。</span></a></li><li><a class="link-card" href="obj-info-record.html">
+    <span class="link-title">采购信息记录 (Purchasing Info Record)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购信息记录记下“某个供应商供应某个物料”的采购资料：价格条件、交货天数、容差、上一张订单号等；下采购订单时，系统把这些资料当作默认值带出来。</span></a></li><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li><li><a class="link-card" href="table-EINE.html">
+    <span class="link-title">EINE 采购信息记录采购组织数据 (Purchasing Info Record: Purchasing Organization Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EINE 是采购信息记录的“下半张”：同一条信息记录在每个采购组织（以及需要时每个工厂、每种信息类别）下各一行，存净价、计划交货天数、过量/不足交货容差、上一张采购订单号等采购条件。</span></a></li><li><a class="link-card" href="tcode-ME11.html">
+    <span class="link-title">ME11 创建采购信息记录 (Create Purchasing Info Record)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME11 用来手工创建采购信息记录：输入供应商、物料（或物料组）、采购组织和工厂，再填价格、交货天数等采购条件。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

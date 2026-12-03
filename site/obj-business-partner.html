@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>业务伙伴 / 供应商 (Business Partner / Supplier) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-object">业务对象</span><span class="bor">BOR: BUS1006</span></div>
+    <h1>业务伙伴 / 供应商 (Business Partner / Supplier)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="basics-org-structure.html">
+    <span class="link-title">组织结构：公司代码、工厂、库存地点、采购组织、采购组 (Organizational Structure)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">在 SAP 里先要把企业“画”出来：集团下面有独立记账的公司代码，公司代码下面有工厂，工厂里再分库存地点；采购这边由采购组织对外买东西、采购组负责具体经办。每张采购订单都会写明它属于哪些组织单元。</span></a></li><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>在 S/4HANA 里，供应商是一个带“供应商角色”的业务伙伴：先建业务伙伴（通用资料），再加上供应商角色，并按公司代码、采购组织补充资料，采购和付款单据引用的仍是供应商号。</p></div>
+  
+  <article class="card body">
+<h2>是什么</h2>
+<p>先想想学校的<strong>一卡通</strong>：同一个人只办一张卡、一个号，卡上记着姓名、学院这些通用信息；他去食堂吃饭时是“消费者”身份，去图书馆借书时是“读者”身份——身份可以叠加，但人还是那一个。</p>
+<p>SAP S/4HANA 里的 <span class="term" tabindex="0" data-def="S/4HANA 里统一登记“和公司打交道的人或组织”的主数据：同一个伙伴可以同时扮演供应商、客户等多个角色，名称地址只录一次。"><a href="obj-business-partner.html">业务伙伴</a></span>（Business Partner，BP）就是这张“一卡通”：公司要打交道的个人或组织，都先登记成一个业务伙伴，这是集中维护的<span class="term" tabindex="0" data-def="长期不变、反复被引用的基础资料，例如供应商、物料。录入一次，之后每张单据都直接引用它。"><a href="basics-documents.html">主数据</a></span> <sup><a href="#src-1">[1]</a></sup>。要从它那里买东西，就给这个业务伙伴加上<strong>供应商</strong>的 <span class="term" tabindex="0" data-def="给业务伙伴贴的“身份标签”，例如“供应商”。贴上哪个角色，就能维护这个身份需要的那部分资料。">业务伙伴角色</span>，系统会在后台建立对应的 <span class="term" tabindex="0" data-def="卖东西给公司的一方。供应商资料属于主数据。"><a href="obj-business-partner.html">供应商</a></span> 记录 <sup><a href="#src-1">[1]</a></sup>。同一个伙伴可以同时有客户和供应商等多个角色 <sup><a href="#src-2">[2]</a></sup>，名称、地址只录一次。</p>
+<table>
+<thead>
+<tr>
+<th>一卡通</th>
+<th>SAP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一张卡、一个卡号</td>
+<td>一个业务伙伴、一个 BP 号</td>
+</tr>
+<tr>
+<td>姓名、学院</td>
+<td>一般数据（名称、地址等）</td>
+</tr>
+<tr>
+<td>“消费者”“读者”身份</td>
+<td>业务伙伴角色（如供应商角色）</td>
+</tr>
+<tr>
+<td>在食堂、图书馆各自的设置</td>
+<td><span class="term" tabindex="0" data-def="SAP 里独立记账的最小单位（4 位代码），通常对应一家独立记账的法人公司。法定的资产负债表、利润表最基本按公司代码出。"><a href="basics-org-structure.html">公司代码</a></span>层、<span class="term" tabindex="0" data-def="负责对外采购、和供应商谈价格条件的组织单元。采购订单抬头上会写明是哪个采购组织下的单。"><a href="basics-org-structure.html">采购组织</a></span>层的供应商资料</td>
+</tr>
+</tbody></table>
+<p>（ECC 中供应商用 XK01 等事务码单独维护；S/4HANA 中老事务码会被自动转到 BP <sup><a href="#src-2">[2]</a></sup>。）</p>
+<h2>生命周期与状态</h2>
+<p>业务伙伴是主数据，没有“下单—收货—付款”那样的单据状态流转，它的一生大致是：</p>
+<ol>
+<li><strong>创建</strong>：在 <a href="tcode-BP.html">BP 维护业务伙伴 (Maintain Business Partner)</a> 里选类别（个人、组织或组），类别建好后不能再改 <sup><a href="#src-1">[1]</a></sup>；选分组，分组决定编号从哪个号段取 <sup><a href="#src-1">[1]</a></sup>。</li>
+<li><strong>加供应商角色、补资料</strong>：一般数据放在集团层 <sup><a href="#src-1">[1]</a></sup>。标准系统中预置的供应商相关角色有 <sup><a href="#src-1">[1]</a></sup>：<ul>
+<li>FLVN00（财务供应商）：公司代码层资料，如统驭科目（把应付给这个供应商的钱汇总到哪个总账科目）、付款方式；</li>
+<li>FLVN01（供应商）：采购组织层资料，如订单币种、国际贸易术语。</li>
+</ul>
+</li>
+<li><strong>同步</strong>：保存时，<span class="term" tabindex="0" data-def="S/4HANA 里的一套同步机制：在业务伙伴上维护供应商（或客户）资料后，系统自动把数据写进传统的供应商（或客户）主数据表。">CVI</span>（客户/供应商集成）自动更新传统的供应商表 <sup><a href="#src-2">[2]</a></sup>。</li>
+<li><strong>使用</strong>：采购订单、发票等单据引用供应商号（后续批次的页面再讲）。</li>
+<li><strong>冻结、删除标记</strong>：不再合作时可以冻结或打删除标记，数据仍保留（见 <a href="table-LFA1.html">LFA1 供应商主数据一般部分 (Supplier Master (General Section))</a> 的 SPERR、SPERM、LOEVM 字段）。</li>
+</ol>
+<h2>关键要素</h2>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>人话</th>
+<th>存在哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BP 号</td>
+<td>业务伙伴的编号</td>
+<td><span class="term" tabindex="0" data-def="业务伙伴编号（10 位）。在 BP 界面上看到的就是这个号">BUT000-PARTNER</span></td>
+</tr>
+<tr>
+<td>类别</td>
+<td>个人 / 组织 / 组</td>
+<td><span class="term" tabindex="0" data-def="业务伙伴类别：1 = 个人，2 = 组织，3 = 组（伙伴创建后不能再改）">BUT000-TYPE</span></td>
+</tr>
+<tr>
+<td>分组</td>
+<td>决定编号号段 <sup><a href="#src-1">[1]</a></sup></td>
+<td><span class="term" tabindex="0" data-def="分组：创建伙伴时必须选，它决定伙伴编号从哪个号段里取">BUT000-BU_GROUP</span></td>
+</tr>
+<tr>
+<td>名称</td>
+<td>组织名称</td>
+<td><span class="term" tabindex="0" data-def="组织名称第 1 行（类别是组织时填）">BUT000-NAME_ORG1</span></td>
+</tr>
+<tr>
+<td>供应商号</td>
+<td>采购单据上引用的号，不一定等于 BP 号</td>
+<td><span class="term" tabindex="0" data-def="供应商号（10 位）。采购订单、发票上写的供应商就是这个号">LFA1-LIFNR</span></td>
+</tr>
+<tr>
+<td>账户组</td>
+<td>供应商侧的分组</td>
+<td><span class="term" tabindex="0" data-def="供应商科目组：给供应商分的大类（有哪些取值由配置决定）">LFA1-KTOKK</span></td>
+</tr>
+<tr>
+<td>冻结标识</td>
+<td>冻结过账 / 冻结采购</td>
+<td><span class="term" tabindex="0" data-def="集中记账冻结标识：打上后表示这个供应商整体被冻结记账">LFA1-SPERR</span>、<span class="term" tabindex="0" data-def="集中采购冻结标识：打上后表示这个供应商整体被冻结采购">LFA1-SPERM</span></td>
+</tr>
+</tbody></table>
+<p>BP 号和供应商号可以设成相同（“Same Numbers”）<sup><a href="#src-1">[1]</a></sup>，但不是必须相同。</p>
+<h2>事务码</h2>
+<ul>
+<li><a href="tcode-BP.html">BP 维护业务伙伴 (Maintain Business Partner)</a>：创建、修改、显示业务伙伴（包括供应商角色）。</li>
+<li>XK01 在系统里仍存在（描述 “Create Vendor (Centrally)”），但在 S/4HANA 里不再用来维护供应商，见上文 ECC 差异。</li>
+</ul>
+<h2>表</h2>
+<ul>
+<li><a href="table-BUT000.html">BUT000 业务伙伴一般数据 (BP: General data I)</a>：业务伙伴的一般数据，每个 BP 一行；角色存于 BUT100。</li>
+<li><a href="table-LFA1.html">LFA1 供应商主数据一般部分 (Supplier Master (General Section))</a>：供应商一般数据，每个供应商号一行；公司代码层在 LFB1，采购组织层在 LFM1。</li>
+<li>CVI_VEND_LINK：记录哪个 BP 对应哪个供应商号，详见 <a href="table-BUT000.html">BUT000 业务伙伴一般数据 (BP: General data I)</a>。</li>
+</ul>
+<h2>BAPI</h2>
+<ul>
+<li>BAPI_BUPA_CREATE_FROM_DATA（系统描述 “SAP BP, BAPI: Create Business Partner”）可在程序里创建业务伙伴。它的签名里只有类别、分组、一般数据、地址等参数，没有角色、公司代码、采购组织相关的参数。</li>
+<li>给业务伙伴加角色可用 BAPI_BUPA_ROLE_ADD_2（系统描述 “SAP BP, BAPI: Add BP Role”）；另有 BAPI_BUPA_ROLE_ADD，它的系统描述中已标为 Obsolete（过时）。</li>
+</ul>
+<h2>增强</h2>
+<p>入门阶段无需关注。</p>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://learning.sap.com/courses/purchasing-in-sap-s-4hana/creating-business-partners" target="_blank" rel="noopener noreferrer">SAP Learning – Creating Business Partners（Purchasing in SAP S/4HANA 课程）</a></li><li id="src-2"><a href="https://learning.sap.com/courses/functions-innovations-in-sap-s-4hana-sales/working-with-business-partners_a6b68cce-1d88-41a5-b2c4-513775c98be6" target="_blank" rel="noopener noreferrer">SAP Learning – Working with Business Partners（Functions and Innovations in SAP S/4HANA Sales 课程）</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="table-BUT000.html">
+    <span class="link-title">BUT000 业务伙伴一般数据 (BP: General data I)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BUT000 是业务伙伴的“身份证主表”：每个业务伙伴一行，记着编号、是个人还是组织、名称、分组等不分公司、不分采购组织的通用资料。</span></a></li><li><a class="link-card" href="table-LFA1.html">
+    <span class="link-title">LFA1 供应商主数据一般部分 (Supplier Master (General Section))</span><span class="chip chip-table">表</span>
+    <span class="link-summary">LFA1 是传统的供应商主表：每个供应商号一行，存名称、地址、冻结标识等通用资料。S/4HANA 里人们在业务伙伴上维护供应商，系统再自动把数据同步进 LFA1，采购订单、发票等单据上引用的供应商号仍是 LFA1 里的号。</span></a></li><li><a class="link-card" href="tcode-BP.html">
+    <span class="link-title">BP 维护业务伙伴 (Maintain Business Partner)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">BP 是 S/4HANA 里新建、修改、查看业务伙伴的界面，供应商主数据也在这里维护：建伙伴、加上供应商角色、再补公司代码和采购组织的资料。</span></a></li><li><a class="link-card" href="obj-material.html">
+    <span class="link-title">物料 (Material)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">物料主数据是公司里每样“东西”的档案：按部门分成多个视图（基本数据、采购、会计……），按集团、工厂、库存地点分层存放；采购申请、采购订单、收货都引用它的物料号。</span></a></li><li><a class="link-card" href="obj-info-record.html">
+    <span class="link-title">采购信息记录 (Purchasing Info Record)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购信息记录记下“某个供应商供应某个物料”的采购资料：价格条件、交货天数、容差、上一张订单号等；下采购订单时，系统把这些资料当作默认值带出来。</span></a></li><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="obj-accounting-document.html">
+    <span class="link-title">会计凭证 (Accounting Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">会计凭证是财务账本上的“一页记录”：收货、发票、付款这些动到钱的业务，过账后都会生成一张会计凭证，写明哪个科目记借方、哪个科目记贷方、各多少钱。S/4HANA 里它的抬头在 BKPF，行项目在 BSEG 和通用日记账 ACDOCA。</span></a></li><li><a class="link-card" href="obj-info-record.html">
+    <span class="link-title">采购信息记录 (Purchasing Info Record)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购信息记录记下“某个供应商供应某个物料”的采购资料：价格条件、交货天数、容差、上一张订单号等；下采购订单时，系统把这些资料当作默认值带出来。</span></a></li><li><a class="link-card" href="obj-purchase-order.html">
+    <span class="link-title">采购订单 (Purchase Order)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购订单是公司正式发给供应商的“我要买”的单子：向谁买、买什么、多少、什么价、哪天送到哪个工厂。它保存后发给供应商，之后的收货和发票都对着它来核对。</span></a></li><li><a class="link-card" href="obj-purchase-requisition.html">
+    <span class="link-title">采购申请 (Purchase Requisition)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购申请是公司内部交给采购部的“请帮我买”的单子：要什么、要多少、哪天要、送到哪个工厂；需要审批的要先下达，之后由采购部转成采购订单等后续单据，它本身不发给供应商。</span></a></li><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li><li><a class="link-card" href="table-BUT000.html">
+    <span class="link-title">BUT000 业务伙伴一般数据 (BP: General data I)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BUT000 是业务伙伴的“身份证主表”：每个业务伙伴一行，记着编号、是个人还是组织、名称、分组等不分公司、不分采购组织的通用资料。</span></a></li><li><a class="link-card" href="table-LFA1.html">
+    <span class="link-title">LFA1 供应商主数据一般部分 (Supplier Master (General Section))</span><span class="chip chip-table">表</span>
+    <span class="link-summary">LFA1 是传统的供应商主表：每个供应商号一行，存名称、地址、冻结标识等通用资料。S/4HANA 里人们在业务伙伴上维护供应商，系统再自动把数据同步进 LFA1，采购订单、发票等单据上引用的供应商号仍是 LFA1 里的号。</span></a></li><li><a class="link-card" href="tcode-BP.html">
+    <span class="link-title">BP 维护业务伙伴 (Maintain Business Partner)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">BP 是 S/4HANA 里新建、修改、查看业务伙伴的界面，供应商主数据也在这里维护：建伙伴、加上供应商角色、再补公司代码和采购组织的资料。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

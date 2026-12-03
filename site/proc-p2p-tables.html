@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>采购到付款涉及的表和表关系 · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-process">流程</span></div>
+    <h1>采购到付款涉及的表和表关系</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-03">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="basics-tcode-table.html">
+    <span class="link-title">事务码与表：界面 → 程序 → 表 (Transaction Code and Table)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">在 SAP 里你看到的每个界面都有一个事务码（如 ME23N），事务码背后是一个 ABAP 程序，程序再去读写数据库里的表（如 EKKO、EKPO）；顾问说“看一下 EKKO”，就是在说界面背后的那张表。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>把采购到付款一圈里用到的 15 张表画在一张图上：每张表的主键、靠哪些字段连到别的表、一对多还是一对一。实线是系统登记了的关联，虚线是靠字段值对上的逻辑关联。</p></div>
+  
+  <section class="section diagram"><h2>表关系图</h2><figure class="diagram" data-diagram-type="erd"><div class="diagram-stage"><iframe class="diagram-frame" src="dia-p2p-tables.html" title="采购到付款涉及的表和表关系 表关系图" loading="lazy"></iframe><button type="button" class="diagram-overlay" hidden><span class="diagram-overlay-hint">点击以操作图</span></button></div><figcaption><a href="dia-p2p-tables.html">全屏打开</a></figcaption></figure><nav class="diagram-links" aria-label="图中对象"><span class="diagram-links-label">图中对象</span><a href="table-MARA.html">MARA</a><a href="table-LFA1.html">LFA1</a><a href="table-BUT000.html">BUT000</a><a href="table-EINA.html">EINA</a><a href="table-EINE.html">EINE</a><a href="table-EBAN.html">EBAN</a><a href="table-EKKO.html">EKKO</a><a href="table-EKPO.html">EKPO</a><a href="table-EKBE.html">EKBE</a><a href="table-MATDOC.html">MATDOC</a><a href="table-RBKP.html">RBKP</a><a href="table-RSEG.html">RSEG</a><a href="table-BKPF.html">BKPF</a><a href="table-BSEG.html">BSEG</a><a href="table-ACDOCA.html">ACDOCA</a></nav></section>
+  <article class="card body">
+
+<h2>一句话 + 类比</h2>
+<p><strong>一句话</strong>：<a href="proc-p2p.html">采购到付款 (Procure-to-Pay)</a> 讲的是“事情按什么顺序发生”，这一页讲的是“这些事情的记录存在哪些表里、表和表之间怎么连起来”。</p>
+<p>打个比方：每张表像一本登记册，每一行是一条记录；表和表之间靠“编号”串起来，就像快递单上写着订单号，凭订单号就能翻到那张订单。图里每条线上写的，就是靠哪几个编号字段串起来的。</p>
+<h2>怎么读这张图</h2>
+<ul>
+<li><strong>四列</strong>：从左到右是主数据（录一次、反复用）→ 采购单据 → 收货和发票 → 财务凭证，大致就是业务发生的先后。</li>
+<li><strong>每张表只画了主键和用来关联的字段</strong>。完整字段清单在各表自己的页面里（点图上的表，再点浮窗里的“打开 X 表页”）。每张表还有一个集团字段（MANDT，ACDOCA 里叫 RCLNT，BUT000 里叫 CLIENT），所有关联都默认集团相同，图里省略了。</li>
+<li><strong>PK = 主键，FK = 外键</strong>（系统登记了检查表、指向别的表的字段）。主键是几个字段合起来、能唯一确定一行的那组字段。比如 EKPO 的主键是 EBELN + EBELP（订单号 + 行号），一张订单有几行，EKPO 里就有几行。</li>
+<li><strong>线两头的符号 = 比例</strong>：一条竖线是“一”，三叉的鸟爪是“多”，带小圆圈表示“可以没有”。例如 EKKO —&lt; EKPO：一张订单抬头对应多行。</li>
+<li><strong>实线 = 系统里登记过的关联</strong>：子表字段在系统里设了“检查表”指向对方表，或子表的主键就是父表主键再加一个行号。<strong>虚线 = 逻辑关联</strong>：系统没有把它登记成检查表或主键结构，靠字段的值对上，往往还要加条件。<mark class="unverified" title="待核实">比如 EKBE 里只有收货的行（VGABE = 1）才对应物料凭证。</mark></li>
+</ul>
+<h2>关系清单</h2>
+<p>“依据”一栏说明这条关联是怎么确认的：<strong>系统已核对</strong> = 在系统的数据字典里查过（检查表、主键、数据元素）；带 <mark class="unverified" title="待核实">…</mark> 的是还没找到出处的说法，读的时候留个心眼。</p>
+<table>
+<thead>
+<tr>
+<th>连线</th>
+<th>关联字段</th>
+<th>比例</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EKKO — EKPO</td>
+<td>EBELN</td>
+<td>1 张订单 : 多行</td>
+<td>系统已核对：EKPO-EBELN 的检查表是 EKKO；EKPO 主键 = EBELN + EBELP</td>
+</tr>
+<tr>
+<td>EKPO — EKBE</td>
+<td>EBELN + EBELP</td>
+<td>1 个订单行 : <mark class="unverified" title="待核实">0～</mark>多条历史</td>
+<td>系统已核对：EKBE-EBELP 的检查表是 EKPO；EKBE 主键以 EBELN + EBELP 开头</td>
+</tr>
+<tr>
+<td>EBAN — EKPO</td>
+<td>EKPO-BANFN + BNFPO → EBAN 主键</td>
+<td>1 个申请行 : 多个订单行<mark class="unverified" title="待核实">；订单行也可以不来自申请</mark></td>
+<td>系统已核对：EKPO-BNFPO 的检查表是 EBAN（申请号 + 行号正是 EBAN 的主键）</td>
+</tr>
+<tr>
+<td>MARA — EKPO / EBAN / EINA</td>
+<td>MATNR</td>
+<td>1 个物料 : 多行<mark class="unverified" title="待核实">；这些单据的行也可以不填物料</mark></td>
+<td>系统已核对：EKPO、EBAN、EINA 的 MATNR 检查表都是 MARA</td>
+</tr>
+<tr>
+<td>LFA1 — EKKO / EINA / RBKP</td>
+<td>LIFNR</td>
+<td>1 个供应商 : 多张单据</td>
+<td>系统已核对：EKKO、EINA、RBKP 的 LIFNR 检查表都是 LFA1</td>
+</tr>
+<tr>
+<td>EINA — EINE</td>
+<td>INFNR</td>
+<td>1 条信息记录 : 多条采购组织数据</td>
+<td>系统已核对：EINE-INFNR 的检查表是 EINA；EINE 主键 = INFNR + EKORG + ESOKZ + WERKS</td>
+</tr>
+<tr>
+<td>EINA — EKPO</td>
+<td>INFNR</td>
+<td>1 条信息记录 : 多个订单行<mark class="unverified" title="待核实">；订单行也可以不引用信息记录</mark></td>
+<td>系统已核对：EKPO-INFNR 的检查表是 EINA</td>
+</tr>
+<tr>
+<td>RBKP — RSEG</td>
+<td>BELNR + GJAHR</td>
+<td>1 张发票 : 多行</td>
+<td>系统已核对：RSEG 主键 = BELNR + GJAHR + BUZEI（RBKP 主键再加行号）</td>
+</tr>
+<tr>
+<td>EKPO — RSEG</td>
+<td>EBELN + EBELP</td>
+<td>1 个订单行 : 多个发票行</td>
+<td>系统已核对：RSEG-EBELP 的检查表是 EKPO</td>
+</tr>
+<tr>
+<td>BKPF — BSEG</td>
+<td>BUKRS + BELNR + GJAHR</td>
+<td>1 张会计凭证 : 多行</td>
+<td>系统已核对：BSEG 主键 = BKPF 主键 + BUZEI</td>
+</tr>
+<tr>
+<td>EKPO ┄ MATDOC</td>
+<td>EBELN + EBELP</td>
+<td>1 个订单行 : 多个物料凭证行<mark class="unverified" title="待核实">；不是按采购订单的货物移动，这两个字段为空</mark></td>
+<td>系统已核对：MATDOC-EBELN 的数据元素是 BSTNR（采购订单号）。它的检查表在系统字典里显示为 *<mark class="unverified" title="待核实">（一般表示检查表定义在字段所在的结构里）</mark>，本页没有核对它指向哪张表，所以画虚线</td>
+</tr>
+<tr>
+<td>EKBE ┄ MATDOC</td>
+<td>VGABE = 1 时：EKBE 的 GJAHR + BELNR + BUZEI 对应 MATDOC 的 MJAHR + MBLNR + ZEILE</td>
+<td><mark class="unverified" title="待核实">1 条收货历史 : 1 个物料凭证行</mark></td>
+<td>系统已核对：两边这三个字段用的是同样的数据元素 MJAHR / MBLNR / MBLPO，VGABE = 1 表示收货；EKBE 会记下收货和发票 <sup><a href="#src-1">[1]</a></sup>。<mark class="unverified" title="待核实">VGABE = 1 的行，这三个字段就是那张物料凭证的年度、编号、行号。</mark></td>
+</tr>
+<tr>
+<td>EKBE ┄ RBKP</td>
+<td>VGABE = 2 时：EKBE 的 GJAHR + BELNR</td>
+<td><mark class="unverified" title="待核实">多条发票历史 : 1 张发票</mark></td>
+<td><mark class="unverified" title="待核实">VGABE = 2 时，EKBE 的 GJAHR + BELNR 就是 RBKP 里那张发票的年度和编号。</mark></td>
+</tr>
+<tr>
+<td>BKPF ┄ RBKP / MATDOC</td>
+<td>AWTYP + AWKEY</td>
+<td><mark class="unverified" title="待核实">1 张发票 : 0～多张会计凭证；MATDOC 一张物料凭证有多行，所以按行看是多对多</mark></td>
+<td><mark class="unverified" title="待核实">发票过账的会计凭证 AWTYP = RMRP，AWKEY = 发票号 + 年度；收货的会计凭证 AWKEY = 物料凭证号 + 年度。</mark>见 <a href="table-BKPF.html">BKPF 会计凭证抬头 (Accounting Document Header)</a></td>
+</tr>
+<tr>
+<td>BKPF ┄ ACDOCA</td>
+<td>RBUKRS + GJAHR + BELNR</td>
+<td>1 张凭证 : 多行<mark class="unverified" title="待核实">（有些 ACDOCA 行没有对应的 BKPF 凭证）</mark></td>
+<td>ACDOCA 是通用日记账的行项目表 <sup><a href="#src-2">[2]</a></sup>；<mark class="unverified" title="待核实">ACDOCA 用 RBUKRS + GJAHR + BELNR 对应到 BKPF 的同一张凭证。</mark>两张表的主键都含公司代码、年度、凭证号（系统已核对），但 ACDOCA 多了分类账 RLDNR</td>
+</tr>
+<tr>
+<td>LFA1 ┄ BUT000</td>
+<td>经过表 CVI_VEND_LINK：VENDOR = LIFNR，PARTNER_GUID = BUT000-PARTNER_GUID</td>
+<td>1 个伙伴最多对应 1 个供应商（主键已核对）<mark class="unverified" title="待核实">，反过来也是 1 对 1；两边都可以没有对应</mark></td>
+<td>系统已核对：CVI_VEND_LINK 主键是 PARTNER_GUID，另一列 VENDOR 存供应商号；<mark class="unverified" title="待核实">一个供应商也只对应一个业务伙伴。</mark></td>
+</tr>
+</tbody></table>
+<h2>几条常用的查询路线</h2>
+<ul>
+<li><strong>这张订单收了多少货、开了多少票</strong>：EKKO → EKPO → EKBE，按 VGABE 分开看收货（1）和发票（2，这两个取值已在系统核对），见 <a href="table-EKBE.html">EKBE 采购订单历史 (History per Purchasing Document)</a> 和 <a href="concept-po-history.html">采购订单历史 (Purchase Order History)</a>。</li>
+<li><strong>这张发票是哪张订单的</strong>：RBKP → RSEG（EBELN + EBELP）→ EKPO → EKKO。</li>
+<li><strong>这次收货记了什么账</strong>：<mark class="unverified" title="待核实">MATDOC（MBLNR + MJAHR）→ BKPF（AWKEY）→ BSEG / ACDOCA。</mark>写程序时注意 MATDOC 的主键是 KEY1～KEY6，不是凭证号，见 <a href="table-MATDOC.html">MATDOC 物料凭证 (Material Documents)</a>。</li>
+<li><strong>这个供应商是哪个业务伙伴</strong>：LFA1-LIFNR → CVI_VEND_LINK-VENDOR → PARTNER_GUID → BUT000，见 <a href="table-BUT000.html">BUT000 业务伙伴一般数据 (BP: General data I)</a>。</li>
+</ul>
+<h2>技术细节</h2>
+<table>
+<thead>
+<tr>
+<th>列</th>
+<th>表</th>
+<th>页面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主数据</td>
+<td>MARA、LFA1、BUT000、EINA、EINE</td>
+<td><a href="table-MARA.html">MARA 物料一般数据 (General Material Data)</a>、<a href="table-LFA1.html">LFA1 供应商主数据一般部分 (Supplier Master (General Section))</a>、<a href="table-BUT000.html">BUT000 业务伙伴一般数据 (BP: General data I)</a>、<a href="table-EINA.html">EINA 采购信息记录一般数据 (Purchasing Info Record: General Data)</a>、<a href="table-EINE.html">EINE 采购信息记录采购组织数据 (Purchasing Info Record: Purchasing Organization Data)</a></td>
+</tr>
+<tr>
+<td>采购</td>
+<td>EBAN、EKKO、EKPO、EKBE</td>
+<td><a href="table-EBAN.html">EBAN 采购申请 (Purchase Requisition)</a>、<a href="table-EKKO.html">EKKO 采购凭证抬头 (Purchasing Document Header)</a>、<a href="table-EKPO.html">EKPO 采购凭证行项目 (Purchasing Document Item)</a>、<a href="table-EKBE.html">EKBE 采购订单历史 (History per Purchasing Document)</a></td>
+</tr>
+<tr>
+<td>收货与发票</td>
+<td>MATDOC、RBKP、RSEG</td>
+<td><a href="table-MATDOC.html">MATDOC 物料凭证 (Material Documents)</a>、<a href="table-RBKP.html">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</a>、<a href="table-RSEG.html">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</a></td>
+</tr>
+<tr>
+<td>财务</td>
+<td>BKPF、BSEG、ACDOCA</td>
+<td><a href="table-BKPF.html">BKPF 会计凭证抬头 (Accounting Document Header)</a>、<a href="table-BSEG.html">BSEG 会计凭证行项目 (Accounting Document Segment)</a>、<a href="table-ACDOCA.html">ACDOCA 通用日记账行项目 (Universal Journal Entry Line Items)</a></td>
+</tr>
+</tbody></table>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://help.sap.com/saphelp_46c/helpdata/en/fd/45becd9d6411d189b60000e829fbbd/content.htm" target="_blank" rel="noopener noreferrer">SAP Help – Displaying the Purchase Order History（R/3 4.6C）</a></li><li id="src-2"><a href="https://blog.sap-press.com/what-is-saps-universal-journal" target="_blank" rel="noopener noreferrer">SAP PRESS Blog – What Is SAP's Universal Journal?</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="table-MARA.html">
+    <span class="link-title">MARA 物料一般数据 (General Material Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">MARA 是物料主数据的“总表”：每个物料号一行，存物料类型、物料组、基本计量单位等对整个集团都一样的资料；按工厂、库存地点、计价区域不同的资料放在别的表里。</span></a></li><li><a class="link-card" href="table-LFA1.html">
+    <span class="link-title">LFA1 供应商主数据一般部分 (Supplier Master (General Section))</span><span class="chip chip-table">表</span>
+    <span class="link-summary">LFA1 是传统的供应商主表：每个供应商号一行，存名称、地址、冻结标识等通用资料。S/4HANA 里人们在业务伙伴上维护供应商，系统再自动把数据同步进 LFA1，采购订单、发票等单据上引用的供应商号仍是 LFA1 里的号。</span></a></li><li><a class="link-card" href="table-BUT000.html">
+    <span class="link-title">BUT000 业务伙伴一般数据 (BP: General data I)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BUT000 是业务伙伴的“身份证主表”：每个业务伙伴一行，记着编号、是个人还是组织、名称、分组等不分公司、不分采购组织的通用资料。</span></a></li><li><a class="link-card" href="table-EINA.html">
+    <span class="link-title">EINA 采购信息记录一般数据 (Purchasing Info Record: General Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EINA 是采购信息记录的“上半张”：每条信息记录一行，写明是哪个供应商、哪个物料（或物料组），以及供应商自己的物料号等不分采购组织的资料。价格等采购条件在下半张 EINE 里。</span></a></li><li><a class="link-card" href="table-EINE.html">
+    <span class="link-title">EINE 采购信息记录采购组织数据 (Purchasing Info Record: Purchasing Organization Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EINE 是采购信息记录的“下半张”：同一条信息记录在每个采购组织（以及需要时每个工厂、每种信息类别）下各一行，存净价、计划交货天数、过量/不足交货容差、上一张采购订单号等采购条件。</span></a></li><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li><li><a class="link-card" href="table-EKKO.html">
+    <span class="link-title">EKKO 采购凭证抬头 (Purchasing Document Header)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKKO 存采购订单（以及合同、计划协议、询价单等采购凭证）的抬头：每张单据一条记录，写着向哪个供应商买、哪个公司代码和采购组织、什么币种和付款条件。</span></a></li><li><a class="link-card" href="table-EKPO.html">
+    <span class="link-title">EKPO 采购凭证行项目 (Purchasing Document Item)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKPO 存采购订单（以及其他采购凭证）的行项目：每一行写着买什么物料、多少、什么价、送到哪个工厂，以及这一行要不要收货、要不要开票、是否已经交货完成。</span></a></li><li><a class="link-card" href="table-EKBE.html">
+    <span class="link-title">EKBE 采购订单历史 (History per Purchasing Document)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKBE 是采购订单的“流水账”：这张订单的每一行后来收了几次货、来了几张发票，每发生一次就记一行，并写明对应的是哪张凭证。</span></a></li><li><a class="link-card" href="table-MATDOC.html">
+    <span class="link-title">MATDOC 物料凭证 (Material Documents)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">MATDOC 是 S/4HANA 里存物料凭证的表：收货、发货、转移等每一次货物移动的每一行都在这里，写着哪个物料、多少数量、什么移动类型、对应哪张采购订单。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li><li><a class="link-card" href="table-BKPF.html">
+    <span class="link-title">BKPF 会计凭证抬头 (Accounting Document Header)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BKPF 存会计凭证的抬头：每张会计凭证一条记录，写着哪个公司代码、哪一年、凭证号、凭证类型、过账日期，以及这张凭证是从哪个业务（例如供应商发票）来的。</span></a></li><li><a class="link-card" href="table-BSEG.html">
+    <span class="link-title">BSEG 会计凭证行项目 (Accounting Document Segment)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BSEG 存会计凭证的每一行：记到哪个科目、借方还是贷方、多少钱；供应商那一行还带着付款条件、付款冻结和清账信息。</span></a></li><li><a class="link-card" href="table-ACDOCA.html">
+    <span class="link-title">ACDOCA 通用日记账行项目 (Universal Journal Entry Line Items)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">ACDOCA 是 S/4HANA 的“通用日记账”行项目表：财务会计和管理会计的记账行都放在这一张表里，一行同时带着科目、金额、成本中心、利润中心等信息。传统 ECC 里没有这张表。</span></a></li><li><a class="link-card" href="concept-po-history.html">
+    <span class="link-title">采购订单历史 (Purchase Order History)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">采购订单历史是挂在每个订单行下面的“后续流水账”：每收一次货、每来一张发票，系统都自动记一笔。看它就知道这一行订了多少、到了多少、开票多少、还差多少；发票校验也靠它来建议数量和金额。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="table-ACDOCA.html">
+    <span class="link-title">ACDOCA 通用日记账行项目 (Universal Journal Entry Line Items)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">ACDOCA 是 S/4HANA 的“通用日记账”行项目表：财务会计和管理会计的记账行都放在这一张表里，一行同时带着科目、金额、成本中心、利润中心等信息。传统 ECC 里没有这张表。</span></a></li><li><a class="link-card" href="table-BKPF.html">
+    <span class="link-title">BKPF 会计凭证抬头 (Accounting Document Header)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BKPF 存会计凭证的抬头：每张会计凭证一条记录，写着哪个公司代码、哪一年、凭证号、凭证类型、过账日期，以及这张凭证是从哪个业务（例如供应商发票）来的。</span></a></li><li><a class="link-card" href="table-BSEG.html">
+    <span class="link-title">BSEG 会计凭证行项目 (Accounting Document Segment)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BSEG 存会计凭证的每一行：记到哪个科目、借方还是贷方、多少钱；供应商那一行还带着付款条件、付款冻结和清账信息。</span></a></li><li><a class="link-card" href="table-BUT000.html">
+    <span class="link-title">BUT000 业务伙伴一般数据 (BP: General data I)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BUT000 是业务伙伴的“身份证主表”：每个业务伙伴一行，记着编号、是个人还是组织、名称、分组等不分公司、不分采购组织的通用资料。</span></a></li><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li><li><a class="link-card" href="table-EINA.html">
+    <span class="link-title">EINA 采购信息记录一般数据 (Purchasing Info Record: General Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EINA 是采购信息记录的“上半张”：每条信息记录一行，写明是哪个供应商、哪个物料（或物料组），以及供应商自己的物料号等不分采购组织的资料。价格等采购条件在下半张 EINE 里。</span></a></li><li><a class="link-card" href="table-EINE.html">
+    <span class="link-title">EINE 采购信息记录采购组织数据 (Purchasing Info Record: Purchasing Organization Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EINE 是采购信息记录的“下半张”：同一条信息记录在每个采购组织（以及需要时每个工厂、每种信息类别）下各一行，存净价、计划交货天数、过量/不足交货容差、上一张采购订单号等采购条件。</span></a></li><li><a class="link-card" href="table-EKBE.html">
+    <span class="link-title">EKBE 采购订单历史 (History per Purchasing Document)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKBE 是采购订单的“流水账”：这张订单的每一行后来收了几次货、来了几张发票，每发生一次就记一行，并写明对应的是哪张凭证。</span></a></li><li><a class="link-card" href="table-EKKO.html">
+    <span class="link-title">EKKO 采购凭证抬头 (Purchasing Document Header)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKKO 存采购订单（以及合同、计划协议、询价单等采购凭证）的抬头：每张单据一条记录，写着向哪个供应商买、哪个公司代码和采购组织、什么币种和付款条件。</span></a></li><li><a class="link-card" href="table-EKPO.html">
+    <span class="link-title">EKPO 采购凭证行项目 (Purchasing Document Item)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKPO 存采购订单（以及其他采购凭证）的行项目：每一行写着买什么物料、多少、什么价、送到哪个工厂，以及这一行要不要收货、要不要开票、是否已经交货完成。</span></a></li><li><a class="link-card" href="table-LFA1.html">
+    <span class="link-title">LFA1 供应商主数据一般部分 (Supplier Master (General Section))</span><span class="chip chip-table">表</span>
+    <span class="link-summary">LFA1 是传统的供应商主表：每个供应商号一行，存名称、地址、冻结标识等通用资料。S/4HANA 里人们在业务伙伴上维护供应商，系统再自动把数据同步进 LFA1，采购订单、发票等单据上引用的供应商号仍是 LFA1 里的号。</span></a></li><li><a class="link-card" href="table-MARA.html">
+    <span class="link-title">MARA 物料一般数据 (General Material Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">MARA 是物料主数据的“总表”：每个物料号一行，存物料类型、物料组、基本计量单位等对整个集团都一样的资料；按工厂、库存地点、计价区域不同的资料放在别的表里。</span></a></li><li><a class="link-card" href="table-MATDOC.html">
+    <span class="link-title">MATDOC 物料凭证 (Material Documents)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">MATDOC 是 S/4HANA 里存物料凭证的表：收货、发货、转移等每一次货物移动的每一行都在这里，写着哪个物料、多少数量、什么移动类型、对应哪张采购订单。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

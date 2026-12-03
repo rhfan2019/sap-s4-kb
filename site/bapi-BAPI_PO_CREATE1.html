@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>BAPI_PO_CREATE1 创建采购订单 (Create Purchase Order) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-bapi">BAPI</span></div>
+    <h1>BAPI_PO_CREATE1 创建采购订单 (Create Purchase Order)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="obj-purchase-order.html">
+    <span class="link-title">采购订单 (Purchase Order)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购订单是公司正式发给供应商的“我要买”的单子：向谁买、买什么、多少、什么价、哪天送到哪个工厂。它保存后发给供应商，之后的收货和发票都对着它来核对。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>程序里创建采购订单用的 BAPI：传入抬头结构和行项目、计划行、账户分配、条件等表格，返回新的采购订单号；相当于在程序里做 ME21N。</p></div>
+  
+  <article class="card body">
+<h2>用途</h2>
+<p>BAPI_PO_CREATE1 在系统中的描述是 “Create Purchase Order”。它对应界面上的 <a href="tcode-ME21N.html">ME21N 创建采购订单 (Create Purchase Order)</a>：外部系统或程序要批量下 <span class="term" tabindex="0" data-def="公司发给供应商的正式订货单：买什么、买多少、什么价、什么时候送到。"><a href="obj-purchase-order.html">采购订单</a></span> 时，调用这个 <span class="term" tabindex="0" data-def="SAP 提供给程序调用的标准接口（一种功能模块）。写程序时调用它来创建、修改或读取业务数据，不用在界面上一步步手工操作。">BAPI</span> 创建订单。</p>
+<p>系统里还有一个名字很像的 BAPI_PO_CREATE（描述同样是 “Create Purchase Order”）。<mark class="unverified" title="待核实">BAPI_PO_CREATE 是旧接口，在 S/4HANA 中已不推荐或不再支持，新开发用 BAPI_PO_CREATE1。</mark>修改订单用 BAPI_PO_CHANGE，读取订单详情用 BAPI_PO_GETDETAIL1。</p>
+<h2>关键参数</h2>
+<p>参数名与结构取自系统中的签名（只列入门需要的）：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>方向</th>
+<th>结构</th>
+<th>人话说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>POHEADER</td>
+<td>import（<strong>必填</strong>）</td>
+<td>BAPIMEPOHEADER</td>
+<td>抬头：供应商（VENDOR）、采购组织（PURCH_ORG）、公司代码（COMP_CODE）、凭证类型等</td>
+</tr>
+<tr>
+<td>POHEADERX</td>
+<td>import（可选）</td>
+<td>BAPIMEPOHEADERX</td>
+<td>抬头的更新标记（用法见下文“调用注意”）</td>
+</tr>
+<tr>
+<td>TESTRUN</td>
+<td>import（可选）</td>
+<td>BAPIFLAG-BAPIFLAG</td>
+<td>试运行标记</td>
+</tr>
+<tr>
+<td>EXPPURCHASEORDER</td>
+<td>export</td>
+<td>BAPIMEPOHEADER-PO_NUMBER</td>
+<td>新建的采购订单号</td>
+</tr>
+<tr>
+<td>EXPHEADER</td>
+<td>export</td>
+<td>BAPIMEPOHEADER</td>
+<td>创建后的抬头数据</td>
+</tr>
+<tr>
+<td>POITEM / POITEMX</td>
+<td>tables（可选）</td>
+<td>BAPIMEPOITEM / BAPIMEPOITEMX</td>
+<td>行项目：行号（PO_ITEM）、物料（MATERIAL）、工厂（PLANT）、数量（QUANTITY）、净价（NET_PRICE）等，及其更新标记（用法见下文“调用注意”）</td>
+</tr>
+<tr>
+<td>POSCHEDULE / POSCHEDULEX</td>
+<td>tables（可选）</td>
+<td>BAPIMEPOSCHEDULE / BAPIMEPOSCHEDULX</td>
+<td><span class="term" tabindex="0" data-def="订单的一行下面再按送货日期拆开的明细，例如 100 个分两次送，就有两条计划行，各写日期和数量。">计划行</span>：分几次送、各哪天送多少</td>
+</tr>
+<tr>
+<td>POACCOUNT / POACCOUNTX</td>
+<td>tables（可选）</td>
+<td>BAPIMEPOACCOUNT / BAPIMEPOACCOUNTX</td>
+<td><span class="term" tabindex="0" data-def="说明这笔采购的费用记到谁头上，例如记到某个部门的成本中心（成本中心 = 公司内部按部门归集费用的单位）。不入库、直接用掉的东西通常要填。">账户分配</span>（例如成本中心）</td>
+</tr>
+<tr>
+<td>POCOND / POCONDX</td>
+<td>tables（可选）</td>
+<td>BAPIMEPOCOND / BAPIMEPOCONDX</td>
+<td>价格条件（例如折扣、运费）</td>
+</tr>
+<tr>
+<td>POTEXTITEM</td>
+<td>tables（可选）</td>
+<td>BAPIMEPOTEXT</td>
+<td>行项目文本</td>
+</tr>
+<tr>
+<td>POPARTNER</td>
+<td>tables（可选）</td>
+<td>BAPIEKKOP</td>
+<td>合作伙伴数据</td>
+</tr>
+<tr>
+<td>EXTENSIONIN</td>
+<td>tables（可选）</td>
+<td>BAPIPAREX</td>
+<td>给客户扩展字段传值用</td>
+</tr>
+<tr>
+<td>RETURN</td>
+<td>tables（可选）</td>
+<td>BAPIRET2</td>
+<td>处理结果消息</td>
+</tr>
+</tbody></table>
+<p>签名里 POHEADER 没有标 OPTIONAL；POITEM 虽然标为可选，<mark class="unverified" title="待核实">实际要创建有内容的订单，至少要传一行行项目。</mark></p>
+<h2>调用注意</h2>
+<ul>
+<li><mark class="unverified" title="待核实">X 结构（POHEADERX、POITEMX、POSCHEDULEX 等）用来标记“哪些字段要按传入值写入”：在 X 结构里把字段设为 'X'，对应的数据字段才生效；POITEMX 每行要带与 POITEM 相同的行号 PO_ITEM。</mark></li>
+<li>RETURN 是 tables 参数（一张消息表），调用后要遍历它。<mark class="unverified" title="待核实">RETURN 里有 TYPE = 'E' 或 'A' 的消息就算失败：不要提交，调用 BAPI_TRANSACTION_ROLLBACK；没有这类消息时才调用 BAPI_TRANSACTION_COMMIT（之后马上要读新单据时传 WAIT = 'X'）；没提交之前，返回的单据号不能当作已保存。</mark></li>
+<li>BAPI_TRANSACTION_COMMIT 和 BAPI_TRANSACTION_ROLLBACK 都是 SAP 提供的<span class="term" tabindex="0" data-def="ABAP 里可被其他程序调用的一段公共程序，有固定的输入输出参数，像编程里的“函数”。">功能模块</span>，系统描述分别为 “Execute external Commit when using BAPIs” 和 “Execute external Rollback when using BAPIs”。BAPI_TRANSACTION_COMMIT 的参数 WAIT 不为空时，它执行的是 COMMIT WORK AND WAIT（等数据库更新完成再返回）。</li>
+<li><mark class="unverified" title="待核实">TESTRUN 传 'X' 时只做检查、不保存，可以先试跑一遍看 RETURN 里的消息。</mark></li>
+<li><mark class="unverified" title="待核实">这个 BAPI 走的是和 ME21N 相同的处理逻辑，所以 <a href="enh-ME_PROCESS_PO_CUST.html">ME_PROCESS_PO_CUST 采购订单处理增强 (Enhancements for Purchase Order Processing: Customer)</a> 里写的检查也会对它生效。</mark></li>
+</ul>
+
+  </article>
+  
+  
+  
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="tcode-ME21N.html">
+    <span class="link-title">ME21N 创建采购订单 (Create Purchase Order)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME21N 是手工创建采购订单的界面：采购员在这里选供应商、填要买的物料、数量和价格（或从采购申请带过来），保存后订单可以发给供应商。</span></a></li><li><a class="link-card" href="table-EKKO.html">
+    <span class="link-title">EKKO 采购凭证抬头 (Purchasing Document Header)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKKO 存采购订单（以及合同、计划协议、询价单等采购凭证）的抬头：每张单据一条记录，写着向哪个供应商买、哪个公司代码和采购组织、什么币种和付款条件。</span></a></li><li><a class="link-card" href="table-EKPO.html">
+    <span class="link-title">EKPO 采购凭证行项目 (Purchasing Document Item)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKPO 存采购订单（以及其他采购凭证）的行项目：每一行写着买什么物料、多少、什么价、送到哪个工厂，以及这一行要不要收货、要不要开票、是否已经交货完成。</span></a></li><li><a class="link-card" href="enh-ME_PROCESS_PO_CUST.html">
+    <span class="link-title">ME_PROCESS_PO_CUST 采购订单处理增强 (Enhancements for Purchase Order Processing: Customer)</span><span class="chip chip-enhancement">增强</span>
+    <span class="link-summary">ME_PROCESS_PO_CUST 是 SAP 标准提供的 BAdI，让客户在 ME21N/ME22N 这类界面处理采购订单时加入自己的检查和默认值。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="obj-purchase-order.html">
+    <span class="link-title">采购订单 (Purchase Order)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购订单是公司正式发给供应商的“我要买”的单子：向谁买、买什么、多少、什么价、哪天送到哪个工厂。它保存后发给供应商，之后的收货和发票都对着它来核对。</span></a></li><li><a class="link-card" href="table-EKKO.html">
+    <span class="link-title">EKKO 采购凭证抬头 (Purchasing Document Header)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKKO 存采购订单（以及合同、计划协议、询价单等采购凭证）的抬头：每张单据一条记录，写着向哪个供应商买、哪个公司代码和采购组织、什么币种和付款条件。</span></a></li><li><a class="link-card" href="table-EKPO.html">
+    <span class="link-title">EKPO 采购凭证行项目 (Purchasing Document Item)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKPO 存采购订单（以及其他采购凭证）的行项目：每一行写着买什么物料、多少、什么价、送到哪个工厂，以及这一行要不要收货、要不要开票、是否已经交货完成。</span></a></li><li><a class="link-card" href="enh-ME_PROCESS_PO_CUST.html">
+    <span class="link-title">ME_PROCESS_PO_CUST 采购订单处理增强 (Enhancements for Purchase Order Processing: Customer)</span><span class="chip chip-enhancement">增强</span>
+    <span class="link-summary">ME_PROCESS_PO_CUST 是 SAP 标准提供的 BAdI，让客户在 ME21N/ME22N 这类界面处理采购订单时加入自己的检查和默认值。</span></a></li><li><a class="link-card" href="tcode-ME21N.html">
+    <span class="link-title">ME21N 创建采购订单 (Create Purchase Order)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME21N 是手工创建采购订单的界面：采购员在这里选供应商、填要买的物料、数量和价格（或从采购申请带过来），保存后订单可以发给供应商。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>ME_PROCESS_REQ_CUST 采购申请处理增强 (Enhancements for Processing Enjoy PReqs: Customer) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-enhancement">增强</span></div>
+    <h1>ME_PROCESS_REQ_CUST 采购申请处理增强 (Enhancements for Processing Enjoy PReqs: Customer)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="obj-purchase-requisition.html">
+    <span class="link-title">采购申请 (Purchase Requisition)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购申请是公司内部交给采购部的“请帮我买”的单子：要什么、要多少、哪天要、送到哪个工厂；需要审批的要先下达，之后由采购部转成采购订单等后续单据，它本身不发给供应商。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>ME_PROCESS_REQ_CUST 是 SAP 标准提供的 BAdI，让客户在 ME51N/ME52N 这类界面处理采购申请时加入自己的检查和默认值。</p></div>
+  
+  <article class="card body">
+<h2>触发时机</h2>
+<p>ME_PROCESS_REQ_CUST 是一个 <span class="term" tabindex="0" data-def="SAP 在标准程序里预留的“插槽”：客户可以在这里写自己的代码（如额外检查），不用修改 SAP 标准程序。">BAdI</span>，在系统中的描述是 “Enhancements for Processing Enjoy PReqs: Customer”（客户用的“采购申请处理”增强）。它的接口是 IF_EX_ME_PROCESS_REQ_CUST。</p>
+<p><mark class="unverified" title="待核实">在 ME51N / ME52N 等界面处理 <span class="term" tabindex="0" data-def="公司内部某个部门交给采购部的“请帮我买”的申请单：要什么、要多少、什么时候要。它只在公司内部流转，不发给供应商。"><a href="obj-purchase-requisition.html">采购申请</a></span> 时，系统会在打开单据、处理抬头和每个行项目、处理账户分配、检查、保存、关闭等环节依次调用它的方法；从方法名大致能对应上这些环节（见下表）。</mark></p>
+<h2>典型用途</h2>
+<ul>
+<li><strong>加自己的检查</strong>：例如某类物料的申请必须填需求者，不填就不让保存。<mark class="unverified" title="待核实">在 CHECK 方法里把参数 CH_FAILED 设为 'X'，保存会被拦住。</mark><mark class="unverified" title="待核实">检查不通过时用 MM 采购的消息宏（如 mmpur_message，在 include MM_MESSAGES_MAC 中定义）记录消息，不要直接 MESSAGE … TYPE 'E'，否则可能中断事务；PROCESS_ITEM 每次改动行项目都会调用，不只保存时一次。</mark></li>
+<li><strong>带出默认值</strong>：例如按工厂自动填采购组，减少手工输入。</li>
+<li><mark class="unverified" title="待核实">BAPI_PR_CREATE 用的是和 ME51N 相同的处理逻辑，同样会调用这个 BAdI；写检查时要考虑没有界面的情况。</mark></li>
+</ul>
+<h2>接口方法（系统中核对过的名称）</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>从名字看负责的环节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>INITIALIZE / OPEN / CLOSE</td>
+<td>初始化、打开单据、关闭单据</td>
+</tr>
+<tr>
+<td>PROCESS_HEADER</td>
+<td>处理抬头</td>
+</tr>
+<tr>
+<td>PROCESS_ITEM</td>
+<td>处理行项目</td>
+</tr>
+<tr>
+<td>PROCESS_ACCOUNT</td>
+<td>处理账户分配</td>
+</tr>
+<tr>
+<td>CHECK</td>
+<td>检查（带参数 CH_FAILED）</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>保存时调用（带参数 IM_BANFN，即申请号）；采购申请保存不产生凭证</td>
+</tr>
+<tr>
+<td>FIELDSELECTION_HEADER / FIELDSELECTION_ITEM（及对应的 _REFKEYS）</td>
+<td>字段选择：控制界面上字段的显示状态</td>
+</tr>
+</tbody></table>
+<p>右列是按方法名做的人话解释，具体调用顺序以系统为准。</p>
+
+  </article>
+  
+  
+  
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="tcode-ME51N.html">
+    <span class="link-title">ME51N 创建采购申请 (Create Purchase Requisition)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME51N 是手工创建采购申请的界面：需求部门在这里写下要买什么、要多少、哪天要、送到哪个工厂，保存后交给采购部处理。</span></a></li><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li><li><a class="link-card" href="bapi-BAPI_PR_CREATE.html">
+    <span class="link-title">BAPI_PR_CREATE 创建采购申请 (Create Enjoy Purchase Requisition)</span><span class="chip chip-bapi">BAPI</span>
+    <span class="link-summary">程序里创建采购申请用的 BAPI：传入抬头（结构）以及行项目、账户分配等表格，返回新的申请号；相当于在程序里做 ME51N。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="obj-purchase-requisition.html">
+    <span class="link-title">采购申请 (Purchase Requisition)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购申请是公司内部交给采购部的“请帮我买”的单子：要什么、要多少、哪天要、送到哪个工厂；需要审批的要先下达，之后由采购部转成采购订单等后续单据，它本身不发给供应商。</span></a></li><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li><li><a class="link-card" href="enh-ME_PROCESS_PO_CUST.html">
+    <span class="link-title">ME_PROCESS_PO_CUST 采购订单处理增强 (Enhancements for Purchase Order Processing: Customer)</span><span class="chip chip-enhancement">增强</span>
+    <span class="link-summary">ME_PROCESS_PO_CUST 是 SAP 标准提供的 BAdI，让客户在 ME21N/ME22N 这类界面处理采购订单时加入自己的检查和默认值。</span></a></li><li><a class="link-card" href="tcode-ME51N.html">
+    <span class="link-title">ME51N 创建采购申请 (Create Purchase Requisition)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME51N 是手工创建采购申请的界面：需求部门在这里写下要买什么、要多少、哪天要、送到哪个工厂，保存后交给采购部处理。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

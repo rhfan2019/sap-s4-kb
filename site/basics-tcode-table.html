@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>事务码与表：界面 → 程序 → 表 (Transaction Code and Table) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-basics">基础</span></div>
+    <h1>事务码与表：界面 → 程序 → 表 (Transaction Code and Table)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="basics-sap-client.html">
+    <span class="link-title">SAP 是什么，集团（Client）又是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP S/4HANA 是一套把采购、仓库、财务等业务都放在同一个数据库里的企业管理系统；一套系统里可以分出几个互不相通的“集团”（Client），你登录时选了哪个集团，就只能看到那个集团里的数据。</span></a></li><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>在 SAP 里你看到的每个界面都有一个事务码（如 ME23N），事务码背后是一个 ABAP 程序，程序再去读写数据库里的表（如 EKKO、EKPO）；顾问说“看一下 EKKO”，就是在说界面背后的那张表。</p></div>
+  
+  <article class="card body">
+<h2>生活类比</h2>
+<p>想象你在用外卖 App：</p>
+<ul>
+<li>你点开“我的订单”这个<strong>页面</strong>；</li>
+<li>页面背后有一段<strong>程序代码</strong>在跑，负责去后台取数据、显示出来；</li>
+<li>数据真正存在后台<strong>数据库的表</strong>里：一张“订单表”，每行一张订单，每列是订单号、下单时间、金额……</li>
+</ul>
+<p>SAP 一模一样，只是多了一个“页面编号”：</p>
+<table>
+<thead>
+<tr>
+<th>外卖 App</th>
+<th>SAP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“我的订单”页面</td>
+<td>界面，用 <span class="term" tabindex="0" data-def="SAP 里每个功能界面的快捷代码，例如 MB5S。在命令框输入它就能直接打开对应界面。"><a href="basics-tcode-table.html">事务码</a></span> 打开，如 ME23N</td>
+</tr>
+<tr>
+<td>页面背后的代码</td>
+<td><span class="term" tabindex="0" data-def="用 SAP 自己的编程语言 ABAP 写的程序。SAP 界面背后通常是一个 ABAP 程序在读写数据库表。">ABAP 程序</span></td>
+</tr>
+<tr>
+<td>后台的订单表</td>
+<td><span class="term" tabindex="0" data-def="SAP 把数据存在数据库的一张张“表格”里，每行一条记录、每列一个字段，例如采购订单抬头存在表 EKKO。"><a href="basics-tcode-table.html">数据库表</a></span>，如 EKKO、EKPO</td>
+</tr>
+</tbody></table>
+<h2>事务码：打开界面的“门牌号”</h2>
+<p>事务码是一串字符，用来标识系统里的一个事务（可以理解为“一个功能界面”）；在命令框里输入它、按回车，就打开对应的界面 <sup><a href="#src-1">[1]</a></sup>。它最长 20 个字符 <sup><a href="#src-1">[1]</a></sup>。</p>
+<p>采购里最常用的一对例子（事务码与描述已在系统核对）：</p>
+<ul>
+<li>ME21N —— Create Purchase Order（创建采购订单）</li>
+<li>ME23N —— Display Purchase Order（显示采购订单）</li>
+</ul>
+<h2>事务码背后是程序</h2>
+<p>事务码只是个“门牌号”，真正干活的是它背后的程序 —— 多数事务码挂着一个 ABAP 程序：在维护事务码的事务码 SE93（Maintain Transaction Codes）里，开发人员给一个事务码指定程序名和起始屏幕号 <sup><a href="#src-2">[2]</a></sup>。所以反过来，在 SE93 里显示某个事务码，就能看到它背后挂的是哪个程序 <sup><a href="#src-2">[2]</a></sup>。</p>
+<h2>程序读写的是表</h2>
+<p>程序处理的数据，最终存放在数据库表里。SAP 的表在 <span class="term" tabindex="0" data-def="SAP 系统里登记所有表、字段及其类型的“目录”。想知道一张表有哪些字段，就去 ABAP 字典（事务码 SE11）里查。"><a href="basics-tcode-table.html">ABAP 字典</a></span>（ABAP Dictionary）里统一定义：字典里登记了表的结构，以及每个<span class="term" tabindex="0" data-def="数据库表里的一列，例如“采购订单号”“公司代码”。SAP 的字段名通常是几个大写字母的缩写，如 BUKRS（公司代码）。">字段</span>的类型和长度 <sup><a href="#src-4">[4]</a></sup>；表在字典里激活后，数据库里才真正建出这张表 <sup><a href="#src-4">[4]</a></sup>。查看字典用事务码 SE11（ABAP Dictionary Maintenance）<sup><a href="#src-3">[3]</a></sup>。</p>
+<p>一张表就像一个 Excel 工作表：</p>
+<ul>
+<li>每<strong>一列</strong>是一个字段，例如 BUKRS（公司代码）、WERKS（工厂）；</li>
+<li>每<strong>一行</strong>是一条记录，例如一张订单的一个行项目；</li>
+<li>能唯一确定一行的那几个字段叫 <span class="term" tabindex="0" data-def="能唯一确定表中一行的那几个字段的组合，就像“学号”能唯一确定一个学生。">主键</span>。</li>
+</ul>
+<p>用采购订单举例（表名、字段已在系统核对）：</p>
+<table>
+<thead>
+<tr>
+<th>表</th>
+<th>系统中的描述</th>
+<th>一行代表什么</th>
+<th>主键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>EKKO</td>
+<td>Purchasing Document Header</td>
+<td>一张采购凭证（如采购订单）的<span class="term" tabindex="0" data-def="一张单据的“表头”部分：整张单子共用的信息，如单号、日期、供应商。">抬头</span></td>
+<td>MANDT + EBELN（集团 + 订单号）</td>
+</tr>
+<tr>
+<td>EKPO</td>
+<td>Purchasing Document Item</td>
+<td>订单的一个<span class="term" tabindex="0" data-def="一张单据里的每一行明细，例如订单第 10 行买什么、买多少。">行项目</span></td>
+<td>MANDT + EBELN + EBELP（集团 + 订单号 + 行号）</td>
+</tr>
+</tbody></table>
+<p>订单抬头的公司代码记在 EKKO-BUKRS（数据元素 BUKRS，即公司代码），每一行的工厂记在 EKPO-WERKS（数据元素 EWERK，即工厂）。主键第一个字段 MANDT 就是 <a href="basics-sap-client.html">集团号</a>。</p>
+<p>想直接看表里的数据，常用事务码 SE16N（General Table Display）。<mark class="unverified" title="待核实">在大多数 SAP 界面上，把光标放在输入框里按 F1，再点“技术信息”，就能看到这个框对应的表名（或屏幕结构名）和字段名。注意这里显示的有时是界面用的结构，不一定是数据库表。</mark>这两招是顾问和开发人员把“界面”对到“表”的日常方法；实际能不能用，取决于你账号的权限。</p>
+<h2>一句话记住</h2>
+<p>界面（事务码）→ 程序（ABAP）→ 表（ABAP 字典里定义）。业务人员说“在 ME23N 里看订单”，开发人员说“查 EKKO/EKPO”，说的是同一份数据。</p>
+<p>下一步：知识库里专门讲单张表、单个事务码的技术参考页，就是按这个思路写的 —— 例如 <a href="table-EKBE.html">EKBE 采购订单历史 (History per Purchasing Document)</a> 讲一张表，<a href="tcode-MIRO.html">MIRO 输入供应商发票 (Enter Incoming Invoice)</a> 讲一个事务码。</p>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://help.sap.com/saphelp_46c/helpdata/en/35/26b274afab52b9e10000009b38f974/content.htm" target="_blank" rel="noopener noreferrer">SAP Help – transaction code（SAP Library 术语表，R/3 4.6C）</a></li><li id="src-2"><a href="https://help.sap.com/saphelp_nw73/helpdata/en/43/0f94d6c2086ff3e10000000a422035/content.htm" target="_blank" rel="noopener noreferrer">SAP Help – Dialog Transactions（SAP NetWeaver 7.3）</a></li><li id="src-3"><a href="https://help.sap.com/doc/saphelp_glossary/latest/en-US/35/26b1a3afab52b9e10000009b38f974/content.htm" target="_blank" rel="noopener noreferrer">SAP Help – ABAP Dictionary (BC-DWB-DIC)（SAP 术语表）</a></li><li id="src-4"><a href="https://help.sap.com/doc/abapdocu_751_index_htm/7.51/en-US/abenddic_database_tables.htm" target="_blank" rel="noopener noreferrer">ABAP Keyword Documentation 7.51 – Database Tables</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="basics-org-structure.html">
+    <span class="link-title">组织结构：公司代码、工厂、库存地点、采购组织、采购组 (Organizational Structure)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">在 SAP 里先要把企业“画”出来：集团下面有独立记账的公司代码，公司代码下面有工厂，工厂里再分库存地点；采购这边由采购组织对外买东西、采购组负责具体经办。每张采购订单都会写明它属于哪些组织单元。</span></a></li><li><a class="link-card" href="table-EKBE.html">
+    <span class="link-title">EKBE 采购订单历史 (History per Purchasing Document)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKBE 是采购订单的“流水账”：这张订单的每一行后来收了几次货、来了几张发票，每发生一次就记一行，并写明对应的是哪张凭证。</span></a></li><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="basics-double-entry.html">
+    <span class="link-title">复式记账入门：借、贷、科目与清账 (Double-Entry Bookkeeping)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">复式记账就是每一笔钱的变动都记两次：一个科目记在左边的“借方”，另一个科目记在右边的“贷方”，两边金额必须相等；借和贷只是“左栏”和“右栏”，不是“借钱”“贷款”的意思。之后把互相抵消的借、贷配成对并标记已结清，就叫清账。</span></a></li><li><a class="link-card" href="basics-org-structure.html">
+    <span class="link-title">组织结构：公司代码、工厂、库存地点、采购组织、采购组 (Organizational Structure)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">在 SAP 里先要把企业“画”出来：集团下面有独立记账的公司代码，公司代码下面有工厂，工厂里再分库存地点；采购这边由采购组织对外买东西、采购组负责具体经办。每张采购订单都会写明它属于哪些组织单元。</span></a></li><li><a class="link-card" href="basics-sap-client.html">
+    <span class="link-title">SAP 是什么，集团（Client）又是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP S/4HANA 是一套把采购、仓库、财务等业务都放在同一个数据库里的企业管理系统；一套系统里可以分出几个互不相通的“集团”（Client），你登录时选了哪个集团，就只能看到那个集团里的数据。</span></a></li><li><a class="link-card" href="proc-p2p-tables.html">
+    <span class="link-title">采购到付款涉及的表和表关系</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">把采购到付款一圈里用到的 15 张表画在一张图上：每张表的主键、靠哪些字段连到别的表、一对多还是一对一。实线是系统登记了的关联，虚线是靠字段值对上的逻辑关联。</span></a></li><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>MB_DOCUMENT_BADI 物料凭证创建时的 BAdI (BAdIs During Creation of a Material Document) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-enhancement">增强</span></div>
+    <h1>MB_DOCUMENT_BADI 物料凭证创建时的 BAdI (BAdIs During Creation of a Material Document)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="obj-goods-receipt.html">
+    <span class="link-title">收货与物料凭证 (Goods Receipt / Material Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">收货是仓库确认“供应商的货到了、数量对”的动作；在 SAP 里对着采购订单过账收货，会生成一张物料凭证，物料要计价时还会生成一张会计凭证；收进仓库的库存物料，库存随之增加。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>MB_DOCUMENT_BADI 是 SAP 标准提供的 BAdI，在物料凭证（例如收货）生成的过程中被调用，让客户拿到凭证数据做后续处理；它的参数只能读，不能用来改凭证。</p></div>
+  
+  <article class="card body">
+<h2>触发时机</h2>
+<p>MB_DOCUMENT_BADI 是一个 <span class="term" tabindex="0" data-def="SAP 在标准程序里预留的“插槽”：客户可以在这里写自己的代码（如额外检查），不用修改 SAP 标准程序。">BAdI</span>，在系统中的描述是 “BAdIs During Creation of a Material Document”（物料凭证创建过程中的 BAdI）。它的接口是 IF_EX_MB_DOCUMENT_BADI，只有两个方法：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>参数（系统中核对过）</th>
+<th>从名字看的时机</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MB_DOCUMENT_BEFORE_UPDATE</td>
+<td>XMKPF、XMSEG、XVM07M、XDM07M（都只能导入）</td>
+<td><mark class="unverified" title="待核实">凭证数据写入数据库之前</mark></td>
+</tr>
+<tr>
+<td>MB_DOCUMENT_UPDATE</td>
+<td>XMKPF、XMSEG、XVM07M（都只能导入）</td>
+<td><mark class="unverified" title="待核实">在更新任务里、凭证写入数据库时</mark></td>
+</tr>
+</tbody></table>
+<p>不论是在 <a href="tcode-MIGO.html">MIGO 货物移动 (Goods Movement)</a> 里收货，还是程序调用 <a href="bapi-BAPI_GOODSMVT_CREATE.html">BAPI_GOODSMVT_CREATE 过账货物移动 (Post Goods Movements)</a>，<mark class="unverified" title="待核实">只要生成 <span class="term" tabindex="0" data-def="收货、发货等货物移动过账后生成的凭证，证明“货动了”。"><a href="obj-goods-receipt.html">物料凭证</a></span>，都会经过这个 BAdI。</mark></p>
+<h2>典型用途</h2>
+<ul>
+<li><strong>把收货信息传给别的系统或写进自建的表</strong>：例如收货过账后通知外部仓库系统。拿到的凭证数据在 XMKPF（抬头）和 XMSEG（行项目）里。<mark class="unverified" title="待核实">做法是在 MB_DOCUMENT_BEFORE_UPDATE 里用 CALL FUNCTION … IN UPDATE TASK（或 IN BACKGROUND TASK）登记处理逻辑，这样凭证真正提交后才执行，不要在方法里直接写表或调外部系统。</mark></li>
+<li><strong>不能用来改凭证</strong>：系统中这两个方法的参数都是 importing（只读），没有可以改回去的参数。想在收货时改数据或加检查，要找别的增强点。</li>
+<li><mark class="unverified" title="待核实">两个方法里都不能 COMMIT WORK / ROLLBACK WORK，也不要发 E/A 消息或弹窗：BEFORE_UPDATE 时凭证还没提交，UPDATE 运行在更新任务里，出错会导致更新中断。</mark></li>
+</ul>
+<h2>小心</h2>
+<ul>
+<li>参数名 XMKPF、XMSEG 沿用了老表名 MKPF / MSEG。<mark class="unverified" title="待核实">在 S/4HANA 里物料凭证实际存在 <a href="table-MATDOC.html">MATDOC 物料凭证 (Material Documents)</a>，但这个 BAdI 仍按 MKPF / MSEG 的格式把数据传给你。</mark></li>
+<li>想在 MIGO 界面上加自己的子屏幕，用的是另一个 BAdI MB_MIGO_BADI（系统描述 “BAdI in MIGO for External Detail Subscreens”），不是这个。</li>
+</ul>
+
+  </article>
+  
+  
+  
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="tcode-MIGO.html">
+    <span class="link-title">MIGO 货物移动 (Goods Movement)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIGO 是仓库做收货、发货、转移等货物移动的界面；按采购订单收货时，输入订单号，系统带出还没收的行，确认数量后过账，生成物料凭证。</span></a></li><li><a class="link-card" href="table-MATDOC.html">
+    <span class="link-title">MATDOC 物料凭证 (Material Documents)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">MATDOC 是 S/4HANA 里存物料凭证的表：收货、发货、转移等每一次货物移动的每一行都在这里，写着哪个物料、多少数量、什么移动类型、对应哪张采购订单。</span></a></li><li><a class="link-card" href="bapi-BAPI_GOODSMVT_CREATE.html">
+    <span class="link-title">BAPI_GOODSMVT_CREATE 过账货物移动 (Post Goods Movements)</span><span class="chip chip-bapi">BAPI</span>
+    <span class="link-summary">程序里过账收货、发货等货物移动用的 BAPI：传入抬头、一个“业务场景代码”和行项目表，返回新的物料凭证号和年度；按采购订单收货时相当于在程序里做 MIGO。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="obj-goods-receipt.html">
+    <span class="link-title">收货与物料凭证 (Goods Receipt / Material Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">收货是仓库确认“供应商的货到了、数量对”的动作；在 SAP 里对着采购订单过账收货，会生成一张物料凭证，物料要计价时还会生成一张会计凭证；收进仓库的库存物料，库存随之增加。</span></a></li><li><a class="link-card" href="bapi-BAPI_GOODSMVT_CREATE.html">
+    <span class="link-title">BAPI_GOODSMVT_CREATE 过账货物移动 (Post Goods Movements)</span><span class="chip chip-bapi">BAPI</span>
+    <span class="link-summary">程序里过账收货、发货等货物移动用的 BAPI：传入抬头、一个“业务场景代码”和行项目表，返回新的物料凭证号和年度；按采购订单收货时相当于在程序里做 MIGO。</span></a></li><li><a class="link-card" href="tcode-MIGO.html">
+    <span class="link-title">MIGO 货物移动 (Goods Movement)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIGO 是仓库做收货、发货、转移等货物移动的界面；按采购订单收货时，输入订单号，系统带出还没收的行，确认数量后过账，生成物料凭证。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>价格差异与发票冻结 (Price Variance and Invoice Blocking) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-concept">概念</span></div>
+    <h1>价格差异与发票冻结 (Price Variance and Invoice Blocking)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="concept-three-way-match.html">
+    <span class="link-title">三单匹配 (Three-Way Match)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">三单匹配就是付钱前把“订了什么价”（采购订单）、“到了多少”（收货）、“要收多少钱”（发票）三样东西放在一起核对；对得上就正常记账等付款，差得太多就记账但先冻结付款。</span></a></li><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>发票单价比订单贵太多（或数量、日期等对不上）时，SAP 照样让发票过账，但把它冻结付款：冻结原因记在发票行上，真正挡住付款的冻结记在财务凭证的供应商行上；差异弄清楚后，在 MRBR 里解冻，付款运行才会付它。</p></div>
+  
+  <article class="card body">
+<h2>生活类比</h2>
+<p>社团订了 100 个小风扇，说好每个 10 元。货到了，100 个一个不少。可商家的账单写的是每个 10.5 元，共 1050 元。</p>
+<p>财务同学的做法是：</p>
+<ol>
+<li>账单照样记进账本（确实欠着商家的钱，只是金额还有争议）；</li>
+<li>在“单价”那一行旁边贴一张便签：“价格不对”；</li>
+<li>因为账单是整张一起付的，在整张账单的封面上再盖个章：“先别付”；</li>
+<li>每周五统一转账时，看到盖章的账单就跳过；</li>
+<li>等采购同学和商家谈妥（比如商家退回多收的 50 元，或者社团同意改成 10.5 元），撕掉便签、去掉章，下周五正常付款。</li>
+</ol>
+<p>便签 = 发票行上的 <span class="term" tabindex="0" data-def="发票的某一行为什么被冻结付款的标记，例如价格不对、数量不对、日期不对。"><a href="concept-price-variance-block.html">冻结原因</a></span>；封面上的章 = 财务凭证供应商行上的 <span class="term" tabindex="0" data-def="给一笔应付款打上“先别付”的标记。发票照样记账，但自动付款时会跳过它，直到有人解除冻结。"><a href="concept-price-variance-block.html">冻结付款</a></span>；每周五的统一转账 = <a href="obj-payment-run.html">付款运行 (Payment Run)</a>。</p>
+<h2>在 SAP 里怎么体现</h2>
+<h3>什么时候会冻结</h3>
+<p>在 <a href="tcode-MIRO.html">MIRO 输入供应商发票 (Enter Incoming Invoice)</a> 登记发票时，系统把发票和订单、收货做比较（比什么、容差怎么分档，见 <a href="concept-three-way-match.html">三单匹配 (Three-Way Match)</a>）。<span class="term" tabindex="0" data-def="发票上的单价和采购订单上约定的单价不一样。差得太多时，发票会被冻结付款。"><a href="concept-price-variance-block.html">价格差异</a></span> 指发票单价（发票金额 ÷ 发票数量）和采购订单净价不一样 <sup><a href="#src-1">[1]</a></sup>。差异超过容差上限时，发票<strong>仍然可以过账</strong>，但会被自动冻结付款 <sup><a href="#src-1">[1]</a></sup>。</p>
+<p>例子里：发票单价 10.5 元，订单单价 10 元。假设公司设的容差容不下这 0.5 元的差，这张 1050 元的发票就会过账并被冻结。</p>
+<p>注意两点：</p>
+<ul>
+<li><strong>冻结的是整张发票</strong>：哪怕只有一行有差异，整张发票都不能付款 <sup><a href="#src-1">[1]</a></sup>。</li>
+<li>这里说的“价格差异”是发票单价和订单单价对不上导致的付款冻结，和 <a href="concept-grir.html">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</a> 里提到的“价格差异科目”（标准价物料收货时的记账）不是一回事。</li>
+</ul>
+<h3>冻结记在哪里：三个地方</h3>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>记什么</th>
+<th>存在哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发票的行项目</td>
+<td>冻结原因：这一行为什么被冻结（价格、数量、日期……）<sup><a href="#src-1">[1]</a></sup></td>
+<td>RSEG 上的一组冻结原因字段，例如 <code>SPGRP</code>（Blocking Reason: Price）</td>
+</tr>
+<tr>
+<td>财务会计凭证的供应商行</td>
+<td>付款冻结：付款时真正看的标记，系统自动设置 <sup><a href="#src-2">[2]</a></sup></td>
+<td><span class="term" tabindex="0" data-def="付款冻结代码：有值时自动付款会跳过这一行">BSEG-ZLSPR</span></td>
+</tr>
+<tr>
+<td>发票抬头</td>
+<td>手工选的付款冻结码，例如 R（Invoice verification）<sup><a href="#src-2">[2]</a></sup></td>
+<td><span class="term" tabindex="0" data-def="发票抬头上的付款冻结代码">RBKP-ZLSPR</span></td>
+</tr>
+</tbody></table>
+<p>所以<strong>不能只看一个字段</strong>判断发票是否被冻结：因差异自动冻结时，原因在行项目上、冻结在供应商行上；手工冻结在抬头上。<mark class="unverified" title="待核实">MIRO 付款页签上手工选的冻结码存在 RBKP-ZLSPR；因差异自动冻结时，供应商行上的冻结码在标准系统中通常也是 R。</mark>付款冻结码有哪些、各代表什么，是表 T008 里的配置。</p>
+<p>RSEG 上的冻结原因字段（数据元素描述已在系统核对）：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>系统描述</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SPGRP</code></td>
+<td>Blocking Reason: Price</td>
+<td>价格差异</td>
+</tr>
+<tr>
+<td><code>SPGRM</code></td>
+<td>Blocking Reason: Quantity</td>
+<td>数量差异</td>
+</tr>
+<tr>
+<td><code>SPGRT</code></td>
+<td>Blocking Reason: Date</td>
+<td>日期差异（发票来时还没到约定的交货日期）</td>
+</tr>
+<tr>
+<td><code>SPGRS</code></td>
+<td>Blocking Reason: Item Amount</td>
+<td>行金额超过上限</td>
+</tr>
+<tr>
+<td><code>SPGRC</code></td>
+<td>Blocking Reason: Quality</td>
+<td>质检还没做出“合格”的使用决策</td>
+</tr>
+<tr>
+<td><code>SPGRQ</code></td>
+<td>Manual Blocking Reason</td>
+<td>手工冻结这一行</td>
+</tr>
+</tbody></table>
+<h3>除了差异，还有这些冻结</h3>
+<ul>
+<li><strong>手工冻结</strong>：在发票抬头选一个付款冻结码，或勾选某一行的手工冻结 <sup><a href="#src-2">[2]</a></sup>。</li>
+<li><strong>按金额冻结</strong>：行金额超过设定上限的，这一行记上冻结原因，整张发票被冻结 <sup><a href="#src-2">[2]</a></sup>。</li>
+<li><strong>随机抽查冻结</strong>：按设定随机冻结整张发票 <sup><a href="#src-2">[2]</a></sup>。</li>
+</ul>
+<p>这些冻结（随机抽查是整张发票级的，没有行项目原因）都会让系统在财务凭证的供应商行上自动设置付款冻结 <sup><a href="#src-2">[2]</a></sup>。</p>
+<h3>冻结期间：付款运行会跳过</h3>
+<p>付款冻结用来阻止某些发票或某些供应商被付款 <sup><a href="#src-4">[4]</a></sup>。付款运行生成付款建议时不会付被冻结的发票；在编辑付款建议时能不能去掉冻结，取决于冻结的类型 <sup><a href="#src-4">[4]</a></sup>。</p>
+<h3>怎么解冻：MRBR</h3>
+<p>在 <a href="tcode-MRBR.html">MRBR 解除冻结的发票 (Release Blocked Invoices)</a>（或同名 Fiori 应用 Release Blocked Invoices）里解冻 <sup><a href="#src-3">[3]</a></sup>：</p>
+<ul>
+<li><strong>手工解除</strong>：可以按“因差异冻结”“手工付款冻结”“随机冻结”等筛选 <sup><a href="#src-3">[3]</a></sup>。删掉一张发票最后一个冻结原因并保存，这张发票就被放行 <sup><a href="#src-3">[3]</a></sup>。</li>
+<li><strong>自动解除</strong>：只适用于因差异冻结的发票 <sup><a href="#src-3">[3]</a></sup>。系统检查原因是否已经不成立：数量冻结在后来又收了货或开了贷项后可以解除；价格冻结在订单价格改了或有了后续贷记（subsequent credit）后可以解除；质量冻结在质检做出“合格”的使用决策后解除；日期冻结在到了交货日期后解除 <sup><a href="#src-3">[3]</a></sup>。</li>
+<li><strong>抬头上的手工冻结要单独解除</strong> <sup><a href="#src-3">[3]</a></sup>。</li>
+<li>放行整张发票时，系统删掉的是供应商行上的付款冻结，<strong>行项目上的冻结原因不会被改动</strong> <sup><a href="#src-3">[3]</a></sup>。</li>
+</ul>
+<p>例子里：如果采购员确认 10.5 元是对的，把订单价格改成 10.5 元，价格冻结的原因就不成立了，可以用 MRBR 的自动解除放行这张发票 <sup><a href="#src-3">[3]</a></sup>；之后付款运行就能付这 1050 元。</p>
+<h3>容易搞错的地方</h3>
+<ul>
+<li>发票被冻结 ≠ 发票没过账。被冻结的发票已经记账，欠款已经在供应商账上 <sup><a href="#src-1">[1]</a></sup>。</li>
+<li>整张放行时，行项目上的冻结原因不会被改动 <sup><a href="#src-3">[3]</a></sup>，所以不能只拿它来判断“现在还冻不冻结”，要看财务凭证供应商行上的付款冻结。</li>
+<li>冻结码的取值（如 R）和容差都是配置，不同公司可能不一样。</li>
+</ul>
+<h2>技术细节</h2>
+<ul>
+<li>登记发票、产生冻结：<a href="tcode-MIRO.html">MIRO 输入供应商发票 (Enter Incoming Invoice)</a>。解除冻结：<a href="tcode-MRBR.html">MRBR 解除冻结的发票 (Release Blocked Invoices)</a>（Release Blocked Invoices）。付款：<a href="tcode-F110.html">F110 自动付款参数 (Parameters for Automatic Payment)</a>。</li>
+<li>冻结原因：发票行项目表 <a href="table-RSEG.html">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</a> 的 <code>SPGRP</code>、<code>SPGRM</code>、<code>SPGRT</code>、<code>SPGRS</code>、<code>SPGRC</code>、<code>SPGRQ</code> 等字段。</li>
+<li>付款冻结：会计凭证行项目 <a href="table-BSEG.html">BSEG 会计凭证行项目 (Accounting Document Segment)</a> 的 <span class="term" tabindex="0" data-def="付款冻结代码：有值时自动付款会跳过这一行">BSEG-ZLSPR</span>，发票抬头 <a href="table-RBKP.html">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</a> 的 <span class="term" tabindex="0" data-def="发票抬头上的付款冻结代码">RBKP-ZLSPR</span>；两者的数据元素都是 DZLSPR（Schlüssel für Zahlungssperre，付款冻结键），可选的值来自表 T008（系统描述 “Blocking Reasons for Automatic Payment Transcations”，原文如此）。</li>
+</ul>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/entering-invoices-with-variances-1" target="_blank" rel="noopener noreferrer">SAP Learning – Entering Invoices with Variances（Invoice Verification in SAP S/4HANA 课程）</a></li><li id="src-2"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/use-further-blocking-reasons" target="_blank" rel="noopener noreferrer">SAP Learning – Use Further Blocking Reasons（Invoice Verification in SAP S/4HANA 课程）</a></li><li id="src-3"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/releasing-blocked-invoices-1" target="_blank" rel="noopener noreferrer">SAP Learning – Releasing Blocked Invoices（Invoice Verification in SAP S/4HANA 课程）</a></li><li id="src-4"><a href="https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/running-the-payment-program" target="_blank" rel="noopener noreferrer">SAP Learning – Running the Payment Program（Configuring Additional Settings in Financial Accounting in SAP S/4HANA 课程）</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="tcode-MRBR.html">
+    <span class="link-title">MRBR 解除冻结的发票 (Release Blocked Invoices)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MRBR 用来给“被冻结付款”的发票解冻：差异核实清楚后，在这里放行，发票才能被付款。</span></a></li><li><a class="link-card" href="concept-three-way-match.html">
+    <span class="link-title">三单匹配 (Three-Way Match)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">三单匹配就是付钱前把“订了什么价”（采购订单）、“到了多少”（收货）、“要收多少钱”（发票）三样东西放在一起核对；对得上就正常记账等付款，差得太多就记账但先冻结付款。</span></a></li><li><a class="link-card" href="obj-payment-run.html">
+    <span class="link-title">付款运行 (Payment Run)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">付款运行是财务定期让系统“批量付钱”的动作：系统挑出到期该付的供应商发票，先出一份付款建议给人检查，确认后生成付款凭证、把这些发票清账，再生成给银行的付款文件。被冻结付款的发票会被跳过。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="table-BSEG.html">
+    <span class="link-title">BSEG 会计凭证行项目 (Accounting Document Segment)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BSEG 存会计凭证的每一行：记到哪个科目、借方还是贷方、多少钱；供应商那一行还带着付款条件、付款冻结和清账信息。</span></a></li><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="obj-payment-run.html">
+    <span class="link-title">付款运行 (Payment Run)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">付款运行是财务定期让系统“批量付钱”的动作：系统挑出到期该付的供应商发票，先出一份付款建议给人检查，确认后生成付款凭证、把这些发票清账，再生成给银行的付款文件。被冻结付款的发票会被跳过。</span></a></li><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li><li><a class="link-card" href="concept-three-way-match.html">
+    <span class="link-title">三单匹配 (Three-Way Match)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">三单匹配就是付钱前把“订了什么价”（采购订单）、“到了多少”（收货）、“要收多少钱”（发票）三样东西放在一起核对；对得上就正常记账等付款，差得太多就记账但先冻结付款。</span></a></li><li><a class="link-card" href="table-BSEG.html">
+    <span class="link-title">BSEG 会计凭证行项目 (Accounting Document Segment)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BSEG 存会计凭证的每一行：记到哪个科目、借方还是贷方、多少钱；供应商那一行还带着付款条件、付款冻结和清账信息。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li><li><a class="link-card" href="tcode-F110.html">
+    <span class="link-title">F110 自动付款参数 (Parameters for Automatic Payment)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">F110 是付款运行的操作界面：财务在这里填好“付哪些公司、哪些供应商、用什么方式付”，先出一份付款建议检查，确认后正式付款。</span></a></li><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li><li><a class="link-card" href="tcode-MRBR.html">
+    <span class="link-title">MRBR 解除冻结的发票 (Release Blocked Invoices)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MRBR 用来给“被冻结付款”的发票解冻：差异核实清楚后，在这里放行，发票才能被付款。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>会计凭证 (Accounting Document) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-object">业务对象</span><span class="bor">BOR: BKPF</span></div>
+    <h1>会计凭证 (Accounting Document)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="basics-double-entry.html">
+    <span class="link-title">复式记账入门：借、贷、科目与清账 (Double-Entry Bookkeeping)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">复式记账就是每一笔钱的变动都记两次：一个科目记在左边的“借方”，另一个科目记在右边的“贷方”，两边金额必须相等；借和贷只是“左栏”和“右栏”，不是“借钱”“贷款”的意思。之后把互相抵消的借、贷配成对并标记已结清，就叫清账。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>会计凭证是财务账本上的“一页记录”：收货、发票、付款这些动到钱的业务，过账后都会生成一张会计凭证，写明哪个科目记借方、哪个科目记贷方、各多少钱。S/4HANA 里它的抬头在 BKPF，行项目在 BSEG 和通用日记账 ACDOCA。</p></div>
+  
+  <article class="card body">
+<h2>是什么</h2>
+<p>社团的财务同学有一本账本。每发生一件动到钱的事——买的小风扇到了、商家的发票来了、钱转出去了——他就在账本上新写一页：今天几号、什么事，下面几行写“哪个科目记左栏（借）多少、哪个科目记右栏（贷）多少”，左右两边加起来必须相等。</p>
+<p>SAP 里的这一页就是 <span class="term" tabindex="0" data-def="记录“钱怎么记账”的凭证，每行写明哪个科目、借方还是贷方、多少钱。"><a href="obj-accounting-document.html">会计凭证</a></span>（Accounting Document）。它有一个 <span class="term" tabindex="0" data-def="一张单据的“表头”部分：整张单子共用的信息，如单号、日期、供应商。">抬头</span>（整张凭证共用的信息，例如过账日期、<span class="term" tabindex="0" data-def="会计凭证抬头上的两位代码，用来区分这是哪一类业务的凭证（例如供应商发票、付款）。具体有哪些代码由配置决定。">凭证类型</span>）和至少两行、最多 999 行的 <span class="term" tabindex="0" data-def="一张单据里的每一行明细，例如订单第 10 行买什么、买多少。">行项目</span> <sup><a href="#src-1">[1]</a></sup>；每一行的 <span class="term" tabindex="0" data-def="会计凭证每一行上的两位代码，决定这一行记哪类科目（总账、供应商、客户等）、记借方还是贷方。"><a href="table-BSEG.html">记账码</a></span> 决定这一行记哪类科目、记借方还是贷方 <sup><a href="#src-1">[1]</a></sup>。</p>
+<table>
+<thead>
+<tr>
+<th>社团账本</th>
+<th>SAP 会计凭证</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>账本上新写一页</td>
+<td>过账生成一张会计凭证</td>
+</tr>
+<tr>
+<td>页码</td>
+<td>凭证号；和公司代码、会计年度一起才唯一 <sup><a href="#src-1">[1]</a></sup></td>
+</tr>
+<tr>
+<td>左右两栏必须相等</td>
+<td>借方合计 = 贷方合计才能 <span class="term" tabindex="0" data-def="把一笔业务正式记入系统账本的动作。过账成功后系统会生成凭证。">过账</span> <sup><a href="#src-2">[2]</a></sup></td>
+</tr>
+<tr>
+<td>账还清后打个勾</td>
+<td><span class="term" tabindex="0" data-def="把一个科目里互相对应的借方和贷方配对并标为已结清。"><a href="basics-double-entry.html">清账</a></span>：在行上写入清账凭证号和清账日期 <sup><a href="#src-3">[3]</a></sup></td>
+</tr>
+</tbody></table>
+<p>在<a href="proc-p2p.html">采购到付款</a>里，大部分会计凭证不是财务手工录的，而是业务动作顺带生成的。用本知识库的例子（100 个 × 10 元 = 1000 元，不算税），一共有三张：</p>
+<p><strong>收货</strong>：计价的收货除了物料凭证，还会生成一张会计凭证 <sup><a href="#src-5">[5]</a></sup>。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>科目</th>
+<th>金额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="term" tabindex="0" data-def="复式记账中每笔分录的左边一栏。资产、费用增加记在借方。"><a href="basics-double-entry.html">借方</a></span></td>
+<td>库存（存货科目）</td>
+<td>1000</td>
+</tr>
+<tr>
+<td><span class="term" tabindex="0" data-def="复式记账中每笔分录的右边一栏。负债增加（例如欠供应商的钱）记在贷方。"><a href="basics-double-entry.html">贷方</a></span></td>
+<td>GR/IR</td>
+<td>1000</td>
+</tr>
+</tbody></table>
+<p>收货时系统借记库存科目，对方科目就是 GR/IR <sup><a href="#src-8">[8]</a></sup>。</p>
+<p><strong>发票校验</strong>：发票过账时生成发票凭证和会计凭证 <sup><a href="#src-6">[6]</a></sup>。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>科目</th>
+<th>金额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>借方</td>
+<td>GR/IR</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>贷方</td>
+<td><span class="term" tabindex="0" data-def="卖东西给公司的一方。供应商资料属于主数据。"><a href="obj-business-partner.html">供应商</a></span>（<span class="term" tabindex="0" data-def="公司欠供应商、还没付的钱。记在供应商账上，付款后减少。">应付账款</span>）</td>
+<td>1000</td>
+</tr>
+</tbody></table>
+<p>发票过账时借记 GR/IR、贷记供应商 <sup><a href="#src-9">[9]</a></sup>，GR/IR 上这笔就抵平了，详见 <a href="concept-grir.html">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</a>。</p>
+<p><strong>付款</strong>：付款运行生成付款凭证 <sup><a href="#src-7">[7]</a></sup>。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>科目</th>
+<th>金额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>借方</td>
+<td>供应商（应付账款）</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>贷方</td>
+<td>银行存款（实际系统里通常先记银行清账子科目，见下）</td>
+<td>1000</td>
+</tr>
+</tbody></table>
+<p>负债减少记借方，资产减少记贷方 <sup><a href="#src-10">[10]</a></sup>。<mark class="unverified" title="待核实">实际付款运行常常先贷记一个“银行清账科目”（在途，也就是钱已经发出、银行还没确认到账），等银行对账单回来再转到银行存款科目；这里为了好懂直接写成银行存款。</mark>付款怎么跑见 <a href="obj-payment-run.html">付款运行 (Payment Run)</a>。</p>
+<h2>生命周期与状态</h2>
+<ol>
+<li><strong>（可选）暂存</strong>：先保存但不记账，<span class="term" tabindex="0" data-def="凭证状态：空 = 普通凭证，V = 暂存凭证，还有其他取值">BKPF-BSTAT</span> = V（系统描述 “Vorerfaßter Beleg”，预先录入的凭证）。</li>
+<li><strong>过账</strong>：借贷平衡才能过账；过账后系统更新各科目余额 <sup><a href="#src-2">[2]</a></sup>。普通记账凭证 BSTAT 为空（“Normaler Beleg”）。</li>
+<li><strong>清账</strong>：供应商行这样的 <span class="term" tabindex="0" data-def="还没有被清账的记账行，例如一张还没付钱的供应商发票。清账后它就变成“已清项”。"><a href="basics-double-entry.html">未清项</a></span>，被付款抵平后清账，系统在行上写入清账凭证号 <span class="term" tabindex="0" data-def="清账凭证号">BSEG-AUGBL</span> 和清账日期 <span class="term" tabindex="0" data-def="清账日期">BSEG-AUGDT</span> <sup><a href="#src-3">[3]</a></sup>。实际业务里，供应商发票通常由付款程序在付款时顺带清账 <sup><a href="#src-3">[3]</a></sup>。</li>
+<li><strong><span class="term" tabindex="0" data-def="撤销一张已过账的凭证：系统再生成一张方向相反的凭证，把原来那张的影响抵消掉。">冲销</span></strong>：要撤销一张已过账的会计凭证，用事务码 FB08（Reverse Document）冲销。<mark class="unverified" title="待核实">冲销会生成一张方向相反的冲销凭证。</mark><mark class="unverified" title="待核实">原凭证被冲销后，原凭证和冲销凭证的 <span class="term" tabindex="0" data-def="冲销关联凭证号：原凭证和冲销凭证互相记着对方的号">BKPF-STBLG</span> 互相记着对方的凭证号；区分哪张是原凭证、哪张是冲销凭证看 BKPF-XREVERSAL。</mark><mark class="unverified" title="待核实">由收货、发票带出来的会计凭证，一般要在原业务那边冲销（见 <a href="obj-goods-receipt.html">收货与物料凭证 (Goods Receipt / Material Document)</a>、<a href="obj-supplier-invoice.html">供应商发票 (Supplier Invoice)</a>），而不是直接用 FB08。</mark></li>
+</ol>
+<h2>关键要素</h2>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>人话</th>
+<th>存在哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>公司代码 + 凭证号 + 会计年度</td>
+<td>一起唯一确定一张凭证 <sup><a href="#src-1">[1]</a></sup></td>
+<td><span class="term" tabindex="0" data-def="公司代码">BKPF-BUKRS</span> + <span class="term" tabindex="0" data-def="会计凭证号">BKPF-BELNR</span> + <span class="term" tabindex="0" data-def="会计年度">BKPF-GJAHR</span></td>
+</tr>
+<tr>
+<td>凭证类型</td>
+<td>区分这是哪类业务的凭证 <sup><a href="#src-1">[1]</a></sup>；代码由配置决定</td>
+<td><span class="term" tabindex="0" data-def="凭证类型：区分这是哪一类业务的凭证（具体代码由配置决定）">BKPF-BLART</span></td>
+</tr>
+<tr>
+<td>过账日期</td>
+<td>记到哪一天的账上</td>
+<td><span class="term" tabindex="0" data-def="过账日期：记到哪一天的账上">BKPF-BUDAT</span></td>
+</tr>
+<tr>
+<td>来源</td>
+<td>这张凭证是哪张业务单据（例如供应商发票）带出来的</td>
+<td><span class="term" tabindex="0" data-def="来源业务类型：这张凭证是哪类业务带出来的">BKPF-AWTYP</span> + <span class="term" tabindex="0" data-def="来源单据键：通常是来源单据号和年度拼成的一个字符串（不是单纯的单据号）">BKPF-AWKEY</span></td>
+</tr>
+<tr>
+<td>记账码</td>
+<td>每行记哪类科目、借还是贷 <sup><a href="#src-1">[1]</a></sup></td>
+<td><span class="term" tabindex="0" data-def="记账码：决定这一行记哪类科目、借还是贷">BSEG-BSCHL</span></td>
+</tr>
+<tr>
+<td>科目</td>
+<td>每行记哪个总账科目</td>
+<td><span class="term" tabindex="0" data-def="总账科目">BSEG-HKONT</span></td>
+</tr>
+<tr>
+<td>借贷</td>
+<td>S = 借方，H = 贷方</td>
+<td><span class="term" tabindex="0" data-def="借贷标识：S = 借方，H = 贷方">BSEG-SHKZG</span></td>
+</tr>
+</tbody></table>
+<p>注意：供应商发票有两个号——采购这一侧的发票凭证号（<span class="term" tabindex="0" data-def="发票凭证号（物流发票校验这边的号，不是财务会计凭证号）">RBKP-BELNR</span>）和财务这一侧的会计凭证号（BKPF-BELNR），两个号不同。</p>
+<h2>事务码</h2>
+<ul>
+<li>FB03（Display Document）：按公司代码、凭证号、年度显示一张会计凭证。</li>
+<li>FB50（G/L Acct Pstg: Single Screen Trans.）：手工录一张总账凭证。</li>
+<li>FB08（Reverse Document）：冲销会计凭证。</li>
+<li>FBL1N（Vendor Line Items）：看一个供应商的行项目，哪些未清、哪些已清。</li>
+</ul>
+<h2>表</h2>
+<ul>
+<li><a href="table-BKPF.html">BKPF 会计凭证抬头 (Accounting Document Header)</a>：凭证抬头，每张凭证一条。</li>
+<li><a href="table-BSEG.html">BSEG 会计凭证行项目 (Accounting Document Segment)</a>：凭证行项目；S/4HANA 里仍然存在，在未清项管理中仍然重要 <sup><a href="#src-4">[4]</a></sup>。</li>
+<li><a href="table-ACDOCA.html">ACDOCA 通用日记账行项目 (Universal Journal Entry Line Items)</a>：S/4HANA 的 <span class="term" tabindex="0" data-def="S/4HANA 里把财务会计和管理会计的记账行放在同一张表里的做法，一笔业务只记一处，不用两边对账。"><a href="table-ACDOCA.html">通用日记账</a></span> 行项目表，<span class="term" tabindex="0" data-def="对外的会计：按法规记账、出资产负债表和利润表，给股东、税务局等外部的人看。">财务会计</span> 和 <span class="term" tabindex="0" data-def="对内的会计：把费用和收入分到部门（成本中心）、产品等对象上，帮管理层看哪里花了钱、哪里赚了钱。">管理会计</span> 的业务记在这一张表里 <sup><a href="#src-11">[11]</a></sup>。</li>
+</ul>
+<p>（ECC 中没有 ACDOCA：总账、管理会计等实际数据分在多张表里，S/4HANA 把它们都挪进了通用日记账 <sup><a href="#src-4">[4]</a></sup>。）</p>
+<h2>BAPI</h2>
+<ul>
+<li>BAPI_ACC_DOCUMENT_POST（系统描述 “Accounting: Posting”）：在程序里过账一张会计凭证。主要参数：抬头 DOCUMENTHEADER；总账行 ACCOUNTGL、供应商行 ACCOUNTPAYABLE（都是可选的表参数，按需要填）；金额 CURRENCYAMOUNT（必填）；返回消息 RETURN（必填）。</li>
+<li>BAPI_ACC_DOCUMENT_CHECK（“Accounting: Check”）：只检查不过账，可以先用它试一下。</li>
+<li>BAPI_ACC_DOCUMENT_REV_POST（“Accounting: Post Reversal”）：冲销。</li>
+<li><mark class="unverified" title="待核实">调用 BAPI_ACC_DOCUMENT_POST 后，要先看 RETURN：里面有类型为 E 或 A 的消息就是失败，应调用 BAPI_TRANSACTION_ROLLBACK；没有错误时再调用 BAPI_TRANSACTION_COMMIT，凭证才真正保存。</mark></li>
+</ul>
+<h2>增强</h2>
+<ul>
+<li>ACC_DOCUMENT：标准 <span class="term" tabindex="0" data-def="SAP 在标准程序里预留的“插槽”：客户可以在这里写自己的代码（如额外检查），不用修改 SAP 标准程序。">BAdI</span>（系统描述 “Change to External Document before Accessing Acc. Interface”）。<mark class="unverified" title="待核实">常用于在通过 BAPI_ACC_DOCUMENT_POST 过账前，把 EXTENSION2 里传进来的附加字段写进凭证。</mark>入门阶段了解它存在即可。</li>
+</ul>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://learning.sap.com/courses/customizing-core-settings-in-financial-accounting-in-sap-s4hana/configuring-the-header-and-line-items-of-financial-accounting-fi-documents" target="_blank" rel="noopener noreferrer">SAP Learning – Configuring the Header and Line Items of Financial Accounting (FI) Documents</a></li><li id="src-2"><a href="https://help.sap.com/saphelp_46c/helpdata/en/96/8b3f3743ce11d189ee0000e81ddfac/content.htm" target="_blank" rel="noopener noreferrer">SAP Help – Posting Documents in General Ledger Accounting（R/3 4.6C）</a></li><li id="src-3"><a href="https://help.sap.com/saphelp_46c/helpdata/en/01/a9ba42455711d182b40000e829fbfe/content.htm" target="_blank" rel="noopener noreferrer">SAP Help – Clearing Open Items（R/3 4.6C）</a></li><li id="src-4"><a href="https://blog.sap-press.com/what-is-saps-universal-journal" target="_blank" rel="noopener noreferrer">SAP PRESS Blog – What Is SAP's Universal Journal?</a></li><li id="src-5"><a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/posting-a-goods-receipt" target="_blank" rel="noopener noreferrer">SAP Learning – Posting a Goods Receipt（Business Processes in SAP S/4HANA Sourcing &amp; Procurement 课程）</a></li><li id="src-6"><a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/entering-an-invoice" target="_blank" rel="noopener noreferrer">SAP Learning – Entering an Invoice（Business Processes in SAP S/4HANA Sourcing &amp; Procurement 课程）</a></li><li id="src-7"><a href="https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/running-the-payment-program" target="_blank" rel="noopener noreferrer">SAP Learning – Running the Payment Program（Configuring Additional Settings in Financial Accounting in SAP S/4HANA 课程）</a></li><li id="src-8"><a href="https://learning.sap.com/courses/configuring-additional-settings-in-financial-accounting-in-sap-s-4hana/understanding-purchasing-mm-integration" target="_blank" rel="noopener noreferrer">SAP Learning – Understanding Purchasing (MM Integration)（Configuring Additional Settings in Financial Accounting in SAP S/4HANA 课程）</a></li><li id="src-9"><a href="https://blog.sap-press.com/how-to-create-an-invoice-receipt-in-sap-s4hana" target="_blank" rel="noopener noreferrer">SAP PRESS Blog – How to Create an Invoice Receipt in SAP S/4HANA</a></li><li id="src-10"><a href="https://learning.sap.com/courses/handling-accounting-in-sap-business-one/discovering-financial-basics-1" target="_blank" rel="noopener noreferrer">SAP Learning – Discovering Financial Basics（Handling Accounting in SAP Business One 课程）</a></li><li id="src-11"><a href="https://learning.sap.com/courses/outlining-cost-management-and-profitability-analysis/discussing-the-concept-of-the-universal-journal_f62cf151-5562-44f5-8ff6-df16fb232e94" target="_blank" rel="noopener noreferrer">SAP Learning – Discussing the Concept of the Universal Journal（Outlining Cost Management and Profitability Analysis 课程）</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="table-BKPF.html">
+    <span class="link-title">BKPF 会计凭证抬头 (Accounting Document Header)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BKPF 存会计凭证的抬头：每张会计凭证一条记录，写着哪个公司代码、哪一年、凭证号、凭证类型、过账日期，以及这张凭证是从哪个业务（例如供应商发票）来的。</span></a></li><li><a class="link-card" href="table-BSEG.html">
+    <span class="link-title">BSEG 会计凭证行项目 (Accounting Document Segment)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BSEG 存会计凭证的每一行：记到哪个科目、借方还是贷方、多少钱；供应商那一行还带着付款条件、付款冻结和清账信息。</span></a></li><li><a class="link-card" href="table-ACDOCA.html">
+    <span class="link-title">ACDOCA 通用日记账行项目 (Universal Journal Entry Line Items)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">ACDOCA 是 S/4HANA 的“通用日记账”行项目表：财务会计和管理会计的记账行都放在这一张表里，一行同时带着科目、金额、成本中心、利润中心等信息。传统 ECC 里没有这张表。</span></a></li><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li><li><a class="link-card" href="obj-payment-run.html">
+    <span class="link-title">付款运行 (Payment Run)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">付款运行是财务定期让系统“批量付钱”的动作：系统挑出到期该付的供应商发票，先出一份付款建议给人检查，确认后生成付款凭证、把这些发票清账，再生成给银行的付款文件。被冻结付款的发票会被跳过。</span></a></li><li><a class="link-card" href="obj-goods-receipt.html">
+    <span class="link-title">收货与物料凭证 (Goods Receipt / Material Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">收货是仓库确认“供应商的货到了、数量对”的动作；在 SAP 里对着采购订单过账收货，会生成一张物料凭证，物料要计价时还会生成一张会计凭证；收进仓库的库存物料，库存随之增加。</span></a></li><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="basics-double-entry.html">
+    <span class="link-title">复式记账入门：借、贷、科目与清账 (Double-Entry Bookkeeping)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">复式记账就是每一笔钱的变动都记两次：一个科目记在左边的“借方”，另一个科目记在右边的“贷方”，两边金额必须相等；借和贷只是“左栏”和“右栏”，不是“借钱”“贷款”的意思。之后把互相抵消的借、贷配成对并标记已结清，就叫清账。</span></a></li><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="obj-goods-receipt.html">
+    <span class="link-title">收货与物料凭证 (Goods Receipt / Material Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">收货是仓库确认“供应商的货到了、数量对”的动作；在 SAP 里对着采购订单过账收货，会生成一张物料凭证，物料要计价时还会生成一张会计凭证；收进仓库的库存物料，库存随之增加。</span></a></li><li><a class="link-card" href="obj-payment-run.html">
+    <span class="link-title">付款运行 (Payment Run)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">付款运行是财务定期让系统“批量付钱”的动作：系统挑出到期该付的供应商发票，先出一份付款建议给人检查，确认后生成付款凭证、把这些发票清账，再生成给银行的付款文件。被冻结付款的发票会被跳过。</span></a></li><li><a class="link-card" href="obj-supplier-invoice.html">
+    <span class="link-title">供应商发票 (Supplier Invoice)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</span></a></li><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li><li><a class="link-card" href="concept-po-history.html">
+    <span class="link-title">采购订单历史 (Purchase Order History)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">采购订单历史是挂在每个订单行下面的“后续流水账”：每收一次货、每来一张发票，系统都自动记一笔。看它就知道这一行订了多少、到了多少、开票多少、还差多少；发票校验也靠它来建议数量和金额。</span></a></li><li><a class="link-card" href="table-ACDOCA.html">
+    <span class="link-title">ACDOCA 通用日记账行项目 (Universal Journal Entry Line Items)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">ACDOCA 是 S/4HANA 的“通用日记账”行项目表：财务会计和管理会计的记账行都放在这一张表里，一行同时带着科目、金额、成本中心、利润中心等信息。传统 ECC 里没有这张表。</span></a></li><li><a class="link-card" href="table-BKPF.html">
+    <span class="link-title">BKPF 会计凭证抬头 (Accounting Document Header)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BKPF 存会计凭证的抬头：每张会计凭证一条记录，写着哪个公司代码、哪一年、凭证号、凭证类型、过账日期，以及这张凭证是从哪个业务（例如供应商发票）来的。</span></a></li><li><a class="link-card" href="table-BSEG.html">
+    <span class="link-title">BSEG 会计凭证行项目 (Accounting Document Segment)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">BSEG 存会计凭证的每一行：记到哪个科目、借方还是贷方、多少钱；供应商那一行还带着付款条件、付款冻结和清账信息。</span></a></li><li><a class="link-card" href="table-MATDOC.html">
+    <span class="link-title">MATDOC 物料凭证 (Material Documents)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">MATDOC 是 S/4HANA 里存物料凭证的表：收货、发货、转移等每一次货物移动的每一行都在这里，写着哪个物料、多少数量、什么移动类型、对应哪张采购订单。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="tcode-ME21N.html">
+    <span class="link-title">ME21N 创建采购订单 (Create Purchase Order)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME21N 是手工创建采购订单的界面：采购员在这里选供应商、填要买的物料、数量和价格（或从采购申请带过来），保存后订单可以发给供应商。</span></a></li><li><a class="link-card" href="tcode-MIGO.html">
+    <span class="link-title">MIGO 货物移动 (Goods Movement)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIGO 是仓库做收货、发货、转移等货物移动的界面；按采购订单收货时，输入订单号，系统带出还没收的行，确认数量后过账，生成物料凭证。</span></a></li><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

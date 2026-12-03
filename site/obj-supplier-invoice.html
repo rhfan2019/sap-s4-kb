@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>供应商发票 (Supplier Invoice) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-object">业务对象</span><span class="bor">BOR: BUS2081</span></div>
+    <h1>供应商发票 (Supplier Invoice)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="basics-double-entry.html">
+    <span class="link-title">复式记账入门：借、贷、科目与清账 (Double-Entry Bookkeeping)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">复式记账就是每一笔钱的变动都记两次：一个科目记在左边的“借方”，另一个科目记在右边的“贷方”，两边金额必须相等；借和贷只是“左栏”和“右栏”，不是“借钱”“贷款”的意思。之后把互相抵消的借、贷配成对并标记已结清，就叫清账。</span></a></li><li><a class="link-card" href="obj-purchase-order.html">
+    <span class="link-title">采购订单 (Purchase Order)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购订单是公司正式发给供应商的“我要买”的单子：向谁买、买什么、多少、什么价、哪天送到哪个工厂。它保存后发给供应商，之后的收货和发票都对着它来核对。</span></a></li><li><a class="link-card" href="obj-goods-receipt.html">
+    <span class="link-title">收货与物料凭证 (Goods Receipt / Material Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">收货是仓库确认“供应商的货到了、数量对”的动作；在 SAP 里对着采购订单过账收货，会生成一张物料凭证，物料要计价时还会生成一张会计凭证；收进仓库的库存物料，库存随之增加。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>供应商发票是供应商开来的“请付款”的单据。财务在 SAP 里对照采购订单和收货登记它（发票校验），系统核对数量和价格，过账后这笔钱记到欠供应商的账上，等待付款。</p></div>
+  
+  <article class="card body">
+<h2>是什么</h2>
+<p>小风扇收到了，商家随后寄来一张发票：“100 个 × 10 元，共 1000 元，请付款”。社团的财务同学不会见票就付，而是先翻出订单和签收单比一比：订的是不是 100 个、每个 10 元？真收到 100 个了吗？都对得上，才在账本上记一笔“欠商家 1000 元”，等到付款日再付。</p>
+<p><span class="term" tabindex="0" data-def="供应商开来的“请付款”的单据。公司在 SAP 里对照采购订单登记它，过账后这笔钱就记到欠供应商的账上。"><a href="obj-supplier-invoice.html">供应商发票</a></span>（Supplier Invoice）就是商家寄来的这张发票；“比一比再记账”的动作，SAP 叫 <span class="term" tabindex="0" data-def="收到供应商发票后，在系统里登记并核对它与采购订单、收货是否一致；登记成功后，这笔钱正式记到应付供应商的账上。"><a href="obj-supplier-invoice.html">发票校验</a></span>（Logistics Invoice Verification）。</p>
+<table>
+<thead>
+<tr>
+<th>社团财务</th>
+<th>SAP 发票校验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>翻出订单和签收单</td>
+<td>输入订单号，系统带出订单行，并按订单和收货建议数量、金额 <sup><a href="#src-1">[1]</a></sup></td>
+</tr>
+<tr>
+<td>比数量、比价格、算总数</td>
+<td>检查内容、价格、算术是否正确，有差异时提示 <sup><a href="#src-1">[1]</a></sup></td>
+</tr>
+<tr>
+<td>记一笔“欠商家 1000 元”</td>
+<td>过账：生成发票凭证和 <span class="term" tabindex="0" data-def="记录“钱怎么记账”的凭证，每行写明哪个科目、借方还是贷方、多少钱。"><a href="obj-accounting-document.html">会计凭证</a></span> <sup><a href="#src-1">[1]</a></sup></td>
+</tr>
+<tr>
+<td>到日子再付钱</td>
+<td>付款不属于发票校验，是后面单独的一步 <sup><a href="#src-1">[1]</a></sup></td>
+</tr>
+</tbody></table>
+<h2>生命周期与状态</h2>
+<p>用本知识库的例子：订单 100 个 × 10 元，已收货 100 个，发票 1000 元（不算税，假设发票价格和订单价格一样）。</p>
+<ol>
+<li><strong>登记</strong>：财务在 <a href="tcode-MIRO.html">MIRO 输入供应商发票 (Enter Incoming Invoice)</a> 或 Fiori 应用 Create Supplier Invoice 里输入发票 <sup><a href="#src-2">[2]</a></sup>。输入订单号后，系统建议订单行，并带出开票方、付款条件、币种 <sup><a href="#src-2">[2]</a></sup>。</li>
+<li><strong>（可选）暂存</strong>：资料不全时可以先 <span class="term" tabindex="0" data-def="先把发票存进系统、暂不正式过账：内容可以反复修改补充，核对完再过账。SAP 中文界面常把它译作“预制”。">暂存</span>（MIR7）。暂存会生成状态为“Parked”的发票凭证，同时在财务生成一张暂存凭证，并更新采购订单历史 <sup><a href="#src-3">[3]</a></sup>。另有一种“保留”（held）的发票，只做最少的检查，不传财务、也不更新订单历史 <sup><a href="#src-3">[3]</a></sup>。发票当前是哪种状态，记在 <span class="term" tabindex="0" data-def="发票凭证状态：A = 已暂存，5 = 已过账，还有其他取值">RBKP-RBSTAT</span>（A = 已暂存，5 = 已过账，取值见 <a href="table-RBKP.html">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</a>）。</li>
+<li><strong>核对</strong>：模拟或过账时，系统把发票的数量和金额与订单行比较 <sup><a href="#src-2">[2]</a></sup>——订单、收货、发票三方对照，这就是 <a href="concept-three-way-match.html">三单匹配 (Three-Way Match)</a>。差异超出允许范围时，系统可以冻结这张发票、让它暂时不能付款 <sup><a href="#src-1">[1]</a></sup>；冻结原因怎么判断，见 <a href="concept-price-variance-block.html">价格差异与发票冻结 (Price Variance and Invoice Blocking)</a>，解除冻结用 <a href="tcode-MRBR.html">MRBR 解除冻结的发票 (Release Blocked Invoices)</a>。</li>
+<li><strong>过账</strong>：生成发票凭证和会计凭证，并更新采购订单和财务里的信息 <sup><a href="#src-1">[1]</a></sup>：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>科目</th>
+<th>金额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><span class="term" tabindex="0" data-def="复式记账中每笔分录的左边一栏。资产、费用增加记在借方。"><a href="basics-double-entry.html">借方</a></span></td>
+<td><span class="term" tabindex="0" data-def="Goods Receipt / Invoice Receipt 的缩写：一个过渡科目，用来记录“货到了但发票还没到”（或反过来）的那笔钱，等两边都到齐就互相抵平。"><a href="concept-grir.html">GR/IR</a></span></td>
+<td>1000</td>
+</tr>
+<tr>
+<td><span class="term" tabindex="0" data-def="复式记账中每笔分录的右边一栏。负债增加（例如欠供应商的钱）记在贷方。"><a href="basics-double-entry.html">贷方</a></span></td>
+<td><span class="term" tabindex="0" data-def="卖东西给公司的一方。供应商资料属于主数据。"><a href="obj-business-partner.html">供应商</a></span>（<span class="term" tabindex="0" data-def="公司欠供应商、还没付的钱。记在供应商账上，付款后减少。">应付账款</span>）</td>
+<td>1000</td>
+</tr>
+</tbody></table>
+<p>为什么是这个方向：收货时 GR/IR 记在贷方，现在发票来了，借记 GR/IR 把它抵平；同时公司欠供应商 1000 元，<span class="term" tabindex="0" data-def="公司欠别人、将来要还的钱或义务，例如欠供应商的货款。">负债</span> 增加，所以贷记供应商 <sup><a href="#src-5">[5]</a></sup>。收货那一步的分录和两步合起来的效果见 <a href="concept-grir.html">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</a>；会计凭证本身见 <a href="obj-accounting-document.html">会计凭证 (Accounting Document)</a>。</p>
+<ol start="5">
+<li><strong>付款</strong>：发票过账后，这笔欠款等着付款。付款不属于发票校验 <sup><a href="#src-1">[1]</a></sup>。付款时欠款（负债）减少记借方、银行存款（资产）减少记贷方 <sup><a href="#src-6">[6]</a></sup>，分录见 <a href="basics-double-entry.html">复式记账入门：借、贷、科目与清账 (Double-Entry Bookkeeping)</a>。付款怎么批量进行，见 <a href="obj-payment-run.html">付款运行 (Payment Run)</a>。</li>
+<li><strong>冲销</strong>：发票登错了，用 MR8M 冲销。冲销时系统根据原发票自动生成一张 <span class="term" tabindex="0" data-def="方向和发票相反的单据：表示供应商少收钱或要退钱给公司。冲销一张发票时，系统也会生成这样一张单据。"><a href="obj-supplier-invoice.html">贷项凭证</a></span>（Credit Memo：方向和发票相反的单据，表示供应商少收或退钱）；只冲一部分则要手工开贷项凭证 <sup><a href="#src-4">[4]</a></sup>。冲销凭证本身不能再冲销 <sup><a href="#src-4">[4]</a></sup>。</li>
+</ol>
+<p>发票过账后，<a href="table-EKBE.html">EKBE 采购订单历史 (History per Purchasing Document)</a> 里这一订单行会多一条发票记录（VGABE = 2）。</p>
+<h2>关键要素</h2>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>人话</th>
+<th>存在哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发票凭证号 + 年度</td>
+<td>唯一确定一张发票（采购这侧的号）</td>
+<td><span class="term" tabindex="0" data-def="发票凭证号（物流发票校验这边的号，不是财务会计凭证号）">RBKP-BELNR</span> + <span class="term" tabindex="0" data-def="会计年度">RBKP-GJAHR</span></td>
+</tr>
+<tr>
+<td>开票方</td>
+<td>哪个供应商开的</td>
+<td><span class="term" tabindex="0" data-def="开票方：开这张发票的供应商">RBKP-LIFNR</span></td>
+</tr>
+<tr>
+<td>参考号</td>
+<td>发票上的号码等参考信息</td>
+<td><span class="term" tabindex="0" data-def="参考凭证号">RBKP-XBLNR</span></td>
+</tr>
+<tr>
+<td>凭证日期 / 过账日期</td>
+<td>发票上的日期 / 记账日期</td>
+<td><span class="term" tabindex="0" data-def="凭证日期：发票上写的开票日期">RBKP-BLDAT</span> / <span class="term" tabindex="0" data-def="过账日期">RBKP-BUDAT</span></td>
+</tr>
+<tr>
+<td>发票总额</td>
+<td>含税总额；本例不算税，所以是 1000 元</td>
+<td><span class="term" tabindex="0" data-def="发票总金额">RBKP-RMWWR</span></td>
+</tr>
+<tr>
+<td>状态</td>
+<td>暂存、已过账等</td>
+<td><span class="term" tabindex="0" data-def="发票凭证状态：A = 已暂存，5 = 已过账，还有其他取值">RBKP-RBSTAT</span></td>
+</tr>
+<tr>
+<td>付款冻结码</td>
+<td><mark class="unverified" title="待核实">发票抬头上手工选的付款冻结码；因差异被系统自动冻结时不一定写在这里，详见 <a href="concept-price-variance-block.html">价格差异与发票冻结 (Price Variance and Invoice Blocking)</a></mark></td>
+<td><span class="term" tabindex="0" data-def="发票抬头上的付款冻结代码">RBKP-ZLSPR</span></td>
+</tr>
+<tr>
+<td>对应的订单行</td>
+<td>这部分金额对应哪张订单的哪一行</td>
+<td><span class="term" tabindex="0" data-def="采购订单号：这一行对应哪张订单">RSEG-EBELN</span> + <span class="term" tabindex="0" data-def="采购订单行号">RSEG-EBELP</span></td>
+</tr>
+<tr>
+<td>行数量、行金额</td>
+<td>例：100 个、1000 元</td>
+<td><span class="term" tabindex="0" data-def="开票数量">RSEG-MENGE</span>、<span class="term" tabindex="0" data-def="这一行的金额（凭证货币）">RSEG-WRBTR</span></td>
+</tr>
+</tbody></table>
+<p>注意有<strong>两个号</strong>：发票凭证号属于采购这侧，财务那边的会计凭证另有编号 <sup><a href="#src-2">[2]</a></sup>。</p>
+<h2>事务码</h2>
+<ul>
+<li><a href="tcode-MIRO.html">MIRO 输入供应商发票 (Enter Incoming Invoice)</a>：登记并过账发票。</li>
+<li>MIR7：暂存发票；MIR4：系统描述 “Call MIRO - Change Status”；MIR5：发票凭证清单；MIR6：发票总览。</li>
+<li>MR8M：冲销发票。</li>
+<li><a href="tcode-MRBR.html">MRBR 解除冻结的发票 (Release Blocked Invoices)</a>：解除被冻结的发票。</li>
+</ul>
+<h2>表</h2>
+<ul>
+<li><a href="table-RBKP.html">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</a>：发票抬头，每张发票一条。</li>
+<li><a href="table-RSEG.html">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</a>：发票行项目，对应订单行。</li>
+<li><a href="table-EKBE.html">EKBE 采购订单历史 (History per Purchasing Document)</a>：订单历史中的发票记录。</li>
+</ul>
+<h2>BAPI</h2>
+<ul>
+<li><a href="bapi-BAPI_INCOMINGINVOICE_CREATE1.html">BAPI_INCOMINGINVOICE_CREATE1 创建供应商发票 (Hold/Park/Post Incoming Invoice)</a>：程序里登记发票，可选择保留、暂存或直接过账。</li>
+<li>BAPI_INCOMINGINVOICE_CANCEL：冲销发票。</li>
+</ul>
+<h2>增强</h2>
+<ul>
+<li>INVOICE_UPDATE：标准 <span class="term" tabindex="0" data-def="SAP 在标准程序里预留的“插槽”：客户可以在这里写自己的代码（如额外检查），不用修改 SAP 标准程序。">BAdI</span>（系统描述 “Business Add-In: Logistics Invoice Verification”），有 CHANGE_AT_SAVE、CHANGE_BEFORE_UPDATE、CHANGE_IN_UPDATE 三个方法，<mark class="unverified" title="待核实">从名字看分别在保存时、写入数据库之前、更新过程中被调用。</mark>入门阶段了解它存在即可。</li>
+</ul>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/entering-an-invoice" target="_blank" rel="noopener noreferrer">SAP Learning – Entering an Invoice（Business Processes in SAP S/4HANA Sourcing &amp; Procurement 课程）</a></li><li id="src-2"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/working-with-logistics-invoice-verification" target="_blank" rel="noopener noreferrer">SAP Learning – Working with Logistics Invoice Verification（Invoice Verification in SAP S/4HANA 课程）</a></li><li id="src-3"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/parking-of-documents" target="_blank" rel="noopener noreferrer">SAP Learning – Parking of Documents（Invoice Verification in SAP S/4HANA 课程）</a></li><li id="src-4"><a href="https://learning.sap.com/courses/invoice-verification-in-sap-s-4hana/handling-credit-memos-and-reversals-1" target="_blank" rel="noopener noreferrer">SAP Learning – Handling Credit Memos and Reversals（Invoice Verification in SAP S/4HANA 课程）</a></li><li id="src-5"><a href="https://blog.sap-press.com/how-to-create-an-invoice-receipt-in-sap-s4hana" target="_blank" rel="noopener noreferrer">SAP PRESS Blog – How to Create an Invoice Receipt in SAP S/4HANA</a></li><li id="src-6"><a href="https://learning.sap.com/courses/handling-accounting-in-sap-business-one/discovering-financial-basics-1" target="_blank" rel="noopener noreferrer">SAP Learning – Discovering Financial Basics（Handling Accounting in SAP Business One 课程）</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li><li><a class="link-card" href="bapi-BAPI_INCOMINGINVOICE_CREATE1.html">
+    <span class="link-title">BAPI_INCOMINGINVOICE_CREATE1 创建供应商发票 (Hold/Park/Post Incoming Invoice)</span><span class="chip chip-bapi">BAPI</span>
+    <span class="link-summary">程序里登记供应商发票用的 BAPI：传入发票抬头和发票行（对应哪张订单的哪一行、多少钱），可以选择保留、暂存或直接过账，返回发票凭证号和年度；相当于在程序里做 MIRO。</span></a></li><li><a class="link-card" href="concept-three-way-match.html">
+    <span class="link-title">三单匹配 (Three-Way Match)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">三单匹配就是付钱前把“订了什么价”（采购订单）、“到了多少”（收货）、“要收多少钱”（发票）三样东西放在一起核对；对得上就正常记账等付款，差得太多就记账但先冻结付款。</span></a></li><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li><li><a class="link-card" href="tcode-MRBR.html">
+    <span class="link-title">MRBR 解除冻结的发票 (Release Blocked Invoices)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MRBR 用来给“被冻结付款”的发票解冻：差异核实清楚后，在这里放行，发票才能被付款。</span></a></li><li><a class="link-card" href="table-EKBE.html">
+    <span class="link-title">EKBE 采购订单历史 (History per Purchasing Document)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKBE 是采购订单的“流水账”：这张订单的每一行后来收了几次货、来了几张发票，每发生一次就记一行，并写明对应的是哪张凭证。</span></a></li><li><a class="link-card" href="concept-price-variance-block.html">
+    <span class="link-title">价格差异与发票冻结 (Price Variance and Invoice Blocking)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">发票单价比订单贵太多（或数量、日期等对不上）时，SAP 照样让发票过账，但把它冻结付款：冻结原因记在发票行上，真正挡住付款的冻结记在财务凭证的供应商行上；差异弄清楚后，在 MRBR 里解冻，付款运行才会付它。</span></a></li><li><a class="link-card" href="obj-accounting-document.html">
+    <span class="link-title">会计凭证 (Accounting Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">会计凭证是财务账本上的“一页记录”：收货、发票、付款这些动到钱的业务，过账后都会生成一张会计凭证，写明哪个科目记借方、哪个科目记贷方、各多少钱。S/4HANA 里它的抬头在 BKPF，行项目在 BSEG 和通用日记账 ACDOCA。</span></a></li><li><a class="link-card" href="obj-payment-run.html">
+    <span class="link-title">付款运行 (Payment Run)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">付款运行是财务定期让系统“批量付钱”的动作：系统挑出到期该付的供应商发票，先出一份付款建议给人检查，确认后生成付款凭证、把这些发票清账，再生成给银行的付款文件。被冻结付款的发票会被跳过。</span></a></li><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="obj-accounting-document.html">
+    <span class="link-title">会计凭证 (Accounting Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">会计凭证是财务账本上的“一页记录”：收货、发票、付款这些动到钱的业务，过账后都会生成一张会计凭证，写明哪个科目记借方、哪个科目记贷方、各多少钱。S/4HANA 里它的抬头在 BKPF，行项目在 BSEG 和通用日记账 ACDOCA。</span></a></li><li><a class="link-card" href="obj-goods-receipt.html">
+    <span class="link-title">收货与物料凭证 (Goods Receipt / Material Document)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">收货是仓库确认“供应商的货到了、数量对”的动作；在 SAP 里对着采购订单过账收货，会生成一张物料凭证，物料要计价时还会生成一张会计凭证；收进仓库的库存物料，库存随之增加。</span></a></li><li><a class="link-card" href="obj-payment-run.html">
+    <span class="link-title">付款运行 (Payment Run)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">付款运行是财务定期让系统“批量付钱”的动作：系统挑出到期该付的供应商发票，先出一份付款建议给人检查，确认后生成付款凭证、把这些发票清账，再生成给银行的付款文件。被冻结付款的发票会被跳过。</span></a></li><li><a class="link-card" href="obj-purchase-order.html">
+    <span class="link-title">采购订单 (Purchase Order)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购订单是公司正式发给供应商的“我要买”的单子：向谁买、买什么、多少、什么价、哪天送到哪个工厂。它保存后发给供应商，之后的收货和发票都对着它来核对。</span></a></li><li><a class="link-card" href="concept-grir.html">
+    <span class="link-title">GR/IR 收货/发票暂估科目 (GR/IR Clearing Account)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">GR/IR 是一个“等对方到齐”的过渡科目：货先到时先在这里记一笔“欠着但还没收到发票”，发票到了再把这笔转给供应商，两边对上后它就归零。</span></a></li><li><a class="link-card" href="concept-po-history.html">
+    <span class="link-title">采购订单历史 (Purchase Order History)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">采购订单历史是挂在每个订单行下面的“后续流水账”：每收一次货、每来一张发票，系统都自动记一笔。看它就知道这一行订了多少、到了多少、开票多少、还差多少；发票校验也靠它来建议数量和金额。</span></a></li><li><a class="link-card" href="concept-price-variance-block.html">
+    <span class="link-title">价格差异与发票冻结 (Price Variance and Invoice Blocking)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">发票单价比订单贵太多（或数量、日期等对不上）时，SAP 照样让发票过账，但把它冻结付款：冻结原因记在发票行上，真正挡住付款的冻结记在财务凭证的供应商行上；差异弄清楚后，在 MRBR 里解冻，付款运行才会付它。</span></a></li><li><a class="link-card" href="concept-three-way-match.html">
+    <span class="link-title">三单匹配 (Three-Way Match)</span><span class="chip chip-concept">概念</span>
+    <span class="link-summary">三单匹配就是付钱前把“订了什么价”（采购订单）、“到了多少”（收货）、“要收多少钱”（发票）三样东西放在一起核对；对得上就正常记账等付款，差得太多就记账但先冻结付款。</span></a></li><li><a class="link-card" href="table-EKBE.html">
+    <span class="link-title">EKBE 采购订单历史 (History per Purchasing Document)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EKBE 是采购订单的“流水账”：这张订单的每一行后来收了几次货、来了几张发票，每发生一次就记一行，并写明对应的是哪张凭证。</span></a></li><li><a class="link-card" href="table-RBKP.html">
+    <span class="link-title">RBKP 发票凭证抬头 (Document Header: Invoice Receipt)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RBKP 存供应商发票的抬头：每张发票一条记录，写着哪个供应商开的、多少钱、什么日期，以及这张发票现在是暂存、已过账还是别的状态。</span></a></li><li><a class="link-card" href="table-RSEG.html">
+    <span class="link-title">RSEG 发票凭证行项目 (Document Item: Incoming Invoice)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">RSEG 存供应商发票的行项目：每一行写着这部分金额对应哪张采购订单的哪一行、多少数量、多少钱。</span></a></li><li><a class="link-card" href="bapi-BAPI_INCOMINGINVOICE_CREATE1.html">
+    <span class="link-title">BAPI_INCOMINGINVOICE_CREATE1 创建供应商发票 (Hold/Park/Post Incoming Invoice)</span><span class="chip chip-bapi">BAPI</span>
+    <span class="link-summary">程序里登记供应商发票用的 BAPI：传入发票抬头和发票行（对应哪张订单的哪一行、多少钱），可以选择保留、暂存或直接过账，返回发票凭证号和年度；相当于在程序里做 MIRO。</span></a></li><li><a class="link-card" href="tcode-MIRO.html">
+    <span class="link-title">MIRO 输入供应商发票 (Enter Incoming Invoice)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MIRO 是登记供应商发票的界面：财务在这里输入发票，系统顺手把发票和采购订单、收货做三单匹配，然后过账。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

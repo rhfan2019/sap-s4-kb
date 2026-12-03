@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>BAPI_MATERIAL_SAVEDATA 创建和修改物料主数据 (Create and Change Material Master Data) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-bapi">BAPI</span></div>
+    <h1>BAPI_MATERIAL_SAVEDATA 创建和修改物料主数据 (Create and Change Material Master Data)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="obj-material.html">
+    <span class="link-title">物料 (Material)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">物料主数据是公司里每样“东西”的档案：按部门分成多个视图（基本数据、采购、会计……），按集团、工厂、库存地点分层存放；采购申请、采购订单、收货都引用它的物料号。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>程序里创建或修改物料主数据用的 BAPI：一次调用可以同时写集团层、工厂层、库存地点层、计价层的资料，相当于在程序里做 MM01 / MM02。</p></div>
+  
+  <article class="card body">
+<h2>用途</h2>
+<p>BAPI_MATERIAL_SAVEDATA 在系统中的描述是 “Create and Change Material Master Data”：一个 <span class="term" tabindex="0" data-def="SAP 提供给程序调用的标准接口（一种功能模块）。写程序时调用它来创建、修改或读取业务数据，不用在界面上一步步手工操作。">BAPI</span> 同时负责<strong>创建</strong>和<strong>修改</strong>物料。它对应界面上的 <a href="tcode-MM01.html">MM01 创建物料 (Create Material)</a>（创建）和 MM02（修改），适合在程序里成批处理物料。</p>
+<h2>关键参数</h2>
+<p>参数名与结构取自系统中的签名（只列入门需要的）：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>方向</th>
+<th>结构</th>
+<th>人话说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HEADDATA</td>
+<td>import</td>
+<td>BAPIMATHEAD</td>
+<td>抬头：物料号、行业领域、物料类型，以及这次要维护哪些视图（每个视图一个勾选字段，如 PURCHASE_VIEW = 采购视图）</td>
+</tr>
+<tr>
+<td>CLIENTDATA / CLIENTDATAX</td>
+<td>import</td>
+<td>BAPI_MARA / BAPI_MARAX</td>
+<td>集团层资料（对应表 MARA）及其“更新标记”</td>
+</tr>
+<tr>
+<td>PLANTDATA / PLANTDATAX</td>
+<td>import</td>
+<td>BAPI_MARC / BAPI_MARCX</td>
+<td>工厂层资料（对应表 MARC）及其更新标记</td>
+</tr>
+<tr>
+<td>STORAGELOCATIONDATA / STORAGELOCATIONDATAX</td>
+<td>import</td>
+<td>BAPI_MARD / BAPI_MARDX</td>
+<td>库存地点层资料（对应表 MARD）</td>
+</tr>
+<tr>
+<td>VALUATIONDATA / VALUATIONDATAX</td>
+<td>import</td>
+<td>BAPI_MBEW / BAPI_MBEWX</td>
+<td>计价层资料（对应表 MBEW）</td>
+</tr>
+<tr>
+<td>MATERIALDESCRIPTION</td>
+<td>tables</td>
+<td>BAPI_MAKT</td>
+<td>物料描述，每种语言一行（对应表 MAKT）</td>
+</tr>
+<tr>
+<td>RETURN</td>
+<td>export</td>
+<td>BAPIRET2</td>
+<td>处理结果（成功或错误信息）</td>
+</tr>
+<tr>
+<td>RETURNMESSAGES</td>
+<td>tables</td>
+<td>BAPI_MATRETURN2</td>
+<td>更详细的消息列表</td>
+</tr>
+</tbody></table>
+<p>“对应表”一列是按结构名推断的对应关系，方便记忆（例如 BAPI_MARA ↔ MARA）。</p>
+<h2>调用注意</h2>
+<ul>
+<li>上表中的 CLIENTDATA、PLANTDATA、STORAGELOCATIONDATA、VALUATIONDATA 各有一个名字多一个 X 的配套参数（如 CLIENTDATAX）——这是签名里能看到的事实（HEADDATA、MATERIALDESCRIPTION 没有）。<mark class="unverified" title="待核实">X 参数的作用是标记“这次要更新哪些字段”：在 X 结构里把某字段设为 'X'，数据结构里的同名字段才会被写入；没标记的字段保持原值。</mark></li>
+<li><mark class="unverified" title="待核实">HEADDATA 里没勾的视图，对应结构里的字段即使填了也不会保存（例如采购字段需要 PURCHASE_VIEW = 'X'）。</mark></li>
+<li>物料号在 HEADDATA 里有两个字段：MATERIAL（数据元素 MATNR18，18 位）和 MATERIAL_LONG（数据元素 MATNR40，40 位）。<mark class="unverified" title="待核实">物料号超过 18 位时要用后者。</mark></li>
+<li>一定要检查 RETURN（以及 RETURNMESSAGES）里有没有错误消息，再决定下一步。</li>
+<li><mark class="unverified" title="待核实">调用成功后需要再调用 BAPI_TRANSACTION_COMMIT 提交，数据才真正保存到数据库。</mark>（BAPI_TRANSACTION_COMMIT 是 SAP 提供的<span class="term" tabindex="0" data-def="ABAP 里可被其他程序调用的一段公共程序，有固定的输入输出参数，像编程里的“函数”。">功能模块</span>，系统描述为 “Execute external Commit when using BAPIs”。）</li>
+</ul>
+
+  </article>
+  
+  
+  
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="tcode-MM01.html">
+    <span class="link-title">MM01 创建物料 (Create Material)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MM01 是创建物料主数据的界面：先选物料类型和要维护的“视图”（基本数据、采购、会计……），再按工厂等组织层次把资料一层层填进去；也用它给已有物料补充新的视图或新的工厂。</span></a></li><li><a class="link-card" href="table-MARA.html">
+    <span class="link-title">MARA 物料一般数据 (General Material Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">MARA 是物料主数据的“总表”：每个物料号一行，存物料类型、物料组、基本计量单位等对整个集团都一样的资料；按工厂、库存地点、计价区域不同的资料放在别的表里。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="obj-material.html">
+    <span class="link-title">物料 (Material)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">物料主数据是公司里每样“东西”的档案：按部门分成多个视图（基本数据、采购、会计……），按集团、工厂、库存地点分层存放；采购申请、采购订单、收货都引用它的物料号。</span></a></li><li><a class="link-card" href="table-MARA.html">
+    <span class="link-title">MARA 物料一般数据 (General Material Data)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">MARA 是物料主数据的“总表”：每个物料号一行，存物料类型、物料组、基本计量单位等对整个集团都一样的资料；按工厂、库存地点、计价区域不同的资料放在别的表里。</span></a></li><li><a class="link-card" href="tcode-MM01.html">
+    <span class="link-title">MM01 创建物料 (Create Material)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">MM01 是创建物料主数据的界面：先选物料类型和要维护的“视图”（基本数据、采购、会计……），再按工厂等组织层次把资料一层层填进去；也用它给已有物料补充新的视图或新的工厂。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

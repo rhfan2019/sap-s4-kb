@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>采购申请 (Purchase Requisition) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-object">业务对象</span><span class="bor">BOR: BUS2105</span></div>
+    <h1>采购申请 (Purchase Requisition)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="basics-org-structure.html">
+    <span class="link-title">组织结构：公司代码、工厂、库存地点、采购组织、采购组 (Organizational Structure)</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">在 SAP 里先要把企业“画”出来：集团下面有独立记账的公司代码，公司代码下面有工厂，工厂里再分库存地点；采购这边由采购组织对外买东西、采购组负责具体经办。每张采购订单都会写明它属于哪些组织单元。</span></a></li><li><a class="link-card" href="obj-material.html">
+    <span class="link-title">物料 (Material)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">物料主数据是公司里每样“东西”的档案：按部门分成多个视图（基本数据、采购、会计……），按集团、工厂、库存地点分层存放；采购申请、采购订单、收货都引用它的物料号。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>采购申请是公司内部交给采购部的“请帮我买”的单子：要什么、要多少、哪天要、送到哪个工厂；需要审批的要先下达，之后由采购部转成采购订单等后续单据，它本身不发给供应商。</p></div>
+  
+  <article class="card body">
+<h2>是什么</h2>
+<p>社团要办活动，需要 20 箱矿泉水。干事不会自己去跟商家谈，而是填一张“采购需求单”交给负责采购的同学：要什么、要多少、哪天要、送到哪；社长签字同意后，采购同学再去找商家下单。</p>
+<p><span class="term" tabindex="0" data-def="公司内部某个部门交给采购部的“请帮我买”的申请单：要什么、要多少、什么时候要。它只在公司内部流转，不发给供应商。"><a href="obj-purchase-requisition.html">采购申请</a></span>（Purchase Requisition，PR）就是这张需求单。它是需求部门交给采购部、请采购部在某个时间买到一定数量物料或服务的请求 <sup><a href="#src-1">[1]</a></sup>。它是公司<strong>内部</strong>单据，不在企业外部使用 <sup><a href="#src-1">[1]</a></sup><sup><a href="#src-2">[2]</a></sup>——不发给供应商，真正发给供应商的是后面的采购订单（后续批次的页面再讲）。</p>
+<table>
+<thead>
+<tr>
+<th>社团需求单</th>
+<th>采购申请</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>干事填单</td>
+<td>需求部门创建（或系统自动生成）</td>
+</tr>
+<tr>
+<td>20 箱矿泉水、周五要、送到活动室</td>
+<td>物料、数量、交货日期、工厂</td>
+</tr>
+<tr>
+<td>社长签字</td>
+<td><span class="term" tabindex="0" data-def="SAP 采购里的“批准”：需要审批的单据被批准（下达）之后，才能继续往下处理，例如把采购申请转成采购订单。">下达</span>（审批）</td>
+</tr>
+<tr>
+<td>采购同学去找商家下单</td>
+<td>采购部转成采购订单</td>
+</tr>
+</tbody></table>
+<h2>生命周期与状态</h2>
+<ol>
+<li><strong>创建</strong>：有两种来源 <sup><a href="#src-2">[2]</a></sup>。<ul>
+<li><strong>直接</strong>：需求部门在 <a href="tcode-ME51N.html">ME51N 创建采购申请 (Create Purchase Requisition)</a> 手工填写。</li>
+<li><strong>间接</strong>：由其他功能自动生成，例如 <span class="term" tabindex="0" data-def="系统按库存和需求自动算“什么东西、什么时候、缺多少”的计划功能，算出来的缺口可以自动变成采购申请。">物料需求计划</span>（MRP）、维护订单、生产订单。</li>
+</ul>
+</li>
+<li><strong>审批（下达）</strong>：如果配置了审批策略，申请要先批准才能继续处理；被拦住的行不能转成后续单据 <sup><a href="#src-3">[3]</a></sup>。按配置，要么逐行审批，要么整张一起审批 <sup><a href="#src-3">[3]</a></sup>。逐张审批用 ME54N，成批审批用 ME55 <sup><a href="#src-3">[3]</a></sup>。</li>
+<li><strong>转成后续单据</strong>：采购部把申请转成询价单、采购订单或框架协议（outline agreement，如合同、计划协议）<sup><a href="#src-2">[2]</a></sup>。一个申请行可以分几次转，<span class="term" tabindex="0" data-def="已订货数量：这一行已经有多少转成了采购订单">EBAN-BSMNG</span> 记已经转了多少。</li>
+<li><strong>审批撤销</strong>：只有在还没转成后续单据时，才能撤销审批 <sup><a href="#src-3">[3]</a></sup>。</li>
+</ol>
+<p>行的处理状态记在 <span class="term" tabindex="0" data-def="处理状态：N = 还没处理，B = 已建采购订单，A = 已建询价单，K = 已建合同，L = 已建计划协议，还有其他取值">EBAN-STATU</span>：N 表示还没处理，B 表示已建采购订单，A 表示已建询价单等（取值见 <a href="table-EBAN.html">EBAN 采购申请 (Purchase Requisition)</a>）。</p>
+<h2>关键要素</h2>
+<p>采购申请的数据按<strong>行</strong>存，申请号相同的行组成一张申请。</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>人话</th>
+<th>存在哪</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>申请号 + 行号</td>
+<td>唯一确定一个申请行</td>
+<td><span class="term" tabindex="0" data-def="采购申请号（10 位）">EBAN-BANFN</span> + <span class="term" tabindex="0" data-def="采购申请行号">EBAN-BNFPO</span></td>
+</tr>
+<tr>
+<td>物料</td>
+<td>要什么（也可以只写文字描述）</td>
+<td><span class="term" tabindex="0" data-def="物料号（没有物料主数据时可为空，只写文字描述）">EBAN-MATNR</span></td>
+</tr>
+<tr>
+<td>数量</td>
+<td>要多少</td>
+<td><span class="term" tabindex="0" data-def="申请数量">EBAN-MENGE</span></td>
+</tr>
+<tr>
+<td>交货日期</td>
+<td>哪天要</td>
+<td><span class="term" tabindex="0" data-def="交货日期：希望哪天到货">EBAN-LFDAT</span></td>
+</tr>
+<tr>
+<td>工厂</td>
+<td>送到哪个工厂</td>
+<td><span class="term" tabindex="0" data-def="工厂：东西送到哪个工厂">EBAN-WERKS</span></td>
+</tr>
+<tr>
+<td>采购组</td>
+<td>由哪位采购员负责</td>
+<td><span class="term" tabindex="0" data-def="采购组：由哪个采购员（组）负责处理">EBAN-EKGRP</span></td>
+</tr>
+<tr>
+<td>需求者</td>
+<td>谁提的需求</td>
+<td><span class="term" tabindex="0" data-def="需求者：提出这个需求的人">EBAN-AFNAM</span></td>
+</tr>
+<tr>
+<td>固定供应商</td>
+<td>指定必须向谁买</td>
+<td><span class="term" tabindex="0" data-def="固定供应商：指定必须向谁买">EBAN-FLIEF</span></td>
+</tr>
+<tr>
+<td>下达标识</td>
+<td>审批状态；审批规则在配置中定义 <sup><a href="#src-3">[3]</a></sup></td>
+<td><span class="term" tabindex="0" data-def="下达标识：这一行（或整张申请）当前的审批状态，具体取值由配置决定">EBAN-FRGKZ</span></td>
+</tr>
+<tr>
+<td><span class="term" tabindex="0" data-def="说明这笔采购的费用记到谁头上，例如记到某个部门的成本中心（成本中心 = 公司内部按部门归集费用的单位）。不入库、直接用掉的东西通常要填。">账户分配</span></td>
+<td>费用记到哪里（如成本中心），须填有效对象 <sup><a href="#src-2">[2]</a></sup></td>
+<td>表 EBKN</td>
+</tr>
+</tbody></table>
+<p><strong>供应源</strong>指“从哪个供应商、按哪条信息记录或哪份框架协议来买”。申请行上有两个供应商字段：EBAN-LIFNR 是期望供应商（只是建议），<span class="term" tabindex="0" data-def="固定供应商：指定必须向谁买">EBAN-FLIEF</span> 是固定供应商（指定必须向谁买），见 <a href="table-EBAN.html">EBAN 采购申请 (Purchase Requisition)</a>。<mark class="unverified" title="待核实">供应源可以在创建申请时就填，也可以之后由采购员分配。</mark>如果申请没有指定供应源，转成采购订单时系统会建议 <a href="obj-info-record.html">采购信息记录 (Purchasing Info Record)</a> 里的价格 <sup><a href="#src-2">[2]</a></sup>。</p>
+<h2>事务码</h2>
+<ul>
+<li><a href="tcode-ME51N.html">ME51N 创建采购申请 (Create Purchase Requisition)</a>：创建；ME52N 修改；ME53N 显示。</li>
+<li>ME54N：逐张审批；ME55：成批审批 <sup><a href="#src-3">[3]</a></sup>。</li>
+<li>ME5A：按条件列出一批采购申请。</li>
+</ul>
+<h2>表</h2>
+<ul>
+<li><a href="table-EBAN.html">EBAN 采购申请 (Purchase Requisition)</a>：每个申请行一条记录（<mark class="unverified" title="待核实">没有单独的抬头表</mark>）。</li>
+<li>EBKN：申请行的账户分配，一个申请行可以有多条。</li>
+</ul>
+<h2>BAPI</h2>
+<ul>
+<li><a href="bapi-BAPI_PR_CREATE.html">BAPI_PR_CREATE 创建采购申请 (Create Enjoy Purchase Requisition)</a>：程序里创建采购申请，相当于在程序里做 ME51N。</li>
+</ul>
+<h2>增强</h2>
+<ul>
+<li><a href="enh-ME_PROCESS_REQ_CUST.html">ME_PROCESS_REQ_CUST 采购申请处理增强 (Enhancements for Processing Enjoy PReqs: Customer)</a>：标准 <span class="term" tabindex="0" data-def="SAP 在标准程序里预留的“插槽”：客户可以在这里写自己的代码（如额外检查），不用修改 SAP 标准程序。">BAdI</span>，可在界面处理采购申请时加入自己的检查或默认值。</li>
+</ul>
+
+  </article>
+  
+  
+  <section class="section sources"><h2>出处</h2><ol class="source-list"><li id="src-1"><a href="https://help.sap.com/saphelp_46C/helpdata/EN/75/ee0b6255c811d189900000e8322d00/content.htm" target="_blank" rel="noopener noreferrer">SAP Help – Purchase Requisition（R/3 4.6C）</a></li><li id="src-2"><a href="https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/creating-a-purchase-requisition" target="_blank" rel="noopener noreferrer">SAP Learning – Creating a Purchase Requisition（Business Processes in SAP S/4HANA Sourcing &amp; Procurement 课程）</a></li><li id="src-3"><a href="https://learning.sap.com/courses/purchasing-in-sap-s-4hana/releasing-purchase-requisitions" target="_blank" rel="noopener noreferrer">SAP Learning – Releasing Purchase Requisitions（Purchasing in SAP S/4HANA 课程）</a></li></ol></section>
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li><li><a class="link-card" href="tcode-ME51N.html">
+    <span class="link-title">ME51N 创建采购申请 (Create Purchase Requisition)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME51N 是手工创建采购申请的界面：需求部门在这里写下要买什么、要多少、哪天要、送到哪个工厂，保存后交给采购部处理。</span></a></li><li><a class="link-card" href="bapi-BAPI_PR_CREATE.html">
+    <span class="link-title">BAPI_PR_CREATE 创建采购申请 (Create Enjoy Purchase Requisition)</span><span class="chip chip-bapi">BAPI</span>
+    <span class="link-summary">程序里创建采购申请用的 BAPI：传入抬头（结构）以及行项目、账户分配等表格，返回新的申请号；相当于在程序里做 ME51N。</span></a></li><li><a class="link-card" href="enh-ME_PROCESS_REQ_CUST.html">
+    <span class="link-title">ME_PROCESS_REQ_CUST 采购申请处理增强 (Enhancements for Processing Enjoy PReqs: Customer)</span><span class="chip chip-enhancement">增强</span>
+    <span class="link-summary">ME_PROCESS_REQ_CUST 是 SAP 标准提供的 BAdI，让客户在 ME51N/ME52N 这类界面处理采购申请时加入自己的检查和默认值。</span></a></li><li><a class="link-card" href="obj-info-record.html">
+    <span class="link-title">采购信息记录 (Purchasing Info Record)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购信息记录记下“某个供应商供应某个物料”的采购资料：价格条件、交货天数、容差、上一张订单号等；下采购订单时，系统把这些资料当作默认值带出来。</span></a></li><li><a class="link-card" href="obj-business-partner.html">
+    <span class="link-title">业务伙伴 / 供应商 (Business Partner / Supplier)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">在 S/4HANA 里，供应商是一个带“供应商角色”的业务伙伴：先建业务伙伴（通用资料），再加上供应商角色，并按公司代码、采购组织补充资料，采购和付款单据引用的仍是供应商号。</span></a></li><li><a class="link-card" href="obj-purchase-order.html">
+    <span class="link-title">采购订单 (Purchase Order)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购订单是公司正式发给供应商的“我要买”的单子：向谁买、买什么、多少、什么价、哪天送到哪个工厂。它保存后发给供应商，之后的收货和发票都对着它来核对。</span></a></li><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="basics-documents.html">
+    <span class="link-title">主数据 vs 业务单据：“凭证”是什么</span><span class="chip chip-basics">基础</span>
+    <span class="link-summary">SAP 里的数据分两类：长期不变、反复引用的“主数据”（供应商、物料），和每做一笔业务就新建一张的“业务单据”（采购订单）；而像收货这样的业务动作一旦“过账”，系统就会留下一张有编号的正式记录，这就是“凭证”。</span></a></li><li><a class="link-card" href="proc-p2p.html">
+    <span class="link-title">采购到付款 (Procure-to-Pay)</span><span class="chip chip-process">流程</span>
+    <span class="link-summary">采购到付款是公司“买东西”的完整一圈：需求部门提采购申请 → 采购部下采购订单 → 仓库收货 → 财务核对并登记发票 → 财务付款。主数据（物料、供应商、采购信息记录）主要在前两步被带入单据；从收货开始，每一步都会留下凭证，GR/IR 科目在收货和发票之间临时“记着这笔账”。</span></a></li><li><a class="link-card" href="obj-info-record.html">
+    <span class="link-title">采购信息记录 (Purchasing Info Record)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购信息记录记下“某个供应商供应某个物料”的采购资料：价格条件、交货天数、容差、上一张订单号等；下采购订单时，系统把这些资料当作默认值带出来。</span></a></li><li><a class="link-card" href="obj-material.html">
+    <span class="link-title">物料 (Material)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">物料主数据是公司里每样“东西”的档案：按部门分成多个视图（基本数据、采购、会计……），按集团、工厂、库存地点分层存放；采购申请、采购订单、收货都引用它的物料号。</span></a></li><li><a class="link-card" href="obj-purchase-order.html">
+    <span class="link-title">采购订单 (Purchase Order)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购订单是公司正式发给供应商的“我要买”的单子：向谁买、买什么、多少、什么价、哪天送到哪个工厂。它保存后发给供应商，之后的收货和发票都对着它来核对。</span></a></li><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li><li><a class="link-card" href="bapi-BAPI_PR_CREATE.html">
+    <span class="link-title">BAPI_PR_CREATE 创建采购申请 (Create Enjoy Purchase Requisition)</span><span class="chip chip-bapi">BAPI</span>
+    <span class="link-summary">程序里创建采购申请用的 BAPI：传入抬头（结构）以及行项目、账户分配等表格，返回新的申请号；相当于在程序里做 ME51N。</span></a></li><li><a class="link-card" href="enh-ME_PROCESS_REQ_CUST.html">
+    <span class="link-title">ME_PROCESS_REQ_CUST 采购申请处理增强 (Enhancements for Processing Enjoy PReqs: Customer)</span><span class="chip chip-enhancement">增强</span>
+    <span class="link-summary">ME_PROCESS_REQ_CUST 是 SAP 标准提供的 BAdI，让客户在 ME51N/ME52N 这类界面处理采购申请时加入自己的检查和默认值。</span></a></li><li><a class="link-card" href="tcode-ME21N.html">
+    <span class="link-title">ME21N 创建采购订单 (Create Purchase Order)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME21N 是手工创建采购订单的界面：采购员在这里选供应商、填要买的物料、数量和价格（或从采购申请带过来），保存后订单可以发给供应商。</span></a></li><li><a class="link-card" href="tcode-ME51N.html">
+    <span class="link-title">ME51N 创建采购申请 (Create Purchase Requisition)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME51N 是手工创建采购申请的界面：需求部门在这里写下要买什么、要多少、哪天要、送到哪个工厂，保存后交给采购部处理。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

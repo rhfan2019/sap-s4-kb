@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>BAPI_PR_CREATE 创建采购申请 (Create Enjoy Purchase Requisition) · SAP 业务知识库</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html">SAP 业务知识库</a>
+    <div class="search">
+      <input type="search" class="search-input" placeholder="搜索：采购、EKPO、PO…" aria-label="搜索页面" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results">
+      <ul class="search-results" id="search-results" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <div class="page-meta"><span class="chip chip-bapi">BAPI</span></div>
+    <h1>BAPI_PR_CREATE 创建采购申请 (Create Enjoy Purchase Requisition)</h1>
+    <div class="badges"><span class="badge badge-verified" title="核对日期 2026-12-02">S/4HANA 2020 (S4CORE 105) 已核对</span></div>
+  </div>
+  <section class="section prereqs"><h2>读这页之前要懂</h2><ul class="link-list"><li><a class="link-card" href="obj-purchase-requisition.html">
+    <span class="link-title">采购申请 (Purchase Requisition)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购申请是公司内部交给采购部的“请帮我买”的单子：要什么、要多少、哪天要、送到哪个工厂；需要审批的要先下达，之后由采购部转成采购订单等后续单据，它本身不发给供应商。</span></a></li></ul></section>
+  <div class="card summary"><span class="summary-label">一句话结论</span><p>程序里创建采购申请用的 BAPI：传入抬头（结构）以及行项目、账户分配等表格，返回新的申请号；相当于在程序里做 ME51N。</p></div>
+  
+  <article class="card body">
+<h2>用途</h2>
+<p>BAPI_PR_CREATE 在系统中的描述是 “Create Enjoy Purchase Requisition”。它对应界面上的 <a href="tcode-ME51N.html">ME51N 创建采购申请 (Create Purchase Requisition)</a>：外部系统或程序要批量提交采购需求时，调用这个 <span class="term" tabindex="0" data-def="SAP 提供给程序调用的标准接口（一种功能模块）。写程序时调用它来创建、修改或读取业务数据，不用在界面上一步步手工操作。">BAPI</span> 创建 <span class="term" tabindex="0" data-def="公司内部某个部门交给采购部的“请帮我买”的申请单：要什么、要多少、什么时候要。它只在公司内部流转，不发给供应商。"><a href="obj-purchase-requisition.html">采购申请</a></span>。</p>
+<p>老程序里常见的 BAPI_REQUISITION_CREATE（系统描述 “Create Purchase Requisition”）是更早的接口；新开发用 BAPI_PR_CREATE。</p>
+<h2>关键参数</h2>
+<p>参数名与结构取自系统中的签名（只列入门需要的）：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>方向</th>
+<th>结构</th>
+<th>人话说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PRHEADER / PRHEADERX</td>
+<td>import（可选）</td>
+<td>BAPIMEREQHEADER / BAPIMEREQHEADERX</td>
+<td>抬头数据（例如单据类型）及其更新标记</td>
+</tr>
+<tr>
+<td>TESTRUN</td>
+<td>import（可选）</td>
+<td>BAPIFLAG-BAPIFLAG</td>
+<td>试运行标记（见下文“调用注意”）</td>
+</tr>
+<tr>
+<td>NUMBER</td>
+<td>export</td>
+<td>BAPIMEREQHEADER-PREQ_NO</td>
+<td>新建的采购申请号</td>
+</tr>
+<tr>
+<td>PRITEM</td>
+<td>tables（<strong>必填</strong>）</td>
+<td>BAPIMEREQITEMIMP</td>
+<td>行项目：物料、数量、工厂、交货日期等，每行一条</td>
+</tr>
+<tr>
+<td>PRITEMX</td>
+<td>tables（可选）</td>
+<td>BAPIMEREQITEMX</td>
+<td>行项目的更新标记</td>
+</tr>
+<tr>
+<td>PRACCOUNT / PRACCOUNTX</td>
+<td>tables（可选）</td>
+<td>BAPIMEREQACCOUNT / BAPIMEREQACCOUNTX</td>
+<td><span class="term" tabindex="0" data-def="说明这笔采购的费用记到谁头上，例如记到某个部门的成本中心（成本中心 = 公司内部按部门归集费用的单位）。不入库、直接用掉的东西通常要填。">账户分配</span>（例如成本中心）</td>
+</tr>
+<tr>
+<td>PRITEMTEXT</td>
+<td>tables（可选）</td>
+<td>BAPIMEREQITEMTEXT</td>
+<td>行项目文本</td>
+</tr>
+<tr>
+<td>EXTENSIONIN</td>
+<td>tables（可选）</td>
+<td>BAPIPAREX</td>
+<td>给客户扩展字段传值用</td>
+</tr>
+<tr>
+<td>RETURN</td>
+<td>tables（可选）</td>
+<td>BAPIRET2</td>
+<td>处理结果消息</td>
+</tr>
+</tbody></table>
+<p>签名里只有 PRITEM 没有标 OPTIONAL，也就是说至少要传一行行项目。</p>
+<h2>调用注意</h2>
+<ul>
+<li>注意 RETURN 在这里是 <strong>tables</strong> 参数（一张消息表），和有些 BAPI 把 RETURN 放在 export 里不同；调用后要遍历它，看有没有类型为错误的消息。</li>
+<li><mark class="unverified" title="待核实">X 结构（PRHEADERX、PRITEMX、PRACCOUNTX）用来标记“哪些字段要按传入值写入”：在 X 结构里把字段设为 'X'，对应的数据字段才生效。PRITEMX 每行要带与 PRITEM 相同的行号 PREQ_ITEM；PRACCOUNT / PRACCOUNTX 按行号 + 序号对应。</mark></li>
+<li><mark class="unverified" title="待核实">调用成功后要再调用 BAPI_TRANSACTION_COMMIT 提交，申请才真正保存。</mark>（BAPI_TRANSACTION_COMMIT 是 SAP 提供的<span class="term" tabindex="0" data-def="ABAP 里可被其他程序调用的一段公共程序，有固定的输入输出参数，像编程里的“函数”。">功能模块</span>，系统描述为 “Execute external Commit when using BAPIs”。）</li>
+<li><mark class="unverified" title="待核实">TESTRUN 传 'X' 时只做检查、不保存，可以先试跑一遍看 RETURN 里的消息，再正式创建。</mark></li>
+</ul>
+
+  </article>
+  
+  
+  
+  <section class="section related"><h2>相关页面</h2><ul class="link-list"><li><a class="link-card" href="tcode-ME51N.html">
+    <span class="link-title">ME51N 创建采购申请 (Create Purchase Requisition)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME51N 是手工创建采购申请的界面：需求部门在这里写下要买什么、要多少、哪天要、送到哪个工厂，保存后交给采购部处理。</span></a></li><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li></ul></section>
+  <section class="section backlinks"><h2>被这些页面引用</h2><ul class="link-list"><li><a class="link-card" href="obj-purchase-requisition.html">
+    <span class="link-title">采购申请 (Purchase Requisition)</span><span class="chip chip-object">业务对象</span>
+    <span class="link-summary">采购申请是公司内部交给采购部的“请帮我买”的单子：要什么、要多少、哪天要、送到哪个工厂；需要审批的要先下达，之后由采购部转成采购订单等后续单据，它本身不发给供应商。</span></a></li><li><a class="link-card" href="table-EBAN.html">
+    <span class="link-title">EBAN 采购申请 (Purchase Requisition)</span><span class="chip chip-table">表</span>
+    <span class="link-summary">EBAN 存采购申请：主键是“申请号 + 行号”，每个申请行一条记录，写着要什么物料、多少、哪天要、送到哪个工厂，以及审批状态和后来转成了哪张采购订单。</span></a></li><li><a class="link-card" href="enh-ME_PROCESS_REQ_CUST.html">
+    <span class="link-title">ME_PROCESS_REQ_CUST 采购申请处理增强 (Enhancements for Processing Enjoy PReqs: Customer)</span><span class="chip chip-enhancement">增强</span>
+    <span class="link-summary">ME_PROCESS_REQ_CUST 是 SAP 标准提供的 BAdI，让客户在 ME51N/ME52N 这类界面处理采购申请时加入自己的检查和默认值。</span></a></li><li><a class="link-card" href="tcode-ME51N.html">
+    <span class="link-title">ME51N 创建采购申请 (Create Purchase Requisition)</span><span class="chip chip-tcode">事务码</span>
+    <span class="link-summary">ME51N 是手工创建采购申请的界面：需求部门在这里写下要买什么、要多少、哪天要、送到哪个工厂，保存后交给采购部处理。</span></a></li></ul></section>
+</main>
+<footer class="site-footer"><a href="index.html">返回首页</a></footer>
+<script src="search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
