@@ -39,7 +39,21 @@
       "type": "database",
       "label": "物料",
       "sublabel": "买的是什么东西",
-      "href": "obj-material.html"
+      "explanation": "物料主数据：公司买、卖、存的“东西”的档案，建一次、到处引用。采购申请和采购订单的行项目都要写明买哪个物料。",
+      "drilldowns": [
+        {
+          "href": "obj-material.html",
+          "label": "打开「物料」页"
+        },
+        {
+          "href": "table-MARA.html",
+          "label": "MARA 表"
+        },
+        {
+          "href": "tcode-MM01.html",
+          "label": "MM01 创建物料"
+        }
+      ]
     },
     {
       "id": "bp",
@@ -48,7 +62,25 @@
       "type": "database",
       "label": "业务伙伴 / 供应商",
       "sublabel": "向谁买、付钱给谁",
-      "href": "obj-business-partner.html"
+      "explanation": "业务伙伴（BP）：S/4HANA 里供应商也是业务伙伴，名称地址录一次，再加上供应商角色。采购订单写向谁买，付款运行付钱给谁。",
+      "drilldowns": [
+        {
+          "href": "obj-business-partner.html",
+          "label": "打开「业务伙伴」页"
+        },
+        {
+          "href": "table-BUT000.html",
+          "label": "BUT000 表"
+        },
+        {
+          "href": "table-LFA1.html",
+          "label": "LFA1 表"
+        },
+        {
+          "href": "tcode-BP.html",
+          "label": "BP 事务码"
+        }
+      ]
     },
     {
       "id": "pir",
@@ -57,7 +89,25 @@
       "type": "database",
       "label": "采购信息记录",
       "sublabel": "这家卖这样东西的价格等",
-      "href": "obj-info-record.html"
+      "explanation": "采购信息记录：某个供应商供应某个物料的约定，例如价格；下采购订单时可以带出来。",
+      "drilldowns": [
+        {
+          "href": "obj-info-record.html",
+          "label": "打开「采购信息记录」页"
+        },
+        {
+          "href": "table-EINA.html",
+          "label": "EINA 表"
+        },
+        {
+          "href": "table-EINE.html",
+          "label": "EINE 表"
+        },
+        {
+          "href": "tcode-ME11.html",
+          "label": "ME11 创建信息记录"
+        }
+      ]
     },
     {
       "id": "pr",
@@ -66,7 +116,21 @@
       "type": "frontend",
       "label": "采购申请 PR",
       "sublabel": "需求部门：请帮我买",
-      "href": "obj-purchase-requisition.html"
+      "explanation": "采购申请：需求部门提出“请帮我买”，需要时先审批。它是公司内部的单据，不发给供应商，保存也不产生会计凭证。",
+      "drilldowns": [
+        {
+          "href": "obj-purchase-requisition.html",
+          "label": "打开「采购申请」页"
+        },
+        {
+          "href": "table-EBAN.html",
+          "label": "EBAN 表"
+        },
+        {
+          "href": "tcode-ME51N.html",
+          "label": "ME51N 创建采购申请"
+        }
+      ]
     },
     {
       "id": "po",
@@ -75,7 +139,25 @@
       "type": "frontend",
       "label": "采购订单 PO",
       "sublabel": "采购部：正式向供应商下单",
-      "href": "obj-purchase-order.html"
+      "explanation": "采购订单：采购部正式向供应商下单，写明买什么、多少、什么价、哪天送到哪个工厂。之后的收货和发票都参照它。",
+      "drilldowns": [
+        {
+          "href": "obj-purchase-order.html",
+          "label": "打开「采购订单」页"
+        },
+        {
+          "href": "table-EKKO.html",
+          "label": "EKKO 表（抬头）"
+        },
+        {
+          "href": "table-EKPO.html",
+          "label": "EKPO 表（行项目）"
+        },
+        {
+          "href": "tcode-ME21N.html",
+          "label": "ME21N 创建采购订单"
+        }
+      ]
     },
     {
       "id": "gr",
@@ -84,7 +166,21 @@
       "type": "backend",
       "label": "收货 GR",
       "sublabel": "仓库：货到了，过账",
-      "href": "obj-goods-receipt.html"
+      "explanation": "收货：货到了，仓库参照采购订单过账，生成物料凭证；按订单设置还会生成会计凭证（借库存、贷 GR/IR）。",
+      "drilldowns": [
+        {
+          "href": "obj-goods-receipt.html",
+          "label": "打开「收货」页"
+        },
+        {
+          "href": "table-MATDOC.html",
+          "label": "MATDOC 表"
+        },
+        {
+          "href": "tcode-MIGO.html",
+          "label": "MIGO 收货"
+        }
+      ]
     },
     {
       "id": "iv",
@@ -93,7 +189,25 @@
       "type": "backend",
       "label": "发票校验 IV",
       "sublabel": "财务：核对后登记发票",
-      "href": "obj-supplier-invoice.html"
+      "explanation": "发票校验：财务把发票和订单、收货比对（三单匹配），对得上就过账（借 GR/IR、贷供应商）；对不上可能被冻结，不能付款。",
+      "drilldowns": [
+        {
+          "href": "obj-supplier-invoice.html",
+          "label": "打开「供应商发票」页"
+        },
+        {
+          "href": "table-RBKP.html",
+          "label": "RBKP 表（抬头）"
+        },
+        {
+          "href": "table-RSEG.html",
+          "label": "RSEG 表（行项目）"
+        },
+        {
+          "href": "tcode-MIRO.html",
+          "label": "MIRO 登记发票"
+        }
+      ]
     },
     {
       "id": "pay",
@@ -102,7 +216,17 @@
       "type": "backend",
       "label": "付款运行",
       "sublabel": "财务：批量付钱、清账",
-      "href": "obj-payment-run.html"
+      "explanation": "付款运行：财务按参数批量挑出到期、未冻结的发票付款，生成付款凭证（借供应商、贷银行），并把发票清账。",
+      "drilldowns": [
+        {
+          "href": "obj-payment-run.html",
+          "label": "打开「付款运行」页"
+        },
+        {
+          "href": "tcode-F110.html",
+          "label": "F110 付款运行"
+        }
+      ]
     },
     {
       "id": "hist",
@@ -111,7 +235,17 @@
       "type": "database",
       "label": "采购订单历史",
       "sublabel": "每次收货、每张发票各一行",
-      "href": "concept-po-history.html"
+      "explanation": "采购订单历史：每次收货、每张发票都在订单行下记一行，看它就知道这一行到了多少、开票多少。",
+      "drilldowns": [
+        {
+          "href": "concept-po-history.html",
+          "label": "打开「采购订单历史」页"
+        },
+        {
+          "href": "table-EKBE.html",
+          "label": "EKBE 表"
+        }
+      ]
     },
     {
       "id": "grir",
@@ -120,7 +254,17 @@
       "type": "database",
       "label": "GR/IR 过渡科目",
       "sublabel": "收货记贷方，发票记借方，抵平",
-      "href": "concept-grir.html"
+      "explanation": "GR/IR 过渡科目：收货时记贷方，发票过账时记借方，两边金额相等就抵平；余额说明“货到了没开票”或“开票了货没到”。",
+      "drilldowns": [
+        {
+          "href": "concept-grir.html",
+          "label": "打开「GR/IR」页"
+        },
+        {
+          "href": "concept-three-way-match.html",
+          "label": "三单匹配"
+        }
+      ]
     },
     {
       "id": "acc",
@@ -129,7 +273,21 @@
       "type": "database",
       "label": "会计凭证",
       "sublabel": "收货、发票、付款各一张",
-      "href": "obj-accounting-document.html"
+      "explanation": "会计凭证：收货、发票、付款各生成一张财务记账凭证，抬头在 BKPF，行项目记在 ACDOCA 等表里。",
+      "drilldowns": [
+        {
+          "href": "obj-accounting-document.html",
+          "label": "打开「会计凭证」页"
+        },
+        {
+          "href": "table-BKPF.html",
+          "label": "BKPF 表"
+        },
+        {
+          "href": "table-ACDOCA.html",
+          "label": "ACDOCA 表"
+        }
+      ]
     }
   ],
   "edges": [

@@ -21,6 +21,8 @@ sources:
   - { title: "SAP Learning – Creating a Purchase Order（Business Processes in SAP S/4HANA Sourcing & Procurement 课程）", url: "https://learning.sap.com/courses/business-processes-in-sap-s-4hana-sourcing-procurement/creating-a-purchase-order" }
   - { title: "SAP Learning – Creating Business Partners（Purchasing in SAP S/4HANA 课程）", url: "https://learning.sap.com/courses/purchasing-in-sap-s-4hana/creating-business-partners" }
 ---
+<!-- diagram -->
+
 ## 一句话 + 类比
 
 **一句话**：采购到付款（Procure-to-Pay，常写作 P2P）就是“从有人说要买，到把钱付清”的整条流程。本页只画地图、讲每一步之间怎么衔接；每一步的细节都在对应的页面里。
@@ -108,7 +110,6 @@ SAP 的采购课程把一般的采购流程讲成这样一串：先用采购申�
 - **冻结之后**：冻结原因记在哪里、怎么在 [[tcode-MRBR]] 里解除，见 [[concept-price-variance-block]]。
 - **付款是单独的一步**：发票校验本身不负责付款 [src:6]；付款运行按参数挑出该付的发票再付 [src:4]，见 [[obj-payment-run]]。
 
-<!-- diagram -->
 
 ## 技术细节
 

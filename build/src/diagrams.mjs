@@ -134,7 +134,22 @@ const SAFE_HREF = /^[A-Za-z0-9][A-Za-z0-9._-]*\.html(?:[?#][^\s"'<>]*)?$/; // ar
 /** [{href, label}] of node links in an archify JSON (node href / drilldowns), document order, deduped by href. */
 export function diagramLinks(json) {
   const seen = new Set();
-  return allHrefs(json).filter(l => SAFE_HREF.test(l.href) && !seen.has(l.href) && seen.add(l.href));
+  return nodeLinks(json).filter(l => SAFE_HREF.test(l.href) && !seen.has(l.href) && seen.add(l.href));
+}
+
+/** One link per node (its href, or its first drilldown), labelled with the node label. */
+function nodeLinks(json) {
+  const out = [];
+  const walk = v => {
+    if (Array.isArray(v)) return v.forEach(walk);
+    if (!v || typeof v !== 'object') return;
+    const first = Array.isArray(v.drilldowns) ? v.drilldowns[0] : null;
+    if (first && typeof first.href === 'string') out.push({ href: first.href, label: String(v.label ?? first.label ?? first.href) });
+    else if (!Array.isArray(v.drilldowns) && typeof v.href === 'string') out.push({ href: v.href, label: String(v.label ?? v.href) });
+    for (const k of Object.keys(v)) if (k !== 'meta' && k !== 'drilldowns') walk(v[k]);
+  };
+  walk(json);
+  return out;
 }
 
 /** Every string href of a node or drilldown entry (unfiltered, for validation), with node-href-vs-drilldowns rule. */

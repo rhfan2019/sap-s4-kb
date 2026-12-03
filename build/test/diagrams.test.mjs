@@ -186,7 +186,7 @@ test('fallback "图中对象" list under the figure, from JSON node href + label
   assert.match(list, /class="diagram-links"/);
   assert.match(list, /图中对象/);
   assert.deepEqual([...list.matchAll(/<a href="([^"]+)">([^<]*)<\/a>/g)].map(m => [m[1], m[2]]), [
-    ['obj-po.html', '采购订单'], ['table-ekbe.html#f', 'EKBE &lt;历史&gt;'], ['proc-p2p.html', 'P2P'],
+    ['obj-po.html', '采购订单'], ['table-ekbe.html#f', 'EKBE &lt;历史&gt;'], ['proc-p2p.html', '多目标'],
   ]);
   assert.ok(!embed.includes('javascript:'));
 });
