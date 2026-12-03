@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "GR/IR：订单 → 收货 → 发票",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "dia-grir-flow.html",
+    "legend": { "mode": "hidden" }
+  },
+  "lanes": [
+    { "id": "biz", "label": "业务动作" },
+    { "id": "data", "label": "SAP 记录" }
+  ],
+  "mainPath": ["po", "gr", "iv"],
+  "nodes": [
+    { "id": "po", "lane": "biz", "col": 0, "type": "external", "label": "采购订单", "sublabel": "只是订货，不记账", "href": "basics-documents.html" },
+    { "id": "gr", "lane": "biz", "col": 1, "type": "backend", "label": "收货 GR", "sublabel": "借 库存 / 贷 GR/IR" },
+    { "id": "iv", "lane": "biz", "col": 2, "type": "backend", "label": "发票校验 IV", "sublabel": "借 GR/IR / 贷 供应商" },
+    { "id": "ekbe", "lane": "data", "col": 1, "type": "database", "label": "EKBE 订单历史", "sublabel": "VGABE 1 收货 / 2 发票", "href": "table-EKBE.html" }
+  ],
+  "edges": [
+    { "id": "po-gr", "from": "po", "to": "gr", "label": "货到了" },
+    { "id": "gr-iv", "from": "gr", "to": "iv", "label": "发票到了" },
+    { "id": "gr-ekbe", "from": "gr", "to": "ekbe", "label": "物料凭证", "variant": "dashed" },
+    { "id": "iv-ekbe", "from": "iv", "to": "ekbe", "label": "发票凭证", "variant": "dashed" }
+  ]
+}
