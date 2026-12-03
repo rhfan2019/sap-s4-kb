@@ -47,31 +47,86 @@ export function archifyRunner({ type, jsonPath, outHtml }) {
 const firstLine = e => String(e?.message ?? e).split('\n').map(s => s.trim()).find(Boolean) ?? '未知错误';
 
 /*
- * archify's viewer handles node clicks in JS and navigates its own frame (location.assign, adding ?from=), so
- * <base target="_top"> alone does not leave the iframe (Task 5 spike). This capture-phase listener runs only when
- * the diagram is framed and only for plain left clicks on single-target node links (Alt/Ctrl/Shift/Meta keep
- * archify's behaviour); it sends the TOP window to the link without archify's ?from=. Opened full-window
- * (全屏打开) the script is inert and archify navigates normally.
+ * Click behaviour inside an embedded diagram (our copy only, never archify's files):
+ * - prepareDiagramHtml() unwraps archify's <a class="archify-drilldown-link"> around single-link nodes, so a plain
+ *   click focuses the node and opens archify's Semantic Passport (说明 + 子图 buttons) instead of navigating at once;
+ *   ERD entities get data-node-drilldowns pointing at their table page, so their passport has an 打开表页 button.
+ * - TOP_NAV_SCRIPT sends passport links and double-clicks to the TOP window (archify would navigate its own frame
+ *   and add ?from=). It only acts when the diagram is framed; opened full-window (全屏打开) archify behaves normally.
  */
 export const TOP_NAV_SCRIPT = `<script data-kb="top-nav">(function () {
   if (window.top === window) return;
+  function go(href) {
+    var url = new URL(href, location.href);
+    url.searchParams.delete('from');
+    window.top.location.href = url.href;
+  }
   document.addEventListener('click', function (e) {
     if (e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    var a = e.target && e.target.closest && e.target.closest('a.archify-drilldown-link[href]');
+    var a = e.target && e.target.closest && e.target.closest('a.semantic-passport-drilldown[href], a.archify-drilldown-link[href]');
     if (!a) return;
-    var url = new URL(a.getAttribute('href'), location.href);
-    url.searchParams.delete('from');
     e.preventDefault();
     e.stopImmediatePropagation();
-    window.top.location.href = url.href;
+    go(a.getAttribute('href'));
+  }, true);
+  document.addEventListener('dblclick', function (e) {
+    var g = e.target && e.target.closest && e.target.closest('[data-node-drilldowns]');
+    if (!g) return;
+    var list;
+    try { list = JSON.parse(g.getAttribute('data-node-drilldowns')); } catch (err) { return; }
+    if (!list || !list[0] || !list[0].href) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    go(list[0].href);
   }, true);
 })();</script>`;
 
-/** Insert <base target="_top"> + TOP_NAV_SCRIPT after <meta charset> (else after <head…>); our copy only, never archify's files. */
+/** Insert <base target="_top"> + TOP_NAV_SCRIPT after <meta charset> (else after <head…>). */
 export function injectBaseTop(html) {
   const inject = `<base target="_top">${TOP_NAV_SCRIPT}`;
   const m = /<meta\s+charset\s*=[^>]*>/i.exec(html) ?? /<head(\s[^>]*)?>/i.exec(html);
   return m ? html.slice(0, m.index + m[0].length) + inject + html.slice(m.index + m[0].length) : inject + html;
+}
+
+const DRILL_OPEN = /<a class="archify-drilldown-link"[^>]*>/g;
+
+/** Remove archify's link wrapper around single-link nodes (the wrapped <g> keeps its data-node-drilldowns). */
+export function unwrapNodeLinks(html) {
+  let out = '';
+  let i = 0;
+  for (const m of html.matchAll(DRILL_OPEN)) {
+    if (m.index < i) continue; // inside a wrapper we already handled (never expected)
+    const close = html.indexOf('</a>', m.index + m[0].length);
+    const nested = html.indexOf('<a', m.index + m[0].length);
+    if (close < 0 || (nested >= 0 && nested < close)) continue; // unexpected shape: leave untouched
+    out += html.slice(i, m.index) + html.slice(m.index + m[0].length, close);
+    i = close + '</a>'.length;
+  }
+  return out + html.slice(i);
+}
+
+/** Add data-node-drilldowns to ERD entity groups: links = [{id, href, label}]. */
+export function addEntityDrilldowns(html, links) {
+  for (const l of links) {
+    const attr = esc(JSON.stringify([{ href: l.href, label: l.label }]));
+    const re = new RegExp(`(<g id="node-${l.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}" data-node-id="[^"]*")(?![^>]*data-node-drilldowns)`);
+    html = html.replace(re, `$1 data-node-drilldowns="${attr}"`);
+  }
+  return html;
+}
+
+/** Our served copy of a rendered diagram: unwrap node links, add ERD entity links, inject top navigation. */
+export function prepareDiagramHtml(html, { entityLinks = [] } = {}) {
+  return injectBaseTop(addEntityDrilldowns(unwrapNodeLinks(html), entityLinks));
+}
+
+/** ERD entities whose id names a table page (table-<id>, case-insensitive): [{id, href, label}]. */
+export function erdEntityLinks(json, pageIds) {
+  const lower = new Map([...pageIds].map(id => [id.toLowerCase(), id]));
+  return (Array.isArray(json?.entities) ? json.entities : []).flatMap(e => {
+    const page = typeof e?.id === 'string' && lower.get(`table-${e.id}`.toLowerCase());
+    return page ? [{ id: e.id, href: `${page}.html`, label: `打开 ${e.label ?? e.id} 表页` }] : [];
+  });
 }
 
 const SAFE_HREF = /^[A-Za-z0-9][A-Za-z0-9._-]*\.html(?:[?#][^\s"'<>]*)?$/; // archify relativeHtmlHref, loosely
@@ -164,6 +219,8 @@ function scan(pages, contentDir) {
       if (problem && !seenBad.has(href)) { seenBad.add(href); bad.push({ href, problem }); }
     }
     d.links = diagramLinks(json).filter(l => !hrefProblem(l.href, pageIds));
+    d.entityLinks = d.type === 'erd' ? erdEntityLinks(json, pageIds) : [];
+    for (const l of d.entityLinks) if (!d.links.some(x => x.href === l.href)) d.links.push({ href: l.href, label: l.id });
     d.errors = badLinkErrors(d.file, text, bad);
     return d;
   });
@@ -211,7 +268,7 @@ export function renderDiagrams(pages, {
       }
     }
 
-    fs.writeFileSync(path.join(outDir, `dia-${id}.html`), injectBaseTop(fs.readFileSync(cached, 'utf8')));
+    fs.writeFileSync(path.join(outDir, `dia-${id}.html`), prepareDiagramHtml(fs.readFileSync(cached, 'utf8'), { entityLinks: d.entityLinks }));
     embeds.set(id, embedHtml(id, refs[0].title, d.links));
   }
   return { embeds, warnings, errors };

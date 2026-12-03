@@ -273,3 +273,41 @@ test('malformed node/drilldown hrefs are BuildErrors, not silently dropped; http
   const embed = r.embeds.get('d-p2p');
   assert.ok(embed.includes('href="obj-po.html#x"') && !embed.includes('htm"') && !embed.includes('help.sap.com'));
 });
+
+test('unwrapNodeLinks removes archify link wrappers but keeps the node group', async () => {
+  const { unwrapNodeLinks } = await import('../src/diagrams.mjs');
+  const html = '<svg><a class="archify-drilldown-link" data-archify-drilldown="1" href="obj-a.html?from=d.html">\n<g id="node-a" data-node-id="a" data-node-drilldowns="[]"><rect/></g>\n</a><g id="node-b"></g><a href="https://x">ext</a></svg>';
+  const out = unwrapNodeLinks(html);
+  assert.doesNotMatch(out, /archify-drilldown-link/);
+  assert.match(out, /<svg>\n<g id="node-a" data-node-id="a" data-node-drilldowns="\[\]"><rect\/><\/g>\n<g id="node-b"><\/g><a href="https:\/\/x">ext<\/a><\/svg>/);
+  assert.equal(unwrapNodeLinks('<p>no links</p>'), '<p>no links</p>');
+});
+
+test('ERD entities link to their table pages through data-node-drilldowns', async () => {
+  const { erdEntityLinks, addEntityDrilldowns } = await import('../src/diagrams.mjs');
+  const links = erdEntityLinks({ entities: [{ id: 'EKKO', label: 'EKKO' }, { id: 'T001', label: 'T001' }] }, new Set(['table-EKKO', 'obj-po']));
+  assert.deepEqual(links, [{ id: 'EKKO', href: 'table-EKKO.html', label: '打开 EKKO 表页' }]);
+  const out = addEntityDrilldowns('<g id="node-EKKO" data-node-id="EKKO" tabindex="0"><g id="node-T001" data-node-id="T001">', links);
+  assert.match(out, /<g id="node-EKKO" data-node-id="EKKO" data-node-drilldowns="\[\{&quot;href&quot;:&quot;table-EKKO\.html&quot;,&quot;label&quot;:&quot;打开 EKKO 表页&quot;\}\]" tabindex="0">/);
+  assert.match(out, /<g id="node-T001" data-node-id="T001">$/);
+});
+
+test('top-navigation script handles passport links and double-clicks', async () => {
+  const { TOP_NAV_SCRIPT } = await import('../src/diagrams.mjs');
+  assert.match(TOP_NAV_SCRIPT, /semantic-passport-drilldown/);
+  assert.match(TOP_NAV_SCRIPT, /'dblclick'/);
+  assert.match(TOP_NAV_SCRIPT, /window\.top === window\) return/);
+});
+
+test('ERD diagrams: served copy links entities to table pages; 图中对象 lists them', () => {
+  const env = setup({ 'p2p-tables.erd.json': JSON.stringify({ entities: [{ id: 'EKKO', label: 'EKKO' }, { id: 'T001', label: 'T001' }] }) });
+  const runner = ({ outHtml }) => fs.writeFileSync(outHtml,
+    '<html><head><meta charset="UTF-8"></head><body><svg><g id="node-EKKO" data-node-id="EKKO"></g><g id="node-T001" data-node-id="T001"></g></svg></body></html>');
+  const pages = [page('proc-p2p-tables', 'p2p-tables', env.contentDir), { id: 'table-EKKO', title: 'EKKO', file: 'x' }];
+  const r = renderDiagrams(pages, { ...env, runner });
+  assert.deepEqual(r.errors, []);
+  const out = fs.readFileSync(path.join(env.outDir, 'dia-p2p-tables.html'), 'utf8');
+  assert.match(out, /<g id="node-EKKO" data-node-id="EKKO" data-node-drilldowns="[^"]*table-EKKO\.html/);
+  assert.match(out, /<g id="node-T001" data-node-id="T001"><\/g>/);
+  assert.match(r.embeds.get('p2p-tables'), /<nav class="diagram-links"[^>]*>.*<a href="table-EKKO\.html">EKKO<\/a>/s);
+});
