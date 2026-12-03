@@ -34,7 +34,8 @@ description: "生成和补充 SAP S/4HANA 业务知识库（SAP 业务知识库 
 
 ### 0. 准备（每次运行）
 
-1. 读取系统版本：`mcp__abap-adt__tableContents`，`ddicEntityName: CVERS`，`sqlQuery: SELECT * FROM CVERS WHERE COMPONENT = 'S4CORE'`。用 S4CORE 的 `RELEASE` 组成 `verified.release`（如 `S4CORE 105` → `"S/4HANA 2020 (S4CORE 105)"`，换算见 `verification.md`）。**每次运行都读，不要沿用旧值。** 会话过期时先 `mcp__abap-adt__login` 再重试；abap-adt 调用要逐个串行发出（并行会报 session busy）。
+1. 读取系统版本：`mcp__abap-adt__tableContents`，`ddicEntityName: CVERS`，`sqlQuery: SELECT * FROM CVERS WHERE COMPONENT = 'S4CORE'`。用 S4CORE 的 `RELEASE` 组成 `verified.release`（如 `S4CORE 105` → `"S/4HANA 2020 (S4CORE 105)"`，换算见 `verification.md`）。**每次运行都读，不要沿用旧值。** 会话过期时先 `mcp__abap-adt__login` 再重试。
+   **abap-adt 调用严格一次一个**：等上一个调用返回后再发下一个，同一条消息里绝不放两个 abap-adt 调用（并行会报 session busy，且已有运行犯过这个错）。
 2. 盘点现有内容：`ls content/*/`、读 `content/glossary.yaml` 的全部 `term`/`aliases`、`content/reviewed.json`（如有）。
 3. 如果主题在 `references/scope-p2p.md` 中，先看那里的页面分工（哪页负责讲什么），避免两页重复。
 
@@ -55,8 +56,9 @@ description: "生成和补充 SAP S/4HANA 业务知识库（SAP 业务知识库 
 
 链接到不存在的页面或术语会让构建失败，所以：
 
-1. 先写术语表新条目（`glossary.yaml`，追加，不改已有条目的 `def`，除非用户要求；给已有条目**补 `link`** 是允许的，`def` 保持不变）。
+1. 先写术语表新条目（`glossary.yaml`，追加，不改已有条目的 `def`，除非用户要求；给已有条目**补 `link`** 是允许的，`def` 保持不变）。新条目此时**先不写 `link`**。
 2. 再写被别人链接的页：L3 页 → L0 页 → 概念页 / L2 页 → L1 页。互相链接的一组页一起写完再构建。
+   最后（构建前）再给术语表条目补 `link`：只在目标页已经存在之后加，这样中途的 `check` 不会因 link 指向未建页面而失败。
 3. 每页按 `authoring.md` 的写法顺序与必备段落写；标记按 `markup.md`。需要流程图时按 `markup.md` 的“流程图”一节写 archify JSON。
 4. 已有页面只做增量修改（加链接、加 `related`、加一段），不重写、不碰 reviewed 块。
 
